@@ -15,6 +15,8 @@ A home cook on the east side with $2,000 and 15 hours a week wants to start some
 
 Detroit's access gaps, food access above all, *are* the white space. This tool turns them into a specific "start here, test it this way" answer.
 
+**How founders would reach it:** it is designed to run in a first meeting with a would-be founder at intake programs like [Detroit Means Business](https://detroitmeansbusiness.org/) or TechTown, so the founder leaves with a tested-idea plan instead of a blank page. It has not been piloted with them yet.
+
 ### Why this matters in Detroit (Tavily research)
 Researched with the Tavily Research API. Full reports with sources: [`docs/research/market.md`](docs/research/market.md), [`docs/research/competitors.md`](docs/research/competitors.md).
 - **Many Detroiters want to start a business.** In a 2019 University of Michigan survey of 700+ Detroiters, 29% called themselves entrepreneurs, rising to over 40% once given a definition ([Detroit Future City report](https://detroitfuturecity.com/wp-content/uploads/2020/06/DFC-Entrepreneurship-and-Economic-Opportunity-Report-FINAL.pdf)).
@@ -53,11 +55,22 @@ Persona: an east-side home cook with $2,000, 15 hrs/week, who can't sign a lease
 Full output with every source URL: [`samples/east-side-home-cook.json`](samples/east-side-home-cook.json).
 
 ## Challenge requirements
+**By official judging criterion** (Local impact breaks ties):
+| Criterion | Evidence | Where |
+|---|---|---|
+| **Local impact** | 5 real east-side neighborhoods; Detroit sources preferred (r/Detroit, BridgeDetroit, Outlier, Free Press…); rules from detroitmi.gov and michigan.gov; cited Detroit data in [Why this matters](#why-this-matters-in-detroit-tavily-research) | [`web/lib/engine.ts`](web/lib/engine.ts), [sample result](#sample-result-real-run-dec-12-2026-153-pm) |
+| **It works** | One command runs it; a real live run is saved, and the table above comes straight from it | [Run it](#run-it), [`samples/`](samples/) |
+| **Real Claude + Tavily** | 14 Tavily calls per analysis (search with domain preference, official-domain search, extract with query); Claude returns structured scores, a diagnosis and a plan; the total is computed in code | [`web/lib/engine.ts`](web/lib/engine.ts) `gatherEvidence`, `score` |
+| **Originality** | Explains *why* the gap exists and picks a format that gets around it, instead of just saying a gap exists | [sample result](#sample-result-real-run-dec-12-2026-153-pm) |
+| **Usefulness** | A lease-free cheap test with official-rule steps, a budget and a numeric go/no-go target | sample `cheap_test` |
+
+**By build requirement:**
 | Requirement | How we meet it | Where |
 |---|---|---|
 | Claude API at runtime | Generates ideas; reconciles Tavily evidence into four scored parts, a "why the gap exists" diagnosis and a cheap-test plan | [`web/lib/engine.ts`](web/lib/engine.ts) `proposeIdeas`, `score` |
 | Tavily at runtime | 14 calls per analysis, in parallel: per-neighborhood supply and local-context searches, demand and why-the-gap-exists searches preferring Detroit outlets, a search restricted to official domains, then **extract** of those official pages | [`web/lib/engine.ts`](web/lib/engine.ts) `gatherEvidence` |
 | Detroit audience + Main Street problem | East-side would-be founders deciding what to start and where | this README, [`samples/`](samples/) |
+| Cheap test before any storefront | Preorder/pop-up steps tied to official sources, a budget within the founder's means, a numeric go/no-go | [`web/lib/engine.ts`](web/lib/engine.ts) `score` |
 | Four score parts visible | Bars for the top match, a table of all neighborhoods, per-row evidence with sources | [`web/app/page.tsx`](web/app/page.tsx) |
 | Proof it ran | Real run through the API on the demo persona | [`samples/east-side-home-cook.json`](samples/east-side-home-cook.json) |
 
