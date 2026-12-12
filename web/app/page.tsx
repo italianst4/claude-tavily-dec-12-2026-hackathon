@@ -56,6 +56,7 @@ export default function Home() {
   const [result, setResult] = useState<AnalysisResult | null>(null);
   const [sheet, setSheet] = useState<Tab | null>(null);
   const [edgeOpen, setEdgeOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const runRef = useRef<HTMLDivElement>(null);
   const addLog = (m: string) => setLog((l) => [...l, m]);
 
@@ -132,7 +133,7 @@ export default function Home() {
       hours_per_week: Math.max(1, Math.min(80, Math.round(Number(form.hours_per_week) || 10))),
       ...(location ? { location } : {}),
     };
-    setProfile(p); setResult(null); setSheet(null); setEdgeOpen(false); setBusy(true);
+    setProfile(p); setResult(null); setSheet(null); setEdgeOpen(false); setBusy(true); setCollapsed(true);
     setLog(["Claude: reading your idea…"]);
     setTimeout(() => runRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
     try {
@@ -189,8 +190,20 @@ export default function Home() {
       </header>
 
       <main className="wrap" style={{ padding: "56px 24px 80px", display: "flex", flexDirection: "column", gap: 28 }}>
+        {/* After submit the form collapses to a one-line summary */}
+        {collapsed && (
+          <div className="card" style={{ width: "100%", maxWidth: 760, alignSelf: "center", flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16, padding: "18px 24px" }}>
+            <div style={{ minWidth: 0 }}>
+              <div className="eyebrow">Your idea</div>
+              <div style={{ fontWeight: 600, fontSize: 19, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{ideaText}</div>
+              <div className="muted">{[location?.label.split(",")[0], profile && `$${profile.budget_usd.toLocaleString()}`, profile && `${profile.hours_per_week} hrs/week`].filter(Boolean).join(" · ")}</div>
+            </div>
+            <button type="button" className="alt" style={{ flex: "none", color: "#0071e3", fontWeight: 500 }} disabled={busy} onClick={() => setCollapsed(false)}>Edit the details</button>
+          </div>
+        )}
+
         {/* 1. One question; the checklist appears as they type */}
-        <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 20, alignItems: "center" }}>
+        <form onSubmit={submit} style={{ display: collapsed ? "none" : "flex", flexDirection: "column", gap: 20, alignItems: "center" }}>
           <div className="eyebrow">Detroit's white space, for your idea</div>
           <h1 style={{ fontSize: 56, lineHeight: 1.05, textAlign: "center", maxWidth: "16ch" }}>What business do you want to build?</h1>
           <div style={{ position: "relative", width: "100%", maxWidth: 760 }}>
