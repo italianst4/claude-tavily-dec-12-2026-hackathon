@@ -38,7 +38,8 @@ No tool takes a low-capital founder's skills and returns *which business, where,
 5. **Why the gap exists, plus a cheap test.** Claude lists the causes, each with a source, and a format that works around them. Then, for the top neighborhood: steps tied to official sources (for example MDARD cottage food rules), a numeric go/no-go target, and a budget that fits.
 6. **Your competitive edge (Claude).** From the real nearby competitors (Mapbox) and what reviews and news say about them (Tavily), Claude proposes 3 specific ways to beat them, each naming the competitor or gap it beats, with a source. In the Mack & Alter sample: preorders with porch pickup against the Kercheval storefront bakeries, Southern desserts in party sizes against a cupcake shop and a French bakery, and serving the Jefferson Chalmers blocks that the Grosse Pointe bakery cluster skips ([`samples/mack-and-alter-home-cook.json`](samples/mack-and-alter-home-cook.json)).
 7. **Map.** A Mapbox map shows the scored neighborhoods with their match and every competitor as a pin.
-8. **Other ideas.** Ideas 2 and 3 show their fit score; clicking one runs the full Detroit analysis for it.
+8. **Download a founder report.** One click saves the result as Markdown: the strategic value, the ranking, why the gap exists, the cheap test, go/no-go, budget, and what to check before changing course. It is built from the result already on screen, with no extra API calls ([`web/lib/report.ts`](web/lib/report.ts)). Example from the real run: [`samples/east-side-home-cook.report.md`](samples/east-side-home-cook.report.md).
+9. **Other ideas.** Ideas 2 and 3 show their fit score; clicking one runs the full Detroit analysis for it.
 
 ## Sample result (real run, Dec 12 2026, 1:53 PM)
 Persona: an east-side home cook with $2,000, 15 hrs/week, who can't sign a lease. Claude's best-fit idea is **Weekend Cobbler & Pie Preorders** (fit 9/10). Tavily evidence then scored 5 neighborhoods:

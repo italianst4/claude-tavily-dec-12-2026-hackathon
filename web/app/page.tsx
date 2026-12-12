@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { DEMO_PERSONA, type AnalysisResult, type Place, type Profile, type SignedIdea, type Source } from "@/lib/types";
 import ResultMap from "./ResultMap";
+import { downloadReport } from "@/lib/report";
 
 const PARTS = [["Supply gap", "gap"], ["Demand signal", "demand"], ["Fit with you", "fit"], ["Low startup cost", "cost"]] as const;
 
@@ -254,6 +255,7 @@ export default function Home() {
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
                 <h2 style={{ fontSize: 28 }}>Where to start</h2>
                 <span className="muted">Ranked for {result.idea.name.toLowerCase()} · {result.map?.center ? `around ${result.map.center.label}` : "5 east-side neighborhoods"}</span>
+                <button type="button" className="btn" onClick={() => downloadReport(result)}>Download report</button>
               </div>
               <div style={{ overflowX: "auto" }}>
                 <table className="t" style={{ minWidth: 640 }}>
