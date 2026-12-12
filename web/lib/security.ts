@@ -1,7 +1,7 @@
 import "server-only";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
-import { inDetroit } from "./mapbox";
+import { CITY_IDS, cityById, inCity } from "./cities";
 import type { Idea, Profile } from "./types";
 
 /*
@@ -26,16 +26,18 @@ export const ProfileSchema = z
     hours_per_week: z.number().int().min(1).max(80),
     risk: z.string().trim().max(200),
     area: z.string().trim().max(100),
+    city: z.enum(CITY_IDS).default("detroit"),
     location: z
       .object({ label: z.string().trim().min(1).max(200), lng: z.number(), lat: z.number() })
       .strict()
-      .refine((l) => inDetroit(l.lng, l.lat), "Location must be in Detroit")
       .optional(),
   })
-  .strict();
+  .strict()
+  // The searched spot must sit inside the chosen city's bounds.
+  .refine((p) => !p.location || inCity(cityById(p.city), p.location.lng, p.location.lat), "Location must be in the chosen city");
 
 export const IdeaTextBody = z.object({ profile: ProfileSchema, idea_text: z.string().trim().min(3).max(300) }).strict();
-export const GeocodeBody = z.object({ q: z.string().trim().min(2).max(120) }).strict();
+export const GeocodeBody = z.object({ q: z.string().trim().min(2).max(120), city: z.enum(CITY_IDS).default("detroit") }).strict();
 
 export const IdeaSchema = z
   .object({

@@ -1,3 +1,4 @@
+import { cityById } from "@/lib/cities";
 import type { AnalysisResult, Profile } from "@/lib/types";
 
 const cut = (x: string, n: number) => (x.length > n ? x.slice(0, n - 1).trimEnd() + "…" : x);
@@ -16,7 +17,7 @@ export default function OnePager({ result, profile, ideaText }: { result: Analys
     <div className="onepager" aria-hidden="true">
       <div className="op-head">
         <div>
-          <div className="op-eyebrow">One-page business plan · Detroit</div>
+          <div className="op-eyebrow">One-page business plan · {cityById(profile?.city).name}</div>
           <h1>{result.idea.name}</h1>
           <div className="op-sub">{ideaText} · {result.idea.format}</div>
         </div>

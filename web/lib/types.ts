@@ -7,7 +7,9 @@ export type Profile = {
   hours_per_week: number;
   risk: string;
   area: string;
-  /** Optional searched spot in Detroit (from /api/geocode). Neighborhoods and competitors are derived from it server-side. */
+  /** One of the 10 Build Day cities (lib/cities.ts). Defaults to Detroit. */
+  city?: string;
+  /** Optional searched spot in the city (from /api/geocode). Neighborhoods and competitors are derived from it server-side. */
   location?: Place;
 };
 

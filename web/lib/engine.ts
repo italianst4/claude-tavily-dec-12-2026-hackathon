@@ -4,6 +4,7 @@ import { tavily } from "@tavily/core";
 import { createHash } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { cityById, type City } from "./cities";
 import { mapToken, nearbyCompetitors, nearbyNeighborhoods } from "./mapbox";
 import type { AnalysisResult, Competitor, Evidence, Idea, Neighborhood, Part, PlacePoint, Profile, Scores, Source } from "./types";
 
@@ -14,11 +15,27 @@ const CACHE_DIR = path.join(process.cwd(), ".cache");
 export const NEIGHBORHOODS = ["Jefferson Chalmers", "Morningside", "East English Village", "Osborn", "Islandview"];
 
 // Detroit outlets and forums where residents say what's missing. "prefer" ranks them first without excluding others.
-const LOCAL_SOURCES = [
+// Other cities discover theirs at runtime (localSources below).
+const DETROIT_SOURCES = [
   "reddit.com", "bridgedetroit.com", "outliermedia.org", "freep.com", "detroitnews.com", "crainsdetroit.com",
   "modeldmedia.com", "planetdetroit.org", "metrotimes.com", "wdet.org", "detroitfoodpolicycouncil.net", "detroitmi.gov",
 ];
-const OFFICIAL = ["detroitmi.gov", "michigan.gov", "waynecounty.com"];
+
+/** Local outlets for the city: Detroit's are hand-picked; for the other 9 cities one Tavily search finds them. */
+const discovered = new Map<string, string[]>();
+async function localSources(city: City): Promise<string[]> {
+  if (city.id === "detroit") return DETROIT_SOURCES;
+  const hit = discovered.get(city.id);
+  if (hit) return hit;
+  const { tv } = clients();
+  const r = await tv.search(`${city.name} ${city.state} local news neighborhoods small business community`, {
+    searchDepth: "basic", maxResults: 10, excludeDomains: ["wikipedia.org", "yelp.com", "tripadvisor.com"],
+  }).catch(() => ({ results: [] as { url: string }[] }));
+  const hosts = r.results.map((x) => { try { return new URL(x.url).hostname.replace(/^www\./, ""); } catch { return ""; } });
+  const out = [...new Set(["reddit.com", ...hosts.filter(Boolean), ...city.official])].slice(0, 14);
+  discovered.set(city.id, out);
+  return out;
+}
 
 let tv: ReturnType<typeof tavily> | null = null;
 let claude: Anthropic | null = null;
@@ -74,10 +91,11 @@ function normalizeIdea(i: any): Idea {
 
 // ---------- Step 1: Claude proposes ideas (kept thin on purpose; the local data is the value) ----------
 export async function proposeIdeas(profile: Profile): Promise<Idea[]> {
-  const prompt = `You help would-be Detroit entrepreneurs pick a first business.
+  const city = cityById(profile.city);
+  const prompt = `You help would-be ${city.name} entrepreneurs pick a first business.
 <profile>${JSON.stringify(profile)}</profile>
 
-Propose exactly 3 business ideas this person could start in ${profile.area || "Detroit"} within their budget and hours.
+Propose exactly 3 business ideas this person could start in ${profile.area || city.name} within their budget and hours.
 Prefer formats that avoid a lease: pop-up, preorder/delivery, market stall, catering, consulting, content.
 Return ONLY JSON:
 {"ideas": [{"name": "short name", "category": "1-2 word broad category that local search results will mention, e.g. 'bakery', 'prepared meals', 'catering', 'tutoring'",
@@ -90,7 +108,7 @@ Order ideas best fit first.`;
 
 /** The founder's own idea, structured by Claude (category for searching, format, fit). */
 export async function structureIdea(profile: Profile, ideaText: string): Promise<Idea> {
-  const prompt = `A would-be Detroit founder described the business they want to build.
+  const prompt = `A would-be ${cityById(profile.city).name} founder described the business they want to build.
 <profile>${JSON.stringify(profile)}</profile>
 <profile>${JSON.stringify({ idea: ideaText })}</profile>
 
@@ -103,27 +121,32 @@ Return ONLY JSON:
   return normalizeIdea(await askJson(prompt, 1500));
 }
 
-// ---------- Step 2: Tavily pulls Detroit evidence for the chosen idea ----------
+// ---------- Step 2: Tavily pulls local evidence for the chosen idea ----------
 const slim = (r: { results: { title: string; url: string; content: string }[] }, n = 400): Source[] =>
   r.results.map((x) => ({ title: x.title, url: x.url, snippet: (x.content || "").slice(0, n) }));
 
-export async function gatherEvidence(idea: Idea, hoods: string[], competitors: Competitor[], log: (m: string) => void): Promise<Evidence> {
+export async function gatherEvidence(city: City, idea: Idea, hoods: string[], competitors: Competitor[], log: (m: string) => void): Promise<Evidence> {
   const { tv } = clients();
   const cat = idea.category;
+  const C = city.name;
+  const LOCAL_SOURCES = await localSources(city);
+  const OFFICIAL = city.official;
+  // Detroit keeps its east-side framing; elsewhere the searched area (or the whole city) is the frame.
+  const side = city.id === "detroit" ? "Detroit's east side" : C;
 
   const supply = async (hood: string) =>
-    [hood, slim(await tv.search(`${cat} in ${hood}, Detroit`, { searchDepth: "basic", maxResults: 5 }), 250)] as const;
+    [hood, slim(await tv.search(`${cat} in ${hood}, ${C}`, { searchDepth: "basic", maxResults: 5 }), 250)] as const;
   const context = async (hood: string) =>
-    [hood, slim(await tv.search(`${hood} Detroit neighborhood grocery food access, vacant storefronts, community venues, residents`,
+    [hood, slim(await tv.search(`${hood} ${C} neighborhood grocery food access, vacant storefronts, community venues, residents`,
       { searchDepth: "advanced", maxResults: 4, includeDomains: LOCAL_SOURCES, includeDomainsMode: "prefer" }), 350)] as const;
   const demand = async () =>
-    slim(await tv.search(`Detroit east side "${cat}" residents wish there was nearby need`,
+    slim(await tv.search(`${side} "${cat}" residents wish there was nearby need`,
       { searchDepth: "advanced", maxResults: 8, includeDomains: LOCAL_SOURCES, includeDomainsMode: "prefer" }));
   const whyGap = async () =>
-    slim(await tv.search(`why ${cat} businesses close or never open on Detroit's east side: rent, insurance, zoning, capital, food access`,
+    slim(await tv.search(`why ${cat} businesses close or never open in ${side}: rent, insurance, zoning, capital, food access`,
       { searchDepth: "advanced", maxResults: 6, includeDomains: LOCAL_SOURCES, includeDomainsMode: "prefer" }));
   const rules = async (): Promise<Source[]> => {
-    const q = `Detroit Michigan rules to start a ${cat} ${idea.format} from home: license, permit, cottage food`;
+    const q = `${C} ${city.state} rules to start a ${cat} ${idea.format} from home: license, permit, cottage food`;
     const r = await tv.search(q, { searchDepth: "advanced", maxResults: 4, includeDomains: OFFICIAL });
     const found = r.results.map((x) => x.url).slice(0, 2);
     if (!found.length) return slim(r);
@@ -134,13 +157,13 @@ export async function gatherEvidence(idea: Idea, hoods: string[], competitors: C
 
   // What people say about the nearest real competitors (from Mapbox): reviews, news, closures.
   const competitorWeb = async (c: Competitor): Promise<Competitor> => ({
-    ...c, web: slim(await tv.search(`"${c.name}" Detroit ${cat} reviews`, { searchDepth: "basic", maxResults: 3 }), 300),
+    ...c, web: slim(await tv.search(`"${c.name}" ${C} ${cat} reviews`, { searchDepth: "basic", maxResults: 3 }), 300),
   });
 
   log(`Tavily: searching ${hoods.length} neighborhoods (${hoods.join(", ")}) for existing ${cat} businesses…`);
   if (competitors.length) log(`Tavily: reading reviews and news on the ${Math.min(4, competitors.length)} closest competitors Mapbox found…`);
-  log("Tavily: searching r/Detroit + local news for demand signals and why the gap exists…");
-  log("Tavily: finding and extracting official city/state rules (detroitmi.gov, michigan.gov)…");
+  log(`Tavily: searching ${city.id === "detroit" ? "r/Detroit" : "Reddit"} + local news (${LOCAL_SOURCES.slice(1, 4).join(", ")}…) for demand signals and why the gap exists…`);
+  log(`Tavily: finding and extracting official city/state rules (${OFFICIAL.slice(0, 2).join(", ")})…`);
   log("Tavily: reading local reporting on food access and venues in each neighborhood…");
   const [sup, ctx, d, w, ru, comp] = await Promise.all([
     Promise.all(hoods.map(supply)), Promise.all(hoods.map(context)), demand(), whyGap(), rules(),
@@ -154,7 +177,7 @@ export async function gatherEvidence(idea: Idea, hoods: string[], competitors: C
 
 // ---------- Step 3: Claude scores each neighborhood from the evidence ----------
 export async function score(profile: Profile, idea: Idea, evidence: Evidence, hoodNames: string[]): Promise<Scores> {
-  const prompt = `You are scoring where in Detroit a first-time founder should test a business. Use ONLY the evidence below;
+  const prompt = `You are scoring where in ${cityById(profile.city).name} a first-time founder should test a business. Use ONLY the evidence below;
 cite source URLs from it. If evidence is thin, say so.
 
 Founder: <profile>${JSON.stringify(profile)}</profile>
@@ -232,21 +255,24 @@ export async function analyze(profile: Profile, idea: Idea, log: (m: string) => 
     let points: PlacePoint[] = [];
     let competitors: Competitor[] = [];
     const loc = profile.location;
+    const city = cityById(profile.city);
     if (loc && mapToken()) {
       log(`Mapbox: finding neighborhoods around ${loc.label} and nearby ${idea.category} businesses…`);
       [points, competitors] = await Promise.all([
-        nearbyNeighborhoods(loc.lng, loc.lat).catch((e) => { console.error("[mapbox hoods]", e); return []; }),
-        nearbyCompetitors(idea.category, loc.lng, loc.lat).catch((e) => { console.error("[mapbox poi]", e); return []; }),
+        nearbyNeighborhoods(city, loc.lng, loc.lat).catch((e) => { console.error("[mapbox hoods]", e); return []; }),
+        nearbyCompetitors(city, idea.category, loc.lng, loc.lat).catch((e) => { console.error("[mapbox poi]", e); return []; }),
       ]);
       log(`Mapbox: ${points.length} neighborhoods, ${competitors.length} nearby ${idea.category} businesses on the map.`);
     }
-    const hoodNames = points.length >= 2 ? points.map((p) => p.name) : NEIGHBORHOODS;
-    const evidence = await gatherEvidence(idea, hoodNames, competitors, log);
+    // Fallback when Mapbox finds too few: Detroit's east-side list, or the searched spot / whole city elsewhere.
+    const fallback = city.id === "detroit" ? NEIGHBORHOODS : [points[0]?.name || loc?.label.split(",")[0] || city.name];
+    const hoodNames = points.length >= 2 ? points.map((p) => p.name) : fallback;
+    const evidence = await gatherEvidence(city, idea, hoodNames, competitors, log);
     log("Claude: weighing the evidence, scoring each neighborhood and finding your competitive edge…");
     const scores = await score(profile, idea, evidence, hoodNames);
     const result: AnalysisResult = {
       idea, evidence, scores, from_cache: false, map: { center: loc, neighborhoods: points.length >= 2 ? points : [] },
-      ran_at: new Date().toLocaleString("en-US", { timeZone: "America/Detroit", dateStyle: "medium", timeStyle: "short" }),
+      ran_at: new Date().toLocaleString("en-US", { timeZone: city.tz, dateStyle: "medium", timeStyle: "short" }),
     };
     await fs.mkdir(CACHE_DIR, { recursive: true });
     await fs.writeFile(file, JSON.stringify(result));

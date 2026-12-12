@@ -1,11 +1,9 @@
 import "server-only";
 import path from "node:path";
+import { inCity, type City } from "./cities";
 import type { Competitor, Place, PlacePoint } from "./types";
 
-// City of Detroit bounding box (lng/lat). Searches and locations outside it are refused.
-export const DETROIT_BBOX = [-83.2878, 42.2554, -82.9105, 42.4502] as const;
-export const inDetroit = (lng: number, lat: number) =>
-  lng >= DETROIT_BBOX[0] && lng <= DETROIT_BBOX[2] && lat >= DETROIT_BBOX[1] && lat <= DETROIT_BBOX[3];
+// Every search is bounded to the chosen city's box (lib/cities.ts); results outside it are dropped.
 
 function token(): string {
   if (!process.env.MAPBOX_TOKEN) {
@@ -24,10 +22,10 @@ async function mb(url: string, params: Record<string, string>): Promise<any> {
   return r.json();
 }
 
-/** Forward geocoding, bounded to Detroit. */
-export async function geocode(q: string): Promise<Place[]> {
+/** Forward geocoding, bounded to the chosen city. */
+export async function geocode(q: string, city: City): Promise<Place[]> {
   const j = await mb("https://api.mapbox.com/search/geocode/v6/forward", {
-    q, bbox: DETROIT_BBOX.join(","), proximity: "-83.0458,42.3314", country: "us", limit: "5",
+    q, bbox: city.bbox.join(","), proximity: city.center.join(","), country: "us", limit: "5",
     types: "address,street,neighborhood,locality,postcode",
   });
   return (j.features || [])
@@ -36,7 +34,7 @@ export async function geocode(q: string): Promise<Place[]> {
       lng: Number(f.geometry?.coordinates?.[0]),
       lat: Number(f.geometry?.coordinates?.[1]),
     }))
-    .filter((p: Place) => p.label && inDetroit(p.lng, p.lat));
+    .filter((p: Place) => p.label && inCity(city, p.lng, p.lat));
 }
 
 async function neighborhoodAt(lng: number, lat: number): Promise<string | null> {
@@ -47,10 +45,10 @@ async function neighborhoodAt(lng: number, lat: number): Promise<string | null> 
 }
 
 /** The searched spot's neighborhood plus its nearest neighbors: reverse-geocode a ring of points about 1.2 mi out. */
-export async function nearbyNeighborhoods(lng: number, lat: number, max = 5): Promise<PlacePoint[]> {
+export async function nearbyNeighborhoods(city: City, lng: number, lat: number, max = 5): Promise<PlacePoint[]> {
   const d = 0.018;
   const ring = [[0, 0], [0, d], [0, -d], [d * 1.35, 0], [-d * 1.35, 0], [d, d], [-d, -d], [d, -d], [-d, d]];
-  const pts = ring.map(([x, y]) => [lng + x, lat + y]).filter(([x, y]) => inDetroit(x, y));
+  const pts = ring.map(([x, y]) => [lng + x, lat + y]).filter(([x, y]) => inCity(city, x, y));
   const names = await Promise.all(pts.map(([x, y]) => neighborhoodAt(x, y).catch(() => null)));
   const seen = new Set<string>();
   const out: PlacePoint[] = [];
@@ -64,9 +62,9 @@ export async function nearbyNeighborhoods(lng: number, lat: number, max = 5): Pr
 }
 
 /** Real nearby businesses in the idea's category (Mapbox Search Box POI search), with coordinates for map pins. */
-export async function nearbyCompetitors(category: string, lng: number, lat: number): Promise<Competitor[]> {
+export async function nearbyCompetitors(city: City, category: string, lng: number, lat: number): Promise<Competitor[]> {
   const j = await mb("https://api.mapbox.com/search/searchbox/v1/forward", {
-    q: category, proximity: `${lng},${lat}`, bbox: DETROIT_BBOX.join(","), types: "poi", limit: "10", country: "us",
+    q: category, proximity: `${lng},${lat}`, bbox: city.bbox.join(","), types: "poi", limit: "10", country: "us",
   });
   return (j.features || []).map((f: any) => ({
     name: String(f.properties?.name || "").slice(0, 120),
@@ -74,5 +72,5 @@ export async function nearbyCompetitors(category: string, lng: number, lat: numb
     category: (f.properties?.poi_category || []).slice(0, 3).join(", ").slice(0, 120),
     lng: Number(f.geometry?.coordinates?.[0]),
     lat: Number(f.geometry?.coordinates?.[1]),
-  })).filter((c: Competitor) => c.name && inDetroit(c.lng, c.lat));
+  })).filter((c: Competitor) => c.name && inCity(city, c.lng, c.lat));
 }

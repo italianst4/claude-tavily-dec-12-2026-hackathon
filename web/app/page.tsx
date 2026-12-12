@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { downloadReport } from "@/lib/report";
+import { CITIES, DEFAULT_CITY, cityById } from "@/lib/cities";
 import { DEMO_PERSONA, type AnalysisResult, type Place, type Profile, type SignedIdea, type Source } from "@/lib/types";
 import ResultMap from "./ResultMap";
 import SearchMap from "./SearchMap";
@@ -14,7 +15,7 @@ const PARTS = [["Supply gap", "gap"], ["Demand signal", "demand"], ["Fit with yo
 const STAGES = [
   { title: "Understanding your idea", sub: "Claude turns it into a business type to search for", phase: 0, match: (l: string) => l.startsWith("Claude: reading") },
   { title: "Searching the area", sub: "Mapbox finds your neighborhood, its neighbors and nearby businesses", phase: 1, match: (l: string) => l.startsWith("Mapbox") },
-  { title: "Considering the business potential", sub: "Tavily reads Detroit news, Reddit, food-access reports and city rules", phase: 2, match: (l: string) => l.startsWith("Tavily") && /demand|rules|food access/.test(l) },
+  { title: "Considering the business potential", sub: "Tavily reads local news, Reddit, food-access reports and city rules", phase: 2, match: (l: string) => l.startsWith("Tavily") && /demand|rules|food access/.test(l) },
   { title: "Sizing up the local competition", sub: "Tavily checks existing businesses and their reviews", phase: 2, match: (l: string) => l.startsWith("Tavily") && /existing|competitors/.test(l) },
   { title: "Working out how to stand out", sub: "Claude scores each neighborhood and finds your edge", phase: 3, match: (l: string) => l.startsWith("Claude: weighing") },
 ];
@@ -59,6 +60,13 @@ export default function Home() {
   const [sheet, setSheet] = useState<Tab | null>(null);
   const [edgeOpen, setEdgeOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const [cityId, setCityId] = useState(DEFAULT_CITY);
+  const city = cityById(cityId);
+  function changeCity(id: string) {
+    // A searched spot only makes sense inside its own city.
+    setCityId(id); setLocation(null); setPlaces([]); setQ(""); setGeoMsg("");
+    if (form.area === DEMO_PERSONA.area || form.area === city.name) setForm((f) => ({ ...f, area: "" }));
+  }
   const runRef = useRef<HTMLDivElement>(null);
   const addLog = (m: string) => setLog((l) => [...l, m]);
 
@@ -111,20 +119,20 @@ export default function Home() {
   async function searchPlace() {
     setGeoMsg("Searching…");
     try {
-      const { places } = await (await post("/api/geocode", { q })).json();
+      const { places } = await (await post("/api/geocode", { q, city: city.id })).json();
       setPlaces(places);
-      setGeoMsg(places.length ? "" : "No Detroit match. Try a street, intersection or neighborhood.");
+      setGeoMsg(places.length ? "" : `No ${city.name} match. Try a street, intersection or neighborhood.`);
     } catch (e) { setGeoMsg((e as Error).message); }
   }
 
   function useDemo() {
     setForm({ skills: DEMO_PERSONA.skills, interests: DEMO_PERSONA.interests, budget_usd: String(DEMO_PERSONA.budget_usd),
-      hours_per_week: String(DEMO_PERSONA.hours_per_week), risk: DEMO_PERSONA.risk, area: DEMO_PERSONA.area });
+      hours_per_week: String(DEMO_PERSONA.hours_per_week), risk: DEMO_PERSONA.risk, area: city.id === "detroit" ? DEMO_PERSONA.area : "" });
     if (!ideaText) setIdeaText("A weekend peach cobbler and sweet potato pie preorder business");
   }
 
   const items: { key: keyof Form | "location"; label: string; done: boolean; required?: boolean }[] = [
-    ...(mapToken ? [{ key: "location" as const, label: "Where in Detroit", done: !!location, required: true }] : []),
+    ...(mapToken ? [{ key: "location" as const, label: `Where in ${city.name}`, done: !!location, required: true }] : []),
     { key: "skills", label: "Skills and background", done: form.skills.trim().length > 2 },
     { key: "interests", label: "What you enjoy", done: form.interests.trim().length > 1 },
     { key: "budget_usd", label: "Budget", done: Number(form.budget_usd.replace(/[^0-9.]/g, "")) > 0 },
@@ -140,7 +148,7 @@ export default function Home() {
     if (!ready || busy) return;
     const p: Profile = {
       skills: form.skills.trim() || "Not specified", interests: form.interests.trim(), risk: form.risk.trim() || "Low",
-      area: form.area.trim() || "Detroit", budget_usd: Math.round(Number(form.budget_usd.replace(/[^0-9.]/g, "")) || 1000),
+      area: form.area.trim() || city.name, city: city.id, budget_usd: Math.round(Number(form.budget_usd.replace(/[^0-9.]/g, "")) || 1000),
       hours_per_week: Math.max(1, Math.min(80, Math.round(Number(form.hours_per_week) || 10))),
       ...(location ? { location } : {}),
     };
@@ -192,7 +200,7 @@ export default function Home() {
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="none" stroke="#1d1d1f" strokeWidth="1.8" /><rect x="15" y="6" width="7" height="7" rx="2" fill="#0071e3" /></svg>
             <span style={{ fontWeight: 600, fontSize: 18, letterSpacing: "-0.02em" }}>White Space Engine</span>
-            <span style={{ fontSize: 13, background: "#e8f2ff", color: "#0071e3", padding: "3px 10px", borderRadius: 999, fontWeight: 500 }}>Detroit</span>
+            <span style={{ fontSize: 13, background: "#e8f2ff", color: "#0071e3", padding: "3px 10px", borderRadius: 999, fontWeight: 500 }}>{city.name}</span>
           </div>
           <span style={{ fontSize: 13, color: result ? (result.from_cache ? "#b25000" : "#1d7f3f") : "#6e6e73" }}>
             {!result ? "Live: Mapbox + Tavily + Claude" : result.from_cache ? `⚠ Live call failed, so showing the last good live run (${result.ran_at})` : `Live run · ${result.ran_at}`}
@@ -202,10 +210,10 @@ export default function Home() {
 
       <main className="wrap" style={{ padding: "56px 24px 80px", display: "flex", flexDirection: "column", gap: 28 }}>
         <Account onOpen={(r) => setResult(r)} refreshKey={result?.ran_at} />
-        {/* Subtle citywide Detroit map behind the first view (one Mapbox Static Images request; CSP img-src allows api.mapbox.com) */}
+        {/* Subtle citywide map of the chosen city behind the first view (one Mapbox Static Images request; CSP img-src allows api.mapbox.com) */}
         {mapToken && !collapsed && (
-          <div className="bgmap" aria-hidden="true"
-            style={{ backgroundImage: `url(https://api.mapbox.com/styles/v1/mapbox/light-v11/static/-83.08,42.365,10.6,0/1280x800@2x?access_token=${encodeURIComponent(mapToken)})` }} />
+          <div key={city.id} className="bgmap" aria-hidden="true"
+            style={{ backgroundImage: `url(https://api.mapbox.com/styles/v1/mapbox/light-v11/static/${city.center[0]},${city.center[1]},${city.zoom},0/1280x800@2x?access_token=${encodeURIComponent(mapToken)})` }} />
         )}
 
         {/* After submit the form collapses to a one-line summary */}
@@ -222,11 +230,20 @@ export default function Home() {
 
         {/* 1. One question; the checklist appears as they type */}
         <form onSubmit={submit} style={{ display: collapsed ? "none" : "flex", flexDirection: "column", gap: 20, alignItems: "center" }}>
-          <div className="eyebrow">Detroit's white space, for your idea</div>
-          <h1 style={{ fontSize: 56, lineHeight: 1.05, textAlign: "center", maxWidth: "16ch" }}>What business do you want to build?</h1>
+          <div className="eyebrow">{city.name}&rsquo;s white space, for your idea</div>
+          <h1 style={{ fontSize: 56, lineHeight: 1.05, textAlign: "center", maxWidth: "18ch" }}>
+            What business do you want to build in{" "}
+            {/* The city is a link-style picker: a native select laid over the name, so it's keyboard and screen-reader friendly */}
+            <span className="citypick">
+              {city.name}
+              <select value={city.id} onChange={(e) => changeCity(e.target.value)} disabled={busy} aria-label="Choose a city">
+                {CITIES.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              </select>
+            </span>?
+          </h1>
           <div style={{ position: "relative", width: "100%", maxWidth: 760 }}>
             <input className="big" autoFocus maxLength={300} value={ideaText} onChange={(e) => setIdeaText(e.target.value)}
-              placeholder={listening ? "Listening…" : "e.g. a weekend pie and cobbler preorder business"} aria-label="What business do you want to build?"
+              placeholder={listening ? "Listening…" : "e.g. a weekend pie and cobbler preorder business"} aria-label={`What business do you want to build in ${city.name}?`}
               style={{ paddingRight: voiceOk ? 76 : undefined }} />
             {voiceOk && (
               <button type="button" className={`mic ${listening ? "on" : ""}`} onClick={toggleVoice}
@@ -250,7 +267,7 @@ export default function Home() {
                     {it.key === "location" ? (
                       <>
                         <div style={{ display: "flex", gap: 8 }}>
-                          <input maxLength={120} placeholder="Street, intersection or neighborhood, e.g. Mack Ave & Alter Rd" value={q}
+                          <input maxLength={120} placeholder={city.id === "detroit" ? "Street, intersection or neighborhood, e.g. Mack Ave & Alter Rd" : `Street, intersection or neighborhood in ${city.name}`} value={q}
                             onChange={(e) => { setQ(e.target.value); setLocation(null); }}
                             onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); if (q.trim().length > 1) searchPlace(); } }} />
                           <button type="button" className="btn" style={{ marginTop: 0, minHeight: 44 }} disabled={q.trim().length < 2} onClick={searchPlace}>Search</button>
@@ -266,12 +283,12 @@ export default function Home() {
                       <input maxLength={it.key === "budget_usd" ? 9 : it.key === "hours_per_week" ? 2 : 200}
                         inputMode={it.key === "budget_usd" || it.key === "hours_per_week" ? "numeric" : undefined}
                         value={form[it.key as keyof Form]} onChange={set(it.key as keyof Form)}
-                        placeholder={({ interests: "What you enjoy doing", budget_usd: "$ you can put in", hours_per_week: "Hours per week", risk: "e.g. low: can't sign a lease", area: "e.g. Detroit's east side" } as Record<string, string>)[it.key]} />
+                        placeholder={({ interests: "What you enjoy doing", budget_usd: "$ you can put in", hours_per_week: "Hours per week", risk: "e.g. low: can't sign a lease", area: city.id === "detroit" ? "e.g. Detroit's east side" : `e.g. a part of ${city.name} you know` } as Record<string, string>)[it.key]} />
                     )}
                   </div>
                 </div>
               ))}
-              <button className="btn" type="submit" disabled={!ready || busy} style={{ marginTop: 16 }}>{busy ? "Checking Detroit…" : "Check my idea in Detroit"}</button>
+              <button className="btn" type="submit" disabled={!ready || busy} style={{ marginTop: 16 }}>{busy ? `Checking ${city.name}…` : `Check my idea in ${city.name}`}</button>
             </div>
           )}
         </form>
@@ -280,7 +297,7 @@ export default function Home() {
         {(busy || log.length > 0) && !result && (
           <section ref={runRef} style={{ display: "flex", flexWrap: "wrap", gap: 24, scrollMarginTop: 80 }}>
             <div className="card" style={{ flex: "1 1 380px", gap: 18 }}>
-              <h2 style={{ fontSize: 24 }}>Checking your idea in Detroit</h2>
+              <h2 style={{ fontSize: 24 }}>Checking your idea in {city.name}</h2>
               {STAGES.map((st, i) => {
                 const started = log.some(st.match);
                 const state = maxPhase > st.phase ? "done" : started && !error ? "active" : started ? "done" : "pending";

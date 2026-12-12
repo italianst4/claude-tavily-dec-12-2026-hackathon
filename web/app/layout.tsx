@@ -3,8 +3,8 @@ import "mapbox-gl/dist/mapbox-gl.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "White Space Engine · Detroit",
-  description: "Which business is your Detroit neighborhood missing, and where should you start it?",
+  title: "White Space Engine",
+  description: "Which business is your neighborhood missing, and where should you start it? Detroit plus the other 9 Build Day cities.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
