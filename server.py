@@ -6,6 +6,7 @@ from flask import Flask, Response, jsonify, request, send_from_directory
 import engine
 
 app = Flask(__name__, static_folder="web", static_url_path="")
+app.config["MAX_CONTENT_LENGTH"] = 32 * 1024  # a profile is a few hundred bytes; refuse huge bodies
 
 
 @app.get("/")
@@ -22,8 +23,9 @@ def persona():
 def ideas():
     try:
         return jsonify({"ideas": engine.propose_ideas(request.json["profile"])})
-    except Exception as e:
-        return jsonify({"error": str(e)}), 500
+    except Exception:
+        app.logger.exception("ideas failed")
+        return jsonify({"error": "Could not generate ideas. Check the server log."}), 500
 
 
 @app.post("/api/analyze")
@@ -35,8 +37,9 @@ def analyze():
     def work():
         try:
             q.put({"result": engine.analyze(body["profile"], body["idea"], log=lambda m: q.put({"log": m}))})
-        except Exception as e:
-            q.put({"error": str(e)})
+        except Exception:
+            app.logger.exception("analyze failed")
+            q.put({"error": "Analysis failed. Check the server log."})
         q.put(None)
 
     threading.Thread(target=work, daemon=True).start()
@@ -49,4 +52,4 @@ def analyze():
 
 
 if __name__ == "__main__":
-    app.run(port=5050, debug=False, threaded=True)
+    app.run(host="127.0.0.1", port=5050, debug=False, threaded=True)
