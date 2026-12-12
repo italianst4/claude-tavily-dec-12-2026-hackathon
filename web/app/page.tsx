@@ -227,7 +227,6 @@ export default function Home() {
               </button>
             )}
           </div>
-          {!ideaText && <button type="button" className="linkbtn" onClick={useDemo}>Try the demo founder: an east-side home cook with $2,000</button>}
 
           {ideaText.trim().length > 0 && (
             <div className="card" style={{ width: "100%", maxWidth: 760, gap: 4 }}>
