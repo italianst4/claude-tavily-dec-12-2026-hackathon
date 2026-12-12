@@ -1,4 +1,5 @@
 import { z } from "zod";
+import path from "node:path";
 import { createUser, endSession, login, sessionUser, startSession } from "@/lib/db";
 import { guard, jsonError } from "@/lib/security";
 
@@ -27,8 +28,16 @@ export async function POST(req: Request) {
   return withCookie({ user: { email: body.email } }, startSession(id));
 }
 
-/** GET: who is signed in. */
+/** The account panel is shown only where ACCOUNTS_UI=1 is set (the owner's local .env); the public demo hides it. */
+function accountsUi(): boolean {
+  if (process.env.ACCOUNTS_UI === undefined) {
+    try { process.loadEnvFile(path.resolve(process.cwd(), "..", ".env")); } catch { /* optional */ }
+  }
+  return process.env.ACCOUNTS_UI === "1";
+}
+
+/** GET: who is signed in, and whether to show the account panel at all. */
 export async function GET(req: Request) {
   const u = sessionUser(req);
-  return Response.json({ user: u ? { email: u.email } : null }, { headers: { "Cache-Control": "no-store" } });
+  return Response.json({ enabled: accountsUi(), user: u ? { email: u.email } : null }, { headers: { "Cache-Control": "no-store" } });
 }

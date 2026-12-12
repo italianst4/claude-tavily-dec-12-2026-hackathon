@@ -87,9 +87,20 @@ export function saveAnalysis(userId: number, r: AnalysisResult) {
     userId, r.idea.name, r.ran_at, JSON.stringify(r));
 }
 
-export const listAnalyses = (userId: number) =>
-  db().prepare("SELECT id, idea, ran_at FROM analyses WHERE user_id = ? ORDER BY id DESC LIMIT 20").all(userId) as
-    { id: number; idea: string; ran_at: string }[];
+export type RunSummary = { id: number; idea: string; ran_at: string; best: string | null; score: number | null };
+
+/** Profile: account info plus each saved run's best neighborhood and score, read from the stored JSON by SQLite. */
+export function profile(userId: number) {
+  const user = db().prepare("SELECT email, created FROM users WHERE id = ?").get(userId) as { email: string; created: string };
+  const runs = db().prepare(`
+    SELECT a.id, a.idea, a.ran_at,
+      (SELECT json_extract(n.value, '$.name') FROM json_each(a.result, '$.scores.neighborhoods') n
+        ORDER BY json_extract(n.value, '$.total') DESC LIMIT 1) AS best,
+      (SELECT max(json_extract(n.value, '$.total')) FROM json_each(a.result, '$.scores.neighborhoods') n) AS score
+    FROM analyses a WHERE a.user_id = ? ORDER BY a.id DESC LIMIT 20`).all(userId) as RunSummary[];
+  const total = (db().prepare("SELECT count(*) AS c FROM analyses WHERE user_id = ?").get(userId) as { c: number }).c;
+  return { email: user.email, member_since: user.created, total_runs: total, runs };
+}
 
 export function getAnalysis(userId: number, id: number): AnalysisResult | null {
   const row = db().prepare("SELECT result FROM analyses WHERE id = ? AND user_id = ?").get(id, userId) as
