@@ -5,6 +5,7 @@ import { downloadReport } from "@/lib/report";
 import { DEMO_PERSONA, type AnalysisResult, type Place, type Profile, type SignedIdea, type Source } from "@/lib/types";
 import ResultMap from "./ResultMap";
 import SearchMap from "./SearchMap";
+import OnePager from "./OnePager";
 
 const PARTS = [["Supply gap", "gap"], ["Demand signal", "demand"], ["Fit with you", "fit"], ["Low startup cost", "cost"]] as const;
 
@@ -90,6 +91,15 @@ export default function Home() {
     window.addEventListener("keydown", esc);
     return () => window.removeEventListener("keydown", esc);
   }, []);
+
+  /** Browser print -> "Save as PDF", using the print-only one-pager; the title becomes the file name. */
+  function printPlan() {
+    if (!result) return;
+    const prev = document.title;
+    document.title = `White Space plan - ${result.idea.name}`;
+    window.addEventListener("afterprint", () => { document.title = prev; }, { once: true });
+    window.print();
+  }
 
   async function post(url: string, body: unknown) {
     const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -342,12 +352,15 @@ export default function Home() {
             </section>
 
             <div style={{ display: "flex", gap: 20, alignItems: "center", justifyContent: "center", flexWrap: "wrap" }}>
-              <button type="button" className="btn" style={{ marginTop: 0 }} onClick={() => downloadReport(result)}>Download report</button>
+              <button type="button" className="btn" style={{ marginTop: 0 }} onClick={() => printPlan()}>Download 1-page plan (PDF)</button>
+              <button type="button" className="alt" style={{ flex: "none" }} onClick={() => downloadReport(result)}>Download report (Markdown)</button>
               <button type="button" className="linkbtn" onClick={() => setSheet("sources")}>All sources behind this result ›</button>
             </div>
           </>
         )}
       </main>
+
+      {result && <OnePager result={result} profile={profile} ideaText={ideaText} />}
 
       {/* Differentiation modal */}
       {edgeOpen && s && (
