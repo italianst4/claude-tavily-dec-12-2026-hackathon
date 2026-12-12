@@ -35,6 +35,23 @@ No tool takes a low-capital founder's skills and returns *which business, where,
 4. **Why the gap exists, plus a cheap test.** Claude lists the causes, each with a source, and a format that works around them. Then, for the top neighborhood: steps tied to official sources (for example MDARD cottage food rules), a numeric go/no-go target, and a budget that fits.
 5. **Other ideas.** Ideas 2 and 3 show their fit score; clicking one runs the full Detroit analysis for it.
 
+## Sample result (real run, Dec 12 2026, 1:53 PM)
+Persona: an east-side home cook with $2,000, 15 hrs/week, who can't sign a lease. Claude's best-fit idea is **Weekend Cobbler & Pie Preorders** (fit 9/10). Tavily evidence then scored 5 neighborhoods:
+
+| Neighborhood | Gap | Demand | Fit | Cost | **Match** |
+|---|---|---|---|---|---|
+| **Jefferson Chalmers** | 7 | 7 | 7 | 8 | **72** |
+| Osborn | 7 | 5 | 6 | 8 | 64 |
+| Islandview | 5 | 5 | 6 | 8 | 59 |
+| Morningside | 4 | 6 | 6 | 8 | 58 |
+| East English Village | 3 | 6 | 7 | 8 | 56 |
+
+- **Why the gap exists (cited):** Sister Pie closed its Kercheval shop under financial strain ([Crain's](https://www.facebook.com/CrainsDetroit/posts/sister-pie-a-popular-detroit-bakery-is-closing-its-kercheval-avenue-shop-in-west/1782345777223994)). Mother Loaf closed after a lease dispute ([Free Press](https://www.freep.com/story/entertainment/dining/2025/12/16/bevs-bagels-expands-mother-loaf-bakery-closes-in-detroit/87743649007)). A new Jefferson Chalmers cafe needs a ~$150K build-out. → **Skip the storefront: sell preorders from home under Michigan's cottage food exemption.**
+- **Cheap test in Jefferson Chalmers:** preorders by text or Facebook for two weekends, $540 budget (ingredients, tins and boxes, labels, filing, reserve), with steps tied to [MDARD cottage food rules](https://www.michigan.gov/mdard/food-dairy/cottage-food/getting-started-faq).
+- **Go/no-go:** go if there are at least 20 paid preorders across two weekends, with at least 6 from repeat customers or referrals and a profit of at least $8 per item; otherwise rework or stop.
+
+Full output with every source URL: [`samples/east-side-home-cook.json`](samples/east-side-home-cook.json).
+
 ## Challenge requirements
 | Requirement | How we meet it | Where |
 |---|---|---|

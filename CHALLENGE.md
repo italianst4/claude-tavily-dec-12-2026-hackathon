@@ -68,4 +68,4 @@ Push back on anything that won't fit in 75 minutes. Ask more questions to make s
 ## Decisions made against the brief (and why)
 - **Live by default, cache only as a fallback** (brief said cache-only): the judge scores "It works" on live runs and treats cached data on the main path as a faking sign.
 - **No pre-pulled numeric dataset:** real neighborhood names only; supply and demand come from live Tavily results with cited sources, so no unsourced numbers.
-- **Supply gap is an evidence-based 1–5 score, not businesses per 1,000 residents:** there was no time to integrate business-license counts. Spending leakage is cut for the same reason.
+- **Supply gap is an evidence-based 1–10 score, not businesses per 1,000 residents:** there was no time to integrate business-license counts. Spending leakage is cut for the same reason.
