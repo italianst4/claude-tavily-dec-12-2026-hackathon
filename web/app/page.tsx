@@ -202,6 +202,12 @@ export default function Home() {
 
       <main className="wrap" style={{ padding: "56px 24px 80px", display: "flex", flexDirection: "column", gap: 28 }}>
         <Account onOpen={(r) => setResult(r)} refreshKey={result?.ran_at} />
+        {/* Subtle citywide Detroit map behind the first view (one Mapbox Static Images request; CSP img-src allows api.mapbox.com) */}
+        {mapToken && !collapsed && (
+          <div className="bgmap" aria-hidden="true"
+            style={{ backgroundImage: `url(https://api.mapbox.com/styles/v1/mapbox/light-v11/static/-83.08,42.365,10.6,0/1280x800@2x?access_token=${encodeURIComponent(mapToken)})` }} />
+        )}
+
         {/* After submit the form collapses to a one-line summary */}
         {collapsed && (
           <div className="card" style={{ width: "100%", maxWidth: 760, alignSelf: "center", flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16, padding: "18px 24px" }}>
