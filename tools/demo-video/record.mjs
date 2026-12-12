@@ -30,13 +30,15 @@ try {
   await page.route('**/api/**', route=>{
     const path = new URL(route.request().url()).pathname;
     if(path==='/api/map-config') return route.fulfill({json:{token:null}});
+    if(path==='/api/idea') return route.fulfill({json:{idea:{...run.idea,sig:'0'}}});
     if(path==='/api/ideas') return route.fulfill({json:{ideas:run.ideas.map((idea,i)=>({...idea,sig:String(i)}))}});
     if(path==='/api/analyze') return route.fulfill({body:JSON.stringify({result:run})+'\n'});
     return route.abort();
   });
   await page.goto(url,{waitUntil:'networkidle'});
-  for(const [id,key] of Object.entries({sk:'skills',in:'interests',bu:'budget_usd',hr:'hours_per_week',ri:'risk',ar:'area'}))
-    await page.locator('#'+id).fill(String(run.profile[key]));
+  await page.getByRole('textbox',{name:'What business do you want to build?'}).fill(run.idea.name);
+  const ph={skills:"What you're good at, and what you've done",interests:'What you enjoy doing',budget_usd:'$ you can put in',hours_per_week:'Hours per week',risk:"e.g. low: can't sign a lease",area:"e.g. Detroit's east side"};
+  for(const [key,p] of Object.entries(ph)) await page.getByPlaceholder(p,{exact:true}).fill(String(run.profile[key]));
   await page.addStyleTag({content:`
     nextjs-portal,.hdr .wrap>span{display:none!important}
     .hdr .wrap:after{content:'SAVED RUN   /   DETROIT     •     CLAUDE + TAVILY';color:#0956a9;font:bold 14px system-ui;letter-spacing:1px}
@@ -73,11 +75,11 @@ try {
       document.querySelector('.spot')?.classList.remove('spot');
       el.classList.add('spot');
       scrollBy({top:el.getBoundingClientRect().top-y,behavior:'smooth'});
-    },y);
+    },y,{timeout:2500}).catch(e=>console.warn('focus skipped:',e.message.split('\n')[0]));
   }
   const $=s=>page.locator(s).first();
   const title=s=>page.getByRole('heading',{name:s}).first();
-  await at(0,.3); await focus($('#bu'),320);
+  await at(0,.3); await focus(page.getByPlaceholder('$ you can put in'),320);
   await at(0,.76); await focus($('button[type=submit]'),496);
   await at(1); await $('button[type=submit]').click();
   await focus(title(run.idea.name),135);
@@ -87,14 +89,14 @@ try {
   await at(3); await focus(title('Where to start'),100);
   const row=$('tr.row');
   await at(3,.36); await focus(row,220);
-  await at(3,.48); await row.click();
+  await at(3,.48); await row.click({timeout:2500}).catch(()=>console.warn('row click skipped'));
   await focus($('.detail td > div > div:nth-child(2)'),205);
   await at(4); await focus(page.locator('li').filter({hasText:'Mother Loaf'}).first(),265);
   await at(4,.62); await focus(page.getByText('So:',{exact:true}).locator('..'),350);
   await at(5); await focus($('ol li'),170);
   await at(5,.26); await focus(page.getByText('Budget:',{exact:false}).last(),440);
   await at(5,.5); await focus(page.getByText('Go / no-go:',{exact:true}).locator('..'),290);
-  await at(6); const button=page.getByRole('button',{name:'Download report'});
+  await at(6); const button=page.getByRole('button',{name:/Download report/});
   await focus(button,115);
   await at(6,.38);
   const download=page.waitForEvent('download');
