@@ -103,3 +103,16 @@ input.big{max-width:none;width:100%}
   text-decoration-thickness: 3px; text-underline-offset: 6px; cursor: pointer; white-space: nowrap; }
 .citypick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
 .citypick:focus-within { outline: 3px solid rgba(0, 113, 227, .35); outline-offset: 4px; border-radius: 8px; }
+
+/* Account: header avatar / sign-in pill, profile sheet */
+.avatar{flex:none;width:32px;height:32px;border-radius:50%;border:0;background:var(--blue);color:#fff;font:600 14px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.avatar.lg{width:52px;height:52px;font-size:22px;cursor:default}
+.pill{border:1px solid var(--hair);background:#fff;color:var(--text);border-radius:980px;padding:6px 14px;font:500 13px -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer}
+.pill:hover{background:var(--bg)}
+.link{border:0;background:none;color:var(--blue);font:inherit;font-size:15px;cursor:pointer;padding:6px 0;align-self:flex-start}
+.sheet label{display:flex;flex-direction:column;gap:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats>div{background:var(--bg);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.stats strong{font-size:26px;letter-spacing:-.02em}
+.alt.run{flex:none}
+.alt .score{flex:none;font-weight:600;font-size:20px;color:var(--blue)}

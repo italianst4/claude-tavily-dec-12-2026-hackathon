@@ -202,14 +202,16 @@ export default function Home() {
             <span style={{ fontWeight: 600, fontSize: 18, letterSpacing: "-0.02em" }}>White Space Engine</span>
             <span style={{ fontSize: 13, background: "#e8f2ff", color: "#0071e3", padding: "3px 10px", borderRadius: 999, fontWeight: 500 }}>{city.name}</span>
           </div>
-          <span style={{ fontSize: 13, color: result ? (result.from_cache ? "#b25000" : "#1d7f3f") : "#6e6e73" }}>
-            {!result ? "Live: Mapbox + Tavily + Claude" : result.from_cache ? `⚠ Live call failed, so showing the last good live run (${result.ran_at})` : `Live run · ${result.ran_at}`}
-          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            <span style={{ fontSize: 13, color: result ? (result.from_cache ? "#b25000" : "#1d7f3f") : "#6e6e73" }}>
+              {!result ? "Live: Mapbox + Tavily + Claude" : result.from_cache ? `⚠ Live call failed, so showing the last good live run (${result.ran_at})` : `Live run · ${result.ran_at}`}
+            </span>
+            <Account onOpen={(r) => setResult(r)} refreshKey={result?.ran_at} />
+          </div>
         </div>
       </header>
 
       <main className="wrap" style={{ padding: "56px 24px 80px", display: "flex", flexDirection: "column", gap: 28 }}>
-        <Account onOpen={(r) => setResult(r)} refreshKey={result?.ran_at} />
         {/* Subtle citywide map of the chosen city behind the first view (one Mapbox Static Images request; CSP img-src allows api.mapbox.com) */}
         {mapToken && !collapsed && (
           <div key={city.id} className="bgmap" aria-hidden="true"
