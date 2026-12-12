@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { downloadReport } from "@/lib/report";
 import { DEMO_PERSONA, type AnalysisResult, type Place, type Profile, type SignedIdea, type Source } from "@/lib/types";
 import ResultMap from "./ResultMap";
 import SearchMap from "./SearchMap";
@@ -327,7 +328,10 @@ export default function Home() {
               </div>
             </section>
 
-            <button type="button" className="linkbtn" style={{ alignSelf: "center" }} onClick={() => setSheet("sources")}>All sources behind this result ›</button>
+            <div style={{ display: "flex", gap: 20, alignItems: "center", justifyContent: "center", flexWrap: "wrap" }}>
+              <button type="button" className="btn" style={{ marginTop: 0 }} onClick={() => downloadReport(result)}>Download report</button>
+              <button type="button" className="linkbtn" onClick={() => setSheet("sources")}>All sources behind this result ›</button>
+            </div>
           </>
         )}
       </main>
