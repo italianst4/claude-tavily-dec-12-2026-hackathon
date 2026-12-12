@@ -4,7 +4,7 @@
 
 **Built at the Claude Community × Tavily Build Day, Detroit, Dec 12 2026 · Track: Main Street** (opening a business · knowing the local market). Claude Code + Claude API + Tavily.
 
-Demo video: _link coming_ · Sample live run: [`samples/east-side-home-cook.json`](samples/east-side-home-cook.json)
+Latest live run: [`samples/east-side-home-cook-live-219pm.json`](samples/east-side-home-cook-live-219pm.json) ([screenshots](#latest-live-run-driven-end-to-end-by-playwright-dec-12-2026-219-pm))
 
 ## The problem
 A home cook on the east side with $2,000 and 15 hours a week wants to start something. Any chatbot will say "start a bakery." It can't tell her:
@@ -42,7 +42,14 @@ No tool takes a low-capital founder's skills and returns *which business, where,
 9. **Simple results, details on demand.** The form collapses to a one-line summary ("Edit the details") while the check runs. The score counts up, and the page shows only the four meters, the local competition, one line on why the gap exists and the go/no-go test. "How this was calculated" opens a side panel with the worked formula, each part's evidence and a list of ways to improve the score, built from this run's data. The neighborhood comparison, full test plan, evidence and sources open in the same panel. "See how to differentiate" opens a modal.
 10. **1-page business plan (PDF).** A print-only layout built from the result: opportunity and score, founder, where to start, why the gap exists, competition and edge, test plan, budget and sources. Your browser's "Save as PDF" creates the file ([`web/app/OnePager.tsx`](web/app/OnePager.tsx)).
 
-## Sample result (real run, Dec 12 2026, 1:53 PM)
+## Latest live run, driven end to end by Playwright (Dec 12 2026, 2:19 PM)
+We drove the app with the Playwright browser automation: demo founder, location search for "Mack Ave & Alter Rd" (Mapbox), then the full Tavily + Claude analysis. It finished in about 40 seconds with **Jefferson Chalmers scoring 85/100**. Output: [`samples/east-side-home-cook-live-219pm.json`](samples/east-side-home-cook-live-219pm.json) · its founder report: [`…report.md`](samples/east-side-home-cook-live-219pm.report.md). Scores differ from the 1:53 run because the evidence is live and this run is anchored on a searched location.
+
+| Start | Live progress | Results (full page) |
+|---|---|---|
+| ![Start screen](samples/screenshots/1-start.png) | ![Live progress](samples/screenshots/2-live-progress.png) | ![Results](samples/screenshots/3-results.png) |
+
+### Earlier run with full breakdown (Dec 12 2026, 1:53 PM, before the Mapbox step)
 > [`samples/mack-and-alter-home-cook.json`](samples/mack-and-alter-home-cook.json) (1:59 PM) shows the current flow: Mapbox neighborhoods and competitors around Mack & Alter, plus the competitive edge. [`samples/chicago-wicker-park-baker.json`](samples/chicago-wicker-park-baker.json) is the same flow in Chicago (live run, 1:36 PM CT): Mapbox found Wicker Park, Humboldt Park, West Town, River North and Lincoln Park plus 10 nearby bakeries, and Tavily extracted chicago.gov's cottage food registration page for the rules. The east-side run below was made before the Mapbox step was added, so it uses the 5 default east-side neighborhoods and has no map or competitor section.
 
 Persona: an east-side home cook with $2,000, 15 hrs/week, who can't sign a lease. Claude's best-fit idea is **Weekend Cobbler & Pie Preorders** (fit 9/10). Tavily evidence then scored 5 neighborhoods:
@@ -61,21 +68,14 @@ Persona: an east-side home cook with $2,000, 15 hrs/week, who can't sign a lease
 
 Scores are Claude's judgment from the cited evidence, not counts of businesses or residents. Full output with every source URL: [`samples/east-side-home-cook.json`](samples/east-side-home-cook.json).
 
-### Second live run, driven end to end by Playwright (Dec 12 2026, 2:19 PM)
-We drove the app with the Playwright browser automation: demo founder, location search for "Mack Ave & Alter Rd" (Mapbox), then the full Tavily + Claude analysis. It finished in about 40 seconds with **Jefferson Chalmers scoring 85/100**. Output: [`samples/east-side-home-cook-live-219pm.json`](samples/east-side-home-cook-live-219pm.json) · its founder report: [`…report.md`](samples/east-side-home-cook-live-219pm.report.md). Scores differ from the 1:53 run because the evidence is live and this run is anchored on a searched location.
-
-| Start | Live progress | Results (full page) |
-|---|---|---|
-| ![Start screen](samples/screenshots/1-start.png) | ![Live progress](samples/screenshots/2-live-progress.png) | ![Results](samples/screenshots/3-results.png) |
-
 ## Challenge requirements
 **By official judging criterion** (Local impact breaks ties):
 | Criterion | Evidence | Where |
 |---|---|---|
-| **Local impact** | 5 real east-side neighborhoods; Detroit sources preferred (r/Detroit, BridgeDetroit, Outlier, Free Press…); rules from detroitmi.gov and michigan.gov; cited Detroit data in [Why this matters](#why-this-matters-in-detroit-tavily-research) | [`web/lib/engine.ts`](web/lib/engine.ts), [sample result](#sample-result-real-run-dec-12-2026-153-pm) |
+| **Local impact** | 5 real east-side neighborhoods; Detroit sources preferred (r/Detroit, BridgeDetroit, Outlier, Free Press…); rules from detroitmi.gov and michigan.gov; cited Detroit data in [Why this matters](#why-this-matters-in-detroit-tavily-research) | [`web/lib/engine.ts`](web/lib/engine.ts), [sample result](#latest-live-run-driven-end-to-end-by-playwright-dec-12-2026-219-pm) |
 | **It works** | One command runs it; a real live run is saved, and the table above comes straight from it | [Run it](#run-it), [`samples/`](samples/) |
 | **Real Claude + Tavily** | Up to 18 Tavily calls per analysis (search with domain preference, official-domain search, extract with query); Claude returns structured scores, a diagnosis and a plan; the total is computed in code | [`web/lib/engine.ts`](web/lib/engine.ts) `gatherEvidence`, `score` |
-| **Originality** | Explains *why* the gap exists and picks a format that gets around it, instead of just saying a gap exists | [sample result](#sample-result-real-run-dec-12-2026-153-pm) |
+| **Originality** | Explains *why* the gap exists and picks a format that gets around it, instead of just saying a gap exists | [sample result](#latest-live-run-driven-end-to-end-by-playwright-dec-12-2026-219-pm) |
 | **Usefulness** | A lease-free cheap test with official-rule steps, a budget and a numeric go/no-go target | sample `cheap_test` |
 
 **By build requirement:**
@@ -99,7 +99,7 @@ browser ──POST /api/idea──▶ Claude (structures the founder's idea; HMA
                    ├ search  why businesses close / never open                  → why the gap exists
                    └ search  official domains only → extract with query         → rules for the cheap test
 ```
-- **Next.js 16 app** in [`web/`](web/). The page ([`app/page.tsx`](web/app/page.tsx)) implements our results-screen design. The API routes ([`app/api/ideas`](web/app/api/ideas/route.ts), [`app/api/analyze`](web/app/api/analyze/route.ts)) run on the server only and stream progress lines (Tavily evidence gathering, then Claude scoring) while the analysis runs.
+- **Next.js 16 app** in [`web/`](web/). The page ([`app/page.tsx`](web/app/page.tsx)) implements our results-screen design. The API routes ([`app/api/details`](web/app/api/details/route.ts), [`app/api/idea`](web/app/api/idea/route.ts), [`app/api/analyze`](web/app/api/analyze/route.ts)) run on the server only and stream progress lines (Tavily evidence gathering, then Claude scoring) while the analysis runs.
 - **Tavily:** `searchDepth: "advanced"` with `includeDomains: [reddit.com, bridgedetroit.com, outliermedia.org, freep.com, crainsdetroit.com, planetdetroit.org, …]` and `includeDomainsMode: "prefer"`, so Detroit sources rank first without hiding others. Rules come from `includeDomains: [detroitmi.gov, michigan.gov, waynecounty.com]` only, then `extract(urls, { query, chunksPerSource: 3 })` pulls the relevant passages from those official pages.
 - **Claude API (`claude-sonnet-5-5`):** told to use only the evidence and cite URLs from it, to separate *why* a gap exists from *whether* it exists, and to differentiate neighborhoods only where the evidence differs. The total is computed in code, not by the model.
 - **Live first, cache as fallback:** every run is live. Each good run is saved server-side, and it is replayed only if a live call fails, with a visible warning in the header.
@@ -122,7 +122,7 @@ browser ──POST /api/idea──▶ Claude (structures the founder's idea; HMA
 ```bash
 cp .env.example .env          # add TAVILY_API_KEY, ANTHROPIC_API_KEY, MAPBOX_TOKEN (pk.) (repo root; web/.env.local also works)
 cd web && npm install
-npm run build && npm start    # open http://localhost:3000 (prefilled with the demo persona)
+npm run build && npm start    # open http://localhost:3000 (click 'fill demo founder' for the demo persona)
 ```
 
 ## Limits & what's next
