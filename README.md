@@ -58,6 +58,13 @@ Persona: an east-side home cook with $2,000, 15 hrs/week, who can't sign a lease
 
 Scores are Claude's judgment from the cited evidence, not counts of businesses or residents. Full output with every source URL: [`samples/east-side-home-cook.json`](samples/east-side-home-cook.json).
 
+### Second live run, driven end to end by Playwright (Dec 12 2026, 2:19 PM)
+We drove the app with the Playwright browser automation: demo founder, location search for "Mack Ave & Alter Rd" (Mapbox), then the full Tavily + Claude analysis. It finished in about 40 seconds with **Jefferson Chalmers scoring 85/100**. Output: [`samples/east-side-home-cook-live-219pm.json`](samples/east-side-home-cook-live-219pm.json) · its founder report: [`…report.md`](samples/east-side-home-cook-live-219pm.report.md). Scores differ from the 1:53 run because the evidence is live and this run is anchored on a searched location.
+
+| Start | Live progress | Results (full page) |
+|---|---|---|
+| ![Start screen](samples/screenshots/1-start.png) | ![Live progress](samples/screenshots/2-live-progress.png) | ![Results](samples/screenshots/3-results.png) |
+
 ## Challenge requirements
 **By official judging criterion** (Local impact breaks ties):
 | Criterion | Evidence | Where |

@@ -9,3 +9,5 @@ cache/
 web/.next/
 web/.cache/
 *.tsbuildinfo
+.playwright-mcp/
+web/.cache/
