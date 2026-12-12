@@ -14,6 +14,11 @@ export type Profile = {
 };
 
 export type Place = { label: string; lng: number; lat: number };
+/** Checklist answers Claude found in the founder's own description ("" or 0 = not mentioned). */
+export type Details = {
+  skills: string; interests: string; budget_usd: number; hours_per_week: number;
+  risk: string; area: string; place: string; city: string;
+};
 export type PlacePoint = { name: string; lng: number; lat: number };
 export type Competitor = { name: string; address: string; category: string; lng: number; lat: number; web?: Source[] };
 export type Edge = { idea: string; beats: string; why: string; source?: string };

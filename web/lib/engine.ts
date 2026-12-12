@@ -1,12 +1,14 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
+import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
+import { z } from "zod";
 import { tavily } from "@tavily/core";
 import { createHash } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { cityById, type City } from "./cities";
+import { CITIES, CITY_IDS, cityById, type City } from "./cities";
 import { mapToken, nearbyCompetitors, nearbyNeighborhoods } from "./mapbox";
-import type { AnalysisResult, Competitor, Evidence, Idea, Neighborhood, Part, PlacePoint, Profile, Scores, Source } from "./types";
+import type { AnalysisResult, Competitor, Details, Evidence, Idea, Neighborhood, Part, PlacePoint, Profile, Scores, Source } from "./types";
 
 const MODEL = "claude-sonnet-5-5";
 const CACHE_DIR = path.join(process.cwd(), ".cache");
@@ -104,6 +106,44 @@ Return ONLY JSON:
 Order ideas best fit first.`;
   const out = await askJson(prompt, 2000);
   return (Array.isArray(out?.ideas) ? out.ideas : []).slice(0, 3).map(normalizeIdea);
+}
+
+// ---------- Step 0: as the founder types or talks, Claude fills the checklist from their own words ----------
+const DetailsOut = z.object({
+  skills: z.string(), interests: z.string(), budget_usd: z.number().int(), hours_per_week: z.number().int(),
+  risk: z.string(), area: z.string(), place: z.string(), city: z.enum(["none", ...CITY_IDS]),
+});
+
+export async function extractDetails(text: string, cityId: string): Promise<Details> {
+  const { claude } = clients();
+  const city = cityById(cityId);
+  const prompt = `${UNTRUSTED}
+
+A would-be founder is describing, by typing or speaking, the business they want to start. Pull out ONLY what their
+words actually say about them. Use "" (or 0 for numbers) for anything they haven't said. Never guess or infer.
+<profile>${JSON.stringify({ description: text })}</profile>
+
+- skills: their skills, experience or background, short, in their words
+- interests: what they enjoy doing
+- budget_usd: money they can put in, whole dollars ('two grand' = 2000)
+- hours_per_week: hours a week they can spend, only if they give a number of hours
+- risk: how much risk they can take, e.g. 'low: can't sign a lease'
+- area: the part of the city they know or live in, e.g. 'the east side'
+- place: a specific street, intersection, landmark or neighborhood where they want to start, as a map search, e.g. 'Mack Ave and Alter Rd'
+- city: the city they say they want to start in, as one of ${JSON.stringify(CITIES.map((c) => [c.id, c.name]))}; "none" if they don't name one (they are currently on ${city.name})`;
+  const msg = await claude.messages.parse({
+    model: MODEL, max_tokens: 4000,
+    output_config: { effort: "low", format: zodOutputFormat(DetailsOut) },
+    messages: [{ role: "user", content: prompt }],
+  });
+  const o = msg.parsed_output;
+  if (!o) return { skills: "", interests: "", budget_usd: 0, hours_per_week: 0, risk: "", area: "", place: "", city: "none" };
+  // Bounded to the same limits as the form fields before it reaches the browser.
+  return {
+    skills: str(o.skills, 600), interests: str(o.interests, 200), risk: str(o.risk, 200), area: str(o.area, 100),
+    place: str(o.place, 120), budget_usd: num(o.budget_usd, 0, 1_000_000), hours_per_week: num(o.hours_per_week, 0, 80),
+    city: CITY_IDS.includes(o.city) ? o.city : "none",
+  };
 }
 
 /** The founder's own idea, structured by Claude (category for searching, format, fit). */

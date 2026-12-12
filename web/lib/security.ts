@@ -36,7 +36,8 @@ export const ProfileSchema = z
   // The searched spot must sit inside the chosen city's bounds.
   .refine((p) => !p.location || inCity(cityById(p.city), p.location.lng, p.location.lat), "Location must be in the chosen city");
 
-export const IdeaTextBody = z.object({ profile: ProfileSchema, idea_text: z.string().trim().min(3).max(300) }).strict();
+export const IdeaTextBody = z.object({ profile: ProfileSchema, idea_text: z.string().trim().min(3).max(600) }).strict();
+export const DetailsBody = z.object({ text: z.string().trim().min(3).max(600), city: z.enum(CITY_IDS).default("detroit") }).strict();
 export const GeocodeBody = z.object({ q: z.string().trim().min(2).max(120), city: z.enum(CITY_IDS).default("detroit") }).strict();
 
 export const IdeaSchema = z

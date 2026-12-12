@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { downloadReport } from "@/lib/report";
 import { CITIES, DEFAULT_CITY, cityById } from "@/lib/cities";
-import { DEMO_PERSONA, type AnalysisResult, type Place, type Profile, type SignedIdea, type Source } from "@/lib/types";
+import { DEMO_PERSONA, type AnalysisResult, type Details, type Place, type Profile, type SignedIdea, type Source } from "@/lib/types";
 import ResultMap from "./ResultMap";
 import SearchMap from "./SearchMap";
 import OnePager from "./OnePager";
@@ -63,10 +63,15 @@ export default function Home() {
   const [cityId, setCityId] = useState(DEFAULT_CITY);
   // The checklist item being edited stays open; answered items fold into a one-line summary.
   const [editing, setEditing] = useState<string | null>(null);
+  // Answers Claude filled from the description. Those can be refreshed as the founder says more; anything they type themselves wins.
+  const autoKeys = useRef(new Set<string>());
+  const autoPlace = useRef("");
+  const [reading, setReading] = useState(false);
+  const [filledNote, setFilledNote] = useState("");
   const city = cityById(cityId);
   function changeCity(id: string) {
     // A searched spot only makes sense inside its own city.
-    setCityId(id); setLocation(null); setPlaces([]); setQ(""); setGeoMsg("");
+    setCityId(id); setLocation(null); setPlaces([]); setQ(""); setGeoMsg(""); autoPlace.current = "";
     if (form.area === DEMO_PERSONA.area || form.area === city.name) setForm((f) => ({ ...f, area: "" }));
   }
   const runRef = useRef<HTMLDivElement>(null);
@@ -88,7 +93,7 @@ export default function Home() {
     rec.onresult = (e: any) => {
       let t = "";
       for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
-      setIdeaText((base + t).slice(0, 300));
+      setIdeaText((base + t).slice(0, 600));
     };
     rec.onend = () => setListening(false);
     rec.onerror = () => setListening(false);
@@ -190,12 +195,61 @@ export default function Home() {
   const s = result?.scores;
   const top = s?.neighborhoods[0];
   const comps = result?.evidence.competitors || [];
+  // Latest values for the async fill below (the timer and the request outlive the render that started them).
+  const live = useRef({ cityId, location, mapToken, form });
+  live.current = { cityId, location, mapToken, form };
+  async function applyDetails(d: Details) {
+    const { cityId: cur, location: loc, mapToken: tok, form: f } = live.current;
+    let cid = cur;
+    if (d.city !== "none" && d.city !== cur) { changeCity(d.city); cid = d.city; }
+    const filled: string[] = [];
+    const next = { ...f };
+    (["skills", "interests", "risk", "area"] as const).forEach((k) => {
+      if (d[k] && (!f[k].trim() || autoKeys.current.has(k)) && d[k] !== f[k]) { next[k] = d[k]; autoKeys.current.add(k); filled.push(k); }
+    });
+    (["budget_usd", "hours_per_week"] as const).forEach((k) => {
+      const v = d[k] > 0 ? String(d[k]) : "";
+      if (v && (!f[k].trim() || autoKeys.current.has(k)) && v !== f[k]) { next[k] = v; autoKeys.current.add(k); filled.push(k); }
+    });
+    if (filled.length) setForm(next);
+    // A place they named: search it in the (possibly new) city and pick the best match, unless they chose one themselves.
+    if (tok && d.place && d.place !== autoPlace.current && (!loc || autoPlace.current || cid !== cur)) {
+      autoPlace.current = d.place;
+      try {
+        const { places } = await (await post("/api/geocode", { q: d.place, city: cid })).json();
+        if (places.length) { setLocation(places[0]); setQ(places[0].label); setPlaces([]); setGeoMsg(""); filled.push("location"); }
+        else { setQ(d.place); }
+      } catch { /* the field stays open for them to search */ }
+    }
+    if (filled.length) setFilledNote(`Claude filled ${filled.length} detail${filled.length > 1 ? "s" : ""} from what you said`);
+  }
+
+  // Typed or spoken: a moment after the description stops changing, Claude reads it and fills what it can.
+  const lastRead = useRef("");
+  const readSeq = useRef(0);
+  useEffect(() => {
+    const text = ideaText.trim();
+    if (busy || collapsed || text.length < 12 || text === lastRead.current) return;
+    const t = setTimeout(async () => {
+      lastRead.current = text;
+      const seq = ++readSeq.current;
+      setReading(true);
+      try {
+        const { details } = await (await post("/api/details", { text, city: cityId })).json();
+        if (seq === readSeq.current) await applyDetails(details);
+      } catch { /* best effort: the checklist still works by hand */ }
+      finally { if (seq === readSeq.current) setReading(false); }
+    }, listening ? 1400 : 900);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ideaText, listening, busy, collapsed]);
+
   const summary = (k: keyof Form | "location") =>
     k === "location" ? (location?.label.split(",").slice(0, 2).join(",") ?? "")
       : k === "budget_usd" ? `$${(Number(form.budget_usd.replace(/[^0-9.]/g, "")) || 0).toLocaleString()}`
       : k === "hours_per_week" ? `${form.hours_per_week} hrs a week`
       : form[k].trim();
-  const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form, [k]: e.target.value });
+  const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => { autoKeys.current.delete(k); setForm({ ...form, [k]: e.target.value }); };
   const group = (title: string, list: Source[] = []) => (
     <div key={title} style={{ marginBottom: 14 }}><strong>{title}</strong><ul>{list.map((x, i) => <li key={i}>{x.title} <Src url={x.url} /></li>)}</ul></div>
   );
@@ -251,8 +305,10 @@ export default function Home() {
             </span>?
           </h1>
           <div style={{ position: "relative", width: "100%", maxWidth: 760 }}>
-            <input className="big" autoFocus maxLength={300} value={ideaText} onChange={(e) => setIdeaText(e.target.value)}
-              placeholder={listening ? "Listening…" : "e.g. a weekend pie and cobbler preorder business"} aria-label={`What business do you want to build in ${city.name}?`}
+            <textarea className="big" rows={1} autoFocus maxLength={600} value={ideaText} onChange={(e) => setIdeaText(e.target.value)}
+              ref={(el) => { if (el) { el.style.height = "auto"; el.style.height = `${el.scrollHeight}px`; } }}
+              onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); (e.currentTarget.form as HTMLFormElement | null)?.requestSubmit(); } }}
+              placeholder={listening ? "Listening…" : "e.g. weekend pie preorders. I'm a home baker with $2,000 and 15 hours a week"} aria-label={`What business do you want to build in ${city.name}?`}
               style={{ paddingRight: voiceOk ? 76 : undefined }} />
             {voiceOk && (
               <button type="button" className={`mic ${listening ? "on" : ""}`} onClick={toggleVoice}
@@ -262,6 +318,11 @@ export default function Home() {
             )}
           </div>
 
+          {(reading || filledNote) && ideaText.trim().length > 0 && (
+            <div className="muted" aria-live="polite" style={{ marginTop: -8, fontSize: 14 }}>
+              {reading ? <><span className="dot" /> Claude is reading what you said…</> : <>✦ {filledNote}</>}
+            </div>
+          )}
           {ideaText.trim().length > 0 && (
             <div className="card" style={{ width: "100%", maxWidth: 760, gap: 4 }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8, gap: 8, flexWrap: "wrap" }}>
@@ -287,13 +348,13 @@ export default function Home() {
                       <>
                         <div style={{ display: "flex", gap: 8 }}>
                           <input maxLength={120} autoFocus={editing === "location"} placeholder={city.id === "detroit" ? "Street, intersection or neighborhood, e.g. Mack Ave & Alter Rd" : `Street, intersection or neighborhood in ${city.name}`} value={q}
-                            onChange={(e) => { setQ(e.target.value); setLocation(null); }}
+                            onChange={(e) => { setQ(e.target.value); setLocation(null); autoPlace.current = ""; }}
                             onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); if (q.trim().length > 1) searchPlace(); } }} />
                           <button type="button" className="btn" style={{ marginTop: 0, minHeight: 44 }} disabled={q.trim().length < 2} onClick={searchPlace}>Search</button>
                         </div>
                         {geoMsg && <span className="muted">{geoMsg}</span>}
                         {places.map((pl, i) => (
-                          <button key={i} type="button" className="alt" style={{ flex: "none" }} onClick={() => { setLocation(pl); setPlaces([]); setQ(pl.label); setEditing(null); }}>📍 {pl.label}</button>
+                          <button key={i} type="button" className="alt" style={{ flex: "none" }} onClick={() => { setLocation(pl); setPlaces([]); setQ(pl.label); setEditing(null); autoPlace.current = ""; }}>📍 {pl.label}</button>
                         ))}
                       </>
                     ) : it.key === "skills" ? (
