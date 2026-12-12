@@ -32,10 +32,13 @@ No tool takes a low-capital founder's skills and returns *which business, where,
 
 ## What it does
 1. **Profile → 3 ideas (Claude).** You enter your skills, interests, budget, hours and how much risk you can take. Claude returns 3 lease-free business ideas, each with a format and a 1–10 fit score. This step is deliberately thin, because the local evidence is the point.
-2. **Best fit → live Detroit evidence (Tavily).** For 5 real east-side neighborhoods (Jefferson Chalmers, Morningside, East English Village, Osborn, Islandview), Tavily finds existing competitors, food-access and venue reporting, resident demand signals, reasons the gap exists, and the official rules.
-3. **Score every neighborhood (Claude).** Each part (gap, demand, fit, cost) is scored 1–10 with its reasoning and source URLs. **Match = 10 × ⁴√(gap × demand × fit × cost)**, out of 100. It's still the product, so one weak part sinks the match, but on a 0–100 scale.
-4. **Why the gap exists, plus a cheap test.** Claude lists the causes, each with a source, and a format that works around them. Then, for the top neighborhood: steps tied to official sources (for example MDARD cottage food rules), a numeric go/no-go target, and a budget that fits.
-5. **Other ideas.** Ideas 2 and 3 show their fit score; clicking one runs the full Detroit analysis for it.
+2. **Pick a spot (Mapbox, optional).** Search any Detroit address, intersection or neighborhood. Mapbox geocoding is limited to the city, and reverse geocoding finds the searched neighborhood plus its nearest neighbors. Mapbox POI search also finds real nearby businesses in the idea's category. With no spot chosen, it uses 5 east-side neighborhoods.
+3. **Best fit → live Detroit evidence (Tavily).** For those neighborhoods (by default Jefferson Chalmers, Morningside, East English Village, Osborn and Islandview), Tavily finds existing competitors, food-access and venue reporting, resident demand signals, reasons the gap exists, the official rules, and reviews and news on the closest competitors Mapbox found.
+4. **Score every neighborhood (Claude).** Each part (gap, demand, fit, cost) is scored 1–10 with its reasoning and source URLs. **Match = 10 × ⁴√(gap × demand × fit × cost)**, out of 100. It's still the product, so one weak part sinks the match, but on a 0–100 scale.
+5. **Why the gap exists, plus a cheap test.** Claude lists the causes, each with a source, and a format that works around them. Then, for the top neighborhood: steps tied to official sources (for example MDARD cottage food rules), a numeric go/no-go target, and a budget that fits.
+6. **Your competitive edge (Claude).** From the real nearby competitors (Mapbox) and what reviews and news say about them (Tavily), Claude proposes 3 specific ways to beat them, each naming the competitor or gap it beats, with a source. In the Mack & Alter sample: preorders with porch pickup against the Kercheval storefront bakeries, Southern desserts in party sizes against a cupcake shop and a French bakery, and serving the Jefferson Chalmers blocks that the Grosse Pointe bakery cluster skips ([`samples/mack-and-alter-home-cook.json`](samples/mack-and-alter-home-cook.json)).
+7. **Map.** A Mapbox map shows the scored neighborhoods with their match and every competitor as a pin.
+8. **Other ideas.** Ideas 2 and 3 show their fit score; clicking one runs the full Detroit analysis for it.
 
 ## Sample result (real run, Dec 12 2026, 1:53 PM)
 Persona: an east-side home cook with $2,000, 15 hrs/week, who can't sign a lease. Claude's best-fit idea is **Weekend Cobbler & Pie Preorders** (fit 9/10). Tavily evidence then scored 5 neighborhoods:
@@ -100,11 +103,12 @@ browser ──POST /api/ideas──▶ Claude (3 ideas, each HMAC-signed)
 - **Prompt-injection hardening:** user input and web evidence go to Claude inside `<profile>`/`<evidence>` tags, marked as data, never instructions. Model output is normalized to a bounded schema before it reaches the browser.
 - **Output safety:** React escapes all text, links render only for `http(s)` URLs with `rel="noopener noreferrer"`, and nothing uses `dangerouslySetInnerHTML`.
 - **Headers:** a CSP that allows this site's own origin only (`default-src 'self'`, `frame-ancestors 'none'`, `object-src 'none'`), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy: no-referrer`, a locked-down `Permissions-Policy`, and no `X-Powered-By` header.
+- **Mapbox:** geocoding, reverse geocoding and POI search run server-side through [`/api/geocode`](web/app/api/geocode/route.ts) and [`lib/mapbox.ts`](web/lib/mapbox.ts), with the same origin check, a rate limit and a 120-character query cap. Results and locations outside Detroit's bounding box are refused, and neighborhoods and competitors are always derived on the server, never taken from the browser. Only a public `pk.` token is ever sent to the browser, for map tiles; restrict it to your URLs in the Mapbox dashboard. The CSP adds only Mapbox's tile and API hosts, plus `blob:` workers for the map. Map labels use `textContent` and popups use `setText`, never HTML.
 - **Errors** shown to users are generic; details are logged on the server only. The server binds to 127.0.0.1 only.
 
 ## Run it
 ```bash
-cp .env.example .env          # add TAVILY_API_KEY and ANTHROPIC_API_KEY (repo root; web/.env.local also works)
+cp .env.example .env          # add TAVILY_API_KEY, ANTHROPIC_API_KEY, MAPBOX_TOKEN (pk.) (repo root; web/.env.local also works)
 cd web && npm install
 npm run build && npm start    # open http://localhost:3000 (prefilled with the demo persona)
 ```
