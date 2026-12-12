@@ -52,7 +52,7 @@ Persona: an east-side home cook with $2,000, 15 hrs/week, who can't sign a lease
 - **Cheap test in Jefferson Chalmers:** preorders by text or Facebook for two weekends, $540 budget (ingredients, tins and boxes, labels, filing, reserve), with steps tied to [MDARD cottage food rules](https://www.michigan.gov/mdard/food-dairy/cottage-food/getting-started-faq).
 - **Go/no-go:** go if there are at least 20 paid preorders across two weekends, with at least 6 from repeat customers or referrals and a profit of at least $8 per item; otherwise rework or stop.
 
-Full output with every source URL: [`samples/east-side-home-cook.json`](samples/east-side-home-cook.json).
+Scores are Claude's judgment from the cited evidence, not counts of businesses or residents. Full output with every source URL: [`samples/east-side-home-cook.json`](samples/east-side-home-cook.json).
 
 ## Challenge requirements
 **By official judging criterion** (Local impact breaks ties):
@@ -85,7 +85,7 @@ browser ──POST /api/ideas──▶ Claude (3 ideas, each HMAC-signed)
                    ├ search  why businesses close / never open                  → why the gap exists
                    └ search  official domains only → extract with query         → rules for the cheap test
 ```
-- **Next.js 16 app** in [`web/`](web/). The page ([`app/page.tsx`](web/app/page.tsx)) implements our results-screen design. The API routes ([`app/api/ideas`](web/app/api/ideas/route.ts), [`app/api/analyze`](web/app/api/analyze/route.ts)) run on the server only and stream real progress, so the demo shows each Tavily and Claude step as it happens.
+- **Next.js 16 app** in [`web/`](web/). The page ([`app/page.tsx`](web/app/page.tsx)) implements our results-screen design. The API routes ([`app/api/ideas`](web/app/api/ideas/route.ts), [`app/api/analyze`](web/app/api/analyze/route.ts)) run on the server only and stream progress lines (Tavily evidence gathering, then Claude scoring) while the analysis runs.
 - **Tavily:** `searchDepth: "advanced"` with `includeDomains: [reddit.com, bridgedetroit.com, outliermedia.org, freep.com, crainsdetroit.com, planetdetroit.org, …]` and `includeDomainsMode: "prefer"`, so Detroit sources rank first without hiding others. Rules come from `includeDomains: [detroitmi.gov, michigan.gov, waynecounty.com]` only, then `extract(urls, { query, chunksPerSource: 3 })` pulls the relevant passages from those official pages.
 - **Claude API (`claude-sonnet-5-5`):** told to use only the evidence and cite URLs from it, to separate *why* a gap exists from *whether* it exists, and to differentiate neighborhoods only where the evidence differs. The total is computed in code, not by the model.
 - **Live first, cache as fallback:** every run is live. Each good run is saved server-side, and it is replayed only if a live call fails, with a visible warning in the header.
