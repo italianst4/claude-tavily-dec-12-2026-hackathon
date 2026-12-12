@@ -231,8 +231,8 @@ export default function Home() {
         {/* 1. One question; the checklist appears as they type */}
         <form onSubmit={submit} style={{ display: collapsed ? "none" : "flex", flexDirection: "column", gap: 20, alignItems: "center" }}>
           <div className="eyebrow">{city.name}&rsquo;s white space, for your idea</div>
-          <h1 style={{ fontSize: 56, lineHeight: 1.05, textAlign: "center", maxWidth: "18ch" }}>
-            What business do you want to build in{" "}
+          <h1 style={{ fontSize: "clamp(34px, 5.6vw, 56px)", lineHeight: 1.08, textAlign: "center", maxWidth: 960 }}>
+            What business do you want<br />to build in{" "}
             {/* The city is a link-style picker: a native select laid over the name, so it's keyboard and screen-reader friendly */}
             <span className="citypick">
               {city.name}

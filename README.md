@@ -43,7 +43,7 @@ No tool takes a low-capital founder's skills and returns *which business, where,
 10. **1-page business plan (PDF).** A print-only layout built from the result: opportunity and score, founder, where to start, why the gap exists, competition and edge, test plan, budget and sources. Your browser's "Save as PDF" creates the file ([`web/app/OnePager.tsx`](web/app/OnePager.tsx)).
 
 ## Sample result (real run, Dec 12 2026, 1:53 PM)
-> [`samples/mack-and-alter-home-cook.json`](samples/mack-and-alter-home-cook.json) (1:59 PM) shows the current flow: Mapbox neighborhoods and competitors around Mack & Alter, plus the competitive edge. The east-side run below was made before the Mapbox step was added, so it uses the 5 default east-side neighborhoods and has no map or competitor section.
+> [`samples/mack-and-alter-home-cook.json`](samples/mack-and-alter-home-cook.json) (1:59 PM) shows the current flow: Mapbox neighborhoods and competitors around Mack & Alter, plus the competitive edge. [`samples/chicago-wicker-park-baker.json`](samples/chicago-wicker-park-baker.json) is the same flow in Chicago (live run, 1:36 PM CT): Mapbox found Wicker Park, Humboldt Park, West Town, River North and Lincoln Park plus 10 nearby bakeries, and Tavily extracted chicago.gov's cottage food registration page for the rules. The east-side run below was made before the Mapbox step was added, so it uses the 5 default east-side neighborhoods and has no map or competitor section.
 
 Persona: an east-side home cook with $2,000, 15 hrs/week, who can't sign a lease. Claude's best-fit idea is **Weekend Cobbler & Pie Preorders** (fit 9/10). Tavily evidence then scored 5 neighborhoods:
 

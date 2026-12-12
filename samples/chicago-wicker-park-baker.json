@@ -1,0 +1,775 @@
+{
+  "idea": {
+    "name": "Wicker Park Weekend Pie & Cobbler Preorders",
+    "category": "bakery",
+    "format": "preorder/delivery",
+    "why_fits": "Ten years of family recipes and a love of baking suit a weekend-only preorder model that fits 15 hours a week, avoids a lease, and keeps startup costs well under the $2,000 budget, though it will need Illinois cottage food compliance (or a licensed commissary kitchen if selling beyond cottage food limits) and a simple online order form.",
+    "est_startup_cost_usd": 1200,
+    "fit": 8
+  },
+  "evidence": {
+    "supply": {
+      "Wicker Park": [
+        {
+          "title": "Tous Les Jours Bakery & Caf\u00e9 - Wicker Park - Bakery in Wicker Park, Chicago | Reviews, Photos & Information on Postcard",
+          "url": "https://www.postcard.inc/places/tous-les-jours-chicago",
+          "snippet": "French pastries, cakes, and breads with cloud cakes and macarons\n\n1726 W Division St, Chicago, IL 60622 Get directions\n\n$10\u201320\n\n\"Chicago is fortunate to have two locations of this Korean chain, which offers French pastries and boba tea. The pastries "
+        },
+        {
+          "title": "Chicago Bakeries & Treats: 30 Best Sweet Spots",
+          "url": "https://www.choosechicago.com/blog/dining/30-of-the-best-bakeries-in-chicago",
+          "snippet": "# Classic and long-standing bakeries in Chicago\nWeber\u2019s Bakery: Established in 1930, this family-owned bakery has been serving the community for generations. The southwest side bakery offers signature items like butter cookies, Danish pastries, choco"
+        },
+        {
+          "title": "Mindy's Bakery - Review - Wicker Park - Chicago - The Infatuation",
+          "url": "https://theinfatuation.com/chicago/reviews/mindys-bakery",
+          "snippet": "# Mindy\u2019s Bakery\n1623 N Milwaukee Ave , Chicago, IL 60647\n\n$$$$\n\nBakery/Cafe\n\nWicker Park\n\nWebsiteDirections\n(773) 489 1747\n\nCHIReview\n\n$$$$\n\nBakery/Cafe\n\nWicker Park\n\n1623 N Milwaukee Ave , Chicago, IL 60647\n\nMindy's Bakery image\n\nJohn Ringor\n\nJohn "
+        },
+        {
+          "title": "Tous Les Jours, A Korean-French Bakery, Now Open In Wicker Park",
+          "url": "https://blockclubchicago.org/2019/06/04/tous-les-jours-a-korean-french-bakery-now-open-in-wicker-park",
+          "snippet": "# Tous Les Jours, A Korean-French Bakery, Now Open In Wicker Park\n## Share this:\nTous Les Jours is a French-Korean bakery in Wicker Park. Credit: Tous Les Jours/Provided\n\n \n\nWICKER PARK \u2014 South Korea native and Uptown-based restaurant manager Richard"
+        },
+        {
+          "title": "Mindy\u2019s Bakery Finds New Home in Wicker Park",
+          "url": "https://whatnow.com/chicago/uncategorized/mindys-bakery-finds-new-home-in-wicker-park",
+          "snippet": "When Mindy\u2019s Bakery reopens at its new location in Wicker Park, it will operate five days a week and offer not just Mindy Segal\u2019s signature bagels and pastries, reports Eater Chicago, it will also carry a fair share of savory items like pot pies and "
+        }
+      ],
+      "Lincoln Park": [
+        {
+          "title": "Floriole Cafe & Bakery Lincoln Park | Menu, Hours - FoodIndex",
+          "url": "https://foodindex.us/restaurants/floriole-cafe-bakery-lincoln-park-chicago",
+          "snippet": "Skip to content\n\nFoodIndex\n\nBakery \u00b7 Chicago \u00b7 Lincoln Park\n\n# Floriole Cafe & Bakery\n\nGoogle 4.6 (810) Yelp 4.0 (585) $$ 74.02 FoodIndex\n\nA celebrated French-American artisan bakery and caf\u00e9 on Webster Avenue in Lincoln Park. Read more\n\nFloriole Caf"
+        },
+        {
+          "title": "Dorothy's Bakery \u2013 Bakery on Clark St in Lincoln Park",
+          "url": "https://livelincolnpark.com/places/dorothys-bakery",
+          "snippet": "# Dorothy's Bakery\nDorothy\u2019s is a bakery at 2318 N. Clark St. in Lincoln Park, run by husband-and-wife owners Brian and Taylor Bruns. It is named for Brian\u2019s grandmother, Dorothy, who encouraged his early interest in cooking and baking. The bakery st"
+        },
+        {
+          "title": "Bakery, Breakfast & Coffee in Lincoln Park, Chicago | Roggenart",
+          "url": "https://roggenart.com/locations/chicago-diversey",
+          "snippet": "# Roggenart European Bakery in Lincoln Park, Chicago\nAll locations\n\nRoggenart European Bakery, Bistro & Cafe \u2013 Chicago Diversey565 W Diversey Pkwy, Chicago, IL 60614\n\n(773) 698-6662\n\n## A European bakery caf\u00e9 on Diversey Parkway\n\nRoggenart Chicago Di"
+        },
+        {
+          "title": "Klein's Bakery & Cafe \u2013 Bakery on Armitage, Lincoln Park",
+          "url": "https://livelincolnpark.com/places/kleins-bakery-and-cafe",
+          "snippet": "# Klein's Bakery & Cafe\nKlein\u2019s Bakery & Cafe is a family-run bakery at 1134 W. Armitage Ave. in Lincoln Park, about two blocks west of the CTA Armitage Brown and Purple Line station. It is the third Klein\u2019s, after the original in Buena Park (4155 N."
+        },
+        {
+          "title": "Floriole Cafe & Bakery \u2013 French Bakery in Lincoln Park",
+          "url": "https://livelincolnpark.com/places/floriole-cafe-bakery",
+          "snippet": "# Floriole Cafe & Bakery\nFloriole is a French-inspired bakery and cafe at 1220 W. Webster Ave. in Lincoln Park, between Racine and Magnolia avenues, run by chef-owner Sandra Holl. It serves seasonal pastries, sourdough bread, sandwiches, coffee and d"
+        }
+      ],
+      "West Town": [
+        {
+          "title": "Alliance Bakery - West Chicago, Chicago, IL",
+          "url": "https://alliancebakery.com",
+          "snippet": "# Alliance Bakery in Chicago\n## Grand Ave and Division St, twice the sweetness\nSituated in the West Town neighborhood, Alliance Bakery brings French-inspired pastries, desserts, custom-designed cakes, and a full espresso bar into a bakery experience "
+        },
+        {
+          "title": "West Town Bakery & Diner",
+          "url": "https://www.mapquest.com/us/illinois/west-town-bakery-diner-274634456",
+          "snippet": "# West Town Bakery & Diner\n## Photos\nWest Town Bakery & Diner in Chicago offers a range of handcrafted pastries, artisan breads, and custom cakes. Notable menu items include flaky croissants, decadent doughnuts, and signature brunch dishes like Eggs "
+        },
+        {
+          "title": "Guillotine Bakery Counts Down To Next Week's Opening In West Town",
+          "url": "https://blockclubchicago.org/2026/06/08/guillotine-bakery-counts-down-to-next-weeks-opening-in-west-town",
+          "snippet": "WEST TOWN \u2014 A French bakery that\u2019s been building hype around its croissants and other baked goods on social media for months is finally opening next week in West Town.\n\nGuillotine Bakery opens 9 a.m. June 17 at the former Rhona Hoffman gallery space,"
+        },
+        {
+          "title": "Tommy Choi | Chicago REALTOR\u00ae on Instagram: \"A new French bakery is opening in West Town, and it's not here to play it safe. Guillotine Bakery at\u2026\"",
+          "url": "https://www.instagram.com/reel/DYfiU7OlNi-?hl=en",
+          "snippet": "Imported flour, imported butter, open-kitchen bakers in full view of the dining room, and an aesthetic drawn from the bold, revolutionary side of French culture. The bread is serious sourdoughs, baguettes, and laminated pastries, but so is the energy"
+        },
+        {
+          "title": "West Town Bakery - Review - West Town - Chicago - The Infatuation",
+          "url": "https://www.theinfatuation.com/chicago/reviews/west-town-bakery",
+          "snippet": "# West Town Bakery\nAlternatively, West Town Bakery is one of the best places to find vegan cupcakes. Theirs are smooth without being too oily, which is sometimes insurmountable in vegan baking, given that oil often replaces eggs. While their flagship"
+        }
+      ],
+      "River North": [
+        {
+          "title": "Best Things To Do In River North, Chicago: A Neighborhood Guide",
+          "url": "https://secretchicago.com/river-north-chicago",
+          "snippet": "# Lively Things To Do In River North, Chicago For An Ultimate Day\n## 6. Head to one of the best bakeries in River North Chicago\nLevain Bakery is a famous NYC spot that finally reached River North. The cult-status bakery is known for its perfectly bak"
+        },
+        {
+          "title": "Levain Bakery Opens Second Chicago Location in River North",
+          "url": "https://blockclubchicago.org/2023/09/18/levain-bakery-opens-second-chicago-location-in-river-north",
+          "snippet": "RIVER NORTH \u2014 Fan favorite Levain Bakery opened its second Chicago location Friday in River North, debuting their seasonal treats ahead of other locations across the country.\n\nThe grand opening of the River North spot, 408 N. Clark St, marks the bake"
+        },
+        {
+          "title": "Best of 12 quiche in River North Chicago",
+          "url": "https://monaghansrvc.com/post/best-of-12-quiche-in-river-north-chicago.p10952",
+          "snippet": "# Best of 12 quiche in River North\n## 3.Levain Bakery \u2013 River North\nArtisanal bakery using traditional French methods and high-quality ingredients.\n\nquiche Levain Bakery \u2013 River North\n* Address: \n408 N Clark St, River North\n* Rating:  4.5/5 (104 Revi"
+        },
+        {
+          "title": "New bakery, Panango, in River North puts creative twist on traditional Mexican bread, pastry recipes - ABC7 Chicago",
+          "url": "https://abc7chicago.com/post/new-bakery-in-river-north-puts-creative-twist-on-traditional-mexican-recipes/5752256",
+          "snippet": "# New bakery in River North puts creative twist on traditional Mexican bread, pastry recipes\nCHICAGO (WLS) -- A new bakery celebrating Mexican culture and tradition recently opened next door to its more popular sister restaurant in River North. ABC7'"
+        },
+        {
+          "title": "New Levain Bakery Opens in River North, Chicago",
+          "url": "https://www.lemon8-app.com/@thehangrylilbrunette/7278487586464104965?region=us",
+          "snippet": "# CHICAGO - new levain bakery in river north\n2023/9/14 Edited to\n\n... Read moreLevain Bakery is known for its decadent cookies and delightful pastries, making it a favorite among locals and tourists alike. Their Fall Chocolate Chunk cookie, a seasona"
+        }
+      ],
+      "Humboldt Park": [
+        {
+          "title": "Roeser's Bakery: Chicago's 1911 Humboldt Park Institution",
+          "url": "https://hoodline.com/2026/09/humboldt-park-s-roeser-s-bakery-has-baked-the-same-way-since-1911",
+          "snippet": "On Humboldt Park's North Avenue, a multi-colored neon sign has glowed outside a small storefront bakery since 1946, marking a shop that has baked cakes, cookies, and tortes the same way since 1911. Roeser's Bakery, at 3216 W. North Ave., is still run"
+        },
+        {
+          "title": "Humboldt Park Chicago: A Walking Tour of the Neighborhood",
+          "url": "https://www.choosechicago.com/blog/neighborhoods-blog/take-a-walking-tour-of-chicagos-humboldt-park-neighborhood",
+          "snippet": "# Take a walking tour of Chicago\u2019s Humboldt Park neighborhood\nStart the day by grabbing a bite to eat at Roeser\u2019s Bakery or San Juan Bakery. The two spots are both located near North and Kedzie Avenues by the northwest corner of the park. Roeser\u2019s, o"
+        },
+        {
+          "title": "ROESER'S BAKERY, Chicago - Humboldt Park - Restaurant Reviews, Photos & Phone Number - Tripadvisor",
+          "url": "https://www.tripadvisor.com/Restaurant_Review-g35805-d859115-Reviews-Roeser_s_Bakery-Chicago_Illinois.html",
+          "snippet": "# Roeser's Bakery\n## Why travelers love this\n- \u00b7Apr 2023On a trip to see family in Chicago, we stayed just north of Humboldt Park. I love good breakfast pastries when on holiday, and had this bakery by the owner of our airb&&. Man, I was not disappoi"
+        },
+        {
+          "title": "Cafe Marie-Jeanne is Humboldt Park's corner bakery - Chicago Reader",
+          "url": "https://chicagoreader.com/food/cafe-marie-jeanne-is-humboldt-parks-corner-bakery",
+          "snippet": "# Cafe Marie-Jeanne is Humboldt Park\u2019s corner bakery\n## Share this:\nPioneered by the California Clipper, a surge of restaurants and bars took a foothold here with the great Rootstock and, in more recent times, the Haywood Tavern, Spinning J Bakery an"
+        },
+        {
+          "title": "Roeser's Bakery - Humboldt Park, Chicago, Illinois 60647 (7103155) | CitySquares",
+          "url": "https://citysquares.com/b/roeser-s-bakery-7103155",
+          "snippet": "# Roeser's Bakery\n## About us\nStarted in 1911 by John C. Roeser Sr., Roeser\u2019s Bakery is the oldest family owned bakery still in the same location in Chicago. We are now in our fourth generation, with John C. Roeser IV leading the way. We are truly pa"
+        }
+      ]
+    },
+    "neighborhood_context": {
+      "Wicker Park": [
+        {
+          "title": "Whole Foods grocery stores coming to Wicker Park, Lake View - Chicago Sun-Times",
+          "url": "https://chicago.suntimes.com/business/2026/04/20/whole-foods-grocery-store-wicker-park-lake-view",
+          "snippet": "Title: Whole Foods grocery stores coming to Wicker Park, Lake View - Chicago Sun-Times\nThe Hardest-Working Paper in America\u00a0|. Chicago Sun Times Mobile Logo. Why are we asking for donations? This site is free thanks to our community of supporters. Voluntary donations from readers like you keep our news accessible for everyone. + Subscribe to the E-"
+        },
+        {
+          "title": "About the Markets - Wicker Park & Bucktown Chamber of Commerce",
+          "url": "https://www.wickerparkbucktown.com/about-the-market",
+          "snippet": "The mission of the Wicker Park Farmers Markets (WPFMs) is to provide a space for regional food producers to sell to and interact with customers, for our residents and neighbors to access healthful foods and local goods, and to foster a sense of place and community in the Wicker Park Bucktown neighborhood.\n\nWPFMs Provides the Best of the Best:\n\nLoca"
+        },
+        {
+          "title": "City of Chicago :: City Council Approves Ordinance to Crack Down on Vacant Commercial Storefronts in Otherwise Occupied Buildings",
+          "url": "https://www.chicago.gov/content/city/en/depts/bldgs/provdrs/inspect/news/2024/june/vacantstorefrontregistration.html",
+          "snippet": "# City Council Approves Ordinance to Crack Down on Vacant Commercial Storefronts in Otherwise Occupied Buildings\n\u201cOpportunity is here in Chicago. Re-engaging business districts contributes to neighborhood growth and energizes entrepreneurs to explore new opportunities,\u201d said Mayor Brandon Johnson. \u201cThese regulations are critical in ensuring that go"
+        },
+        {
+          "title": "Improving Zoning Together: Available Groceries & Healthcare Outcome > Metropolitan Planning Council",
+          "url": "https://metroplanning.org/improving-zoning-together-groceries-healthcare-outcome",
+          "snippet": "# Improving Zoning Together: Available Groceries & Healthcare Outcome\n## Improving Zoning Together: How do zoning and land use affect access to groceries and healthcare?\nMetropolitan Planning Council (MPC) and the Urban Institute are conducting research on how zoning and land use impact Chicago\u2019s neighborhoods and residents from an equity, sustaina"
+        }
+      ],
+      "Lincoln Park": [
+        {
+          "title": "Lincoln Park Food Access History",
+          "url": "https://www.ecolibrium3.org/lincoln-park-food-access-history",
+          "snippet": "# Lincoln Park Food Access History\n* by ecolibrium3\nA view of the Lincoln Park neighborhood\n\nLincoln Park once held a plethora of neighborhood corner stores that gave residents the option to walk across the street or around the block in search of a quick snack or a missing ingredient for dinner.  With eight small grocery stores within a three-block"
+        },
+        {
+          "title": "The Ultimate Guide to Chicago\u2019s Lincoln Park Neighborhood - Hotspot Rentals",
+          "url": "https://www.hotspotrentals.com/the-ultimate-guide-to-chicagos-lincoln-park-neighborhood",
+          "snippet": "# What it\u2019s Like to Live in Lincoln Park Today\n## Everyday Conveniences That Make Life Easier\nThat\u2019s right \u2013 I\u2019m kicking off my Lincoln Park pitch with grocery and drug stores. I know that access to fresh produce doesn\u2019t exactly have a cool-factor, but imagine living in a neighborhood void of milk and peanut butter. Pretty unlivable, right?\n\nThis i"
+        },
+        {
+          "title": "Lincoln Park Neighborhood Guide \u2014 Living in Chicago \u2014 VeryApt",
+          "url": "https://www.veryapt.com/guides/neighborhood/71-chicago-lincoln-park",
+          "snippet": "# Lincoln Park\n## Living in Lincoln Park\nKeep reading\n\n441 W Grant Place Unit C\n\nThis neighborhood is great if you are mainly into packed sports bars. Other than that, though, it also has a variety of restaurants, many of which are BYOB, and there is a Whole Foods half a block away. You can also join the DePaul gym as a non-student for about $80/mo"
+        },
+        {
+          "title": "Fresh Market opens in Lincoln Park, taking over the former Dom's Kitchen & Market - Chicago Sun-Times",
+          "url": "https://chicago.suntimes.com/food-and-restaurants/2024/10/30/fresh-market-opens-lincoln-park-taking-over-former-doms-kitchen-market",
+          "snippet": "Title: Fresh Market opens in Lincoln Park, taking over the former Dom's Kitchen & Market - Chicago Sun-Times\n+ Place a Small Business Ad. # Fresh Market opens in Lincoln Park, taking over the former Dom's Kitchen & Market. ## Many residents gathered outside for the chance to get a first look at the Fresh Market\u2019s first Chicago location. Customers w"
+        }
+      ],
+      "West Town": [
+        {
+          "title": "Where to eat and drink in Chicago\u2019s West Town - Chicago Sun-Times",
+          "url": "https://chicago.suntimes.com/food-drink/2026/11/10/west-town-bars-restaurants",
+          "snippet": "In recent years, buzz has steadily grown that Chicago crowned a new Restaurant Row, toppling the long-dominant Randolph Street in the West Loop. Just northwest of the West Loop\u2019s corporate glass towers and slick restaurants, West Town, the low-slung, still (somewhat) affordable, concrete and brick neighborhood houses a slew of restaurant and bar ho"
+        },
+        {
+          "title": "Mayor Brandon Johnson and Department Of Business ... - City of \u2026",
+          "url": "https://www.chicago.gov/city/en/sites/bacp-recovery-plan/home/news-updates/StorefrontActivationsGrantees.html",
+          "snippet": "West Town Chicago Chamber of Commerce The grantees will be responsible for identifying vacant storefronts in their \u2026Read more"
+        },
+        {
+          "title": "As dollar stores abandon Chicago's food insecure areas, residents left with fewer grocery options - Chicago Sun-Times",
+          "url": "https://chicago.suntimes.com/the-watchdogs/2026/12/05/dollar-stores-leave-chicago-food-insecure-grocery-options",
+          "snippet": "\u201cIt\u2019s not fresh,\u201d he said.\n\nAs full-service grocers disappear from the South and West sides, residents like Williams are left to rely on dollar stores for groceries. But since 2023, there\u2019s been a net loss of 11 dollar stores in the city\u2019s majority-Black and majority-Latino communities, many of which are already struggling with low food access, a C"
+        },
+        {
+          "title": "West Town Neighborhood in Chicago - Sage Haus",
+          "url": "https://sage-haus.com/west-town",
+          "snippet": "With an eclectic mix of hip cafes, independent bookstores, art galleries, music venues, and peaceful city parks, West Town appeals to a variety of lifestyles."
+        }
+      ],
+      "River North": [
+        {
+          "title": "CENTRAL AREA PLAN 2045 - City of Chicago",
+          "url": "https://www.chicago.gov/content/dam/city/sites/central-area-plan/pdfs/Central_Area_Plan_2045.pdf",
+          "snippet": "RIVER NORTH RESIDENTS ... launch temporary venues, experiential attractions and art deispalys within vacant storefronts. Near Term."
+        },
+        {
+          "title": "CHICAGO'S GROCERY WARS ARE HEATING UP Did ... - Instagram",
+          "url": "https://www.instagram.com/reel/DecuAeohJXs",
+          "snippet": "... vacant storefronts into active community anchors. For homeowners and buyers, walkable access to a quality grocery store can also become a"
+        },
+        {
+          "title": "City of Chicago :: City Council Approves Ordinance to Crack Down on Vacant Commercial Storefronts in Otherwise Occupied Buildings",
+          "url": "https://www.chicago.gov/content/city/en/depts/bldgs/provdrs/inspect/news/2024/june/vacantstorefrontregistration.html",
+          "snippet": "# City Council Approves Ordinance to Crack Down on Vacant Commercial Storefronts in Otherwise Occupied Buildings\n\u201cOpportunity is here in Chicago. Re-engaging business districts contributes to neighborhood growth and energizes entrepreneurs to explore new opportunities,\u201d said Mayor Brandon Johnson. \u201cThese regulations are critical in ensuring that go"
+        },
+        {
+          "title": "Improving Zoning Together: Available Groceries & Healthcare Outcome > Metropolitan Planning Council",
+          "url": "https://metroplanning.org/improving-zoning-together-groceries-healthcare-outcome",
+          "snippet": "# Improving Zoning Together: Available Groceries & Healthcare Outcome\n## How is healthcare and grocery availability distributed across the City of Chicago?\nGrocery Access: We used data on grocery stores and grocery store access from USDA to better understand grocery availability in Chicago. While all neighborhoods have at least one food store, slig"
+        }
+      ],
+      "Humboldt Park": [
+        {
+          "title": "Chicago issues grants to help fill vacant storefronts - CBS Chicago",
+          "url": "https://www.cbsnews.com/chicago/news/chicago-grants-community-organizations-vacant-storefronts",
+          "snippet": "Title: Chicago issues grants to help fill vacant storefronts - CBS Chicago"
+        },
+        {
+          "title": "$33 million project proposed for West Humboldt Park - Chicago Sun-Times",
+          "url": "https://chicago.suntimes.com/business/2022/3/23/22991744/west-humboldt-park-development-residential-commercial-aj-patton",
+          "snippet": "Title: $33 million project proposed for West Humboldt Park - Chicago Sun-Times\nThis site is free thanks to our community of supporters. # $33 million project proposed for West Humboldt Park. ## The residential and commercial development is from A.J. Patton of 548 Development, whose past work has drawn notice from Mayor Lori Lightfoot\u2019s administrati"
+        },
+        {
+          "title": "City of Chicago :: Mayor Brandon Johnson Breaks Ground on Blocks Together Community Plaza in West Humboldt Park",
+          "url": "https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2026/may/blocks-together-groundbreaking.html",
+          "snippet": "# Mayor Brandon Johnson Breaks Ground on Blocks Together Community Plaza in West Humboldt Park\nCHICAGO \u2014 Today, Mayor Brandon Johnson joined Blocks Together, Ald. Walter Burnett III (27th), and West Side community members to break ground on the Blocks Together Community Plaza, a permanent community space which will seek to build community wellness "
+        },
+        {
+          "title": "15 community organizations awarded $2.7 million to revamp vacant storefronts - Chicago Sun-Times",
+          "url": "https://chicago.suntimes.com/business/2024/1/7/24028873/small-business-grants-vacant-storefronts-johnson-pop-up-stores-chicago-recovery-plan",
+          "snippet": "Title: 15 community organizations awarded $2.7 million to revamp vacant storefronts - Chicago Sun-Times\nChicago Sun Times Mobile Logo. + Place a Small Business Ad. Chicago Sun Times Mobile Logo. + Place a Small Business Ad. ## Groups receiving the funds will use them to revitalize commercial corridors across Chicago, including Michigan Avenue downt"
+        }
+      ]
+    },
+    "demand": [
+      {
+        "title": "The best thing about Hearts & Flour Bakery and Cafe isn\u2019t the food \u2013 NBC Chicago",
+        "url": "https://www.nbcchicago.com/news/local/the-best-thing-about-this-chicago-bakery-isnt-the-baked-goods/4024288",
+        "snippet": "If a restaurant is meant to make you feel better when you leave than when you arrive, this Chicago bakery gets the job done admirably. Kevin Pang has the story.\n\nIsn't a restaurant's job to make you feel better when you leave than when you arrived?\n\nBy that measure, Hearts & Flour Bakery and Cafe in West Rogers Park does its job admirably.\n\nStream NBC 5 for free, 24/7, wherever you are.\n\nWatch but"
+      },
+      {
+        "title": "Some Chicago bakeries are drawing crazy-long lines for their unusual pastries, bagels - Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/food-drink/2025/05/02/bakeries-lines-waits-delsur-del-sur-justin-lerias-beachwater-bagels-middle-brow-fat-peach-sugar-moon-bakery-kasama",
+        "snippet": "I thought of the line from last month\u2019s \u201cSaturday Night Live\u201d sketch \u201cBig Dumb Line\u201d: \u201cMust be worth it \u2014 it\u2019s a really long line.\u201d\n\n\u201cI\u2019m the owner, and I literally tell people I would not wait more than 30 minutes for these pastries,\u201d says Justin Lerias, the Philippines-born pastry chef and owner of Del Sur, who worked at the Andersonville bakery-cafe Lost Larson before striking out on his own. \u201c"
+      },
+      {
+        "title": "Handcrafted Pastries, Custom Cakes & Brunch in Chicago, IL | West Town Bakery",
+        "url": "https://www.westtownbakery.com",
+        "snippet": "WEST TOWN BAKERY\n\n##### Soft, spiced, and coated in cinnamon sugar\u2014pre-order fresh Apple Cider Donuts online at West Town Bakery.\n\nOrder Our Fall Specialties\n\nPre-Orders   \nand  \n Special Orders\n\nCorporate Catering  \nand  \nReceptions\n\nSeasonal   \nPies & Pastries\n\nMake every holiday sweet with West Town Bakery! Pre-order handcrafted seasonal pies, custom cakes, and festive cookies online for pickup"
+      },
+      {
+        "title": "25 Best Bakeries in Chicago (2026 Local Guide)",
+        "url": "https://www.undergrounddonuttour.com/guides/best-bakeries-chicago",
+        "snippet": "Home \u203a Donut Guides \u203a Bakery Guides \u203a Best Bakeries in Chicago\n\n# Best Bakeries in Chicago\n\nThe best bakeries in Chicago include Levain Bakery (Fulton Market, the West Loop), West Town Bakery (West Town) and Roeser's Bakery (Humboldt Park), plus 22 more spots across 18 neighborhoods below. From century-old family bakeries to Michelin-starred pastry counters, these are the Chicago bakeries we send "
+      },
+      {
+        "title": "Chicago Bakeries Worth The Wait",
+        "url": "https://www.thechoppingblock.com/blog/chicago-bakeries-worth-the-wait",
+        "snippet": "# Chicago Bakeries Worth The Wait\nIf you make an attempt to visit a popular Chicago bakery, especially on a weekend, you can bet that there\u2019s going to be a line. Will it be worth it? I\u2019ve done the legwork for you and compiled a list of six Chicago bakeries in different neighborhoods throughout the city that are definitely worth the wait!\n\nScarlett CroissantI started this mission when my daughter w"
+      },
+      {
+        "title": "Custom Bakery | Elk Grove Village | JaroschBakery.com",
+        "url": "https://jaroschbakery.com",
+        "snippet": "# Every Bite A Taste Delight\nAt Jarosch Bakery, we are proud to serve as the leading source for sweet treats in Elk Grove Village, Illinois. Since October 1959, our family-owned scratch bakery has created delicious delicacies enjoyed by residents of the Northwest Chicago suburbs for a variety of occasions. Whether celebrating a special event, looking for a unique gift, bringing dessert home for th"
+      },
+      {
+        "title": "D\u2019Amato\u2019s Bakery fails city health inspection after report of dogs \u2018licking\u2019 breads - Chicago Sun-Times",
+        "url": "https://chicago.suntimes.com/food-drink/2026/12/04/damatos-bakery-city-health-inspection-dogs-restaurants-reddit-debate",
+        "snippet": "# Why are we asking for donations?\nChicago Sun Times Logo\nCST Mobile Logo SVG\n\nSearch\n\nSearch\n\n# D\u2019Amato\u2019s Bakery fails city health inspection after report of dogs \u2018licking\u2019 breads\n\n## The inspection report, which is publicly available, has sparked debate on Reddit about dogs in restaurants. Chicago\u2019s municipal code prevents dogs indoors but allows for them on permitted patios.\n\nThe exterior of D\u2019"
+      },
+      {
+        "title": "Support Local Baker: College Student's Dream Bakery - Facebook",
+        "url": "https://www.facebook.com/groups/871847908493228/posts/1472367558441257",
+        "snippet": "Chicago offers several city and county grant programs that small baking businesses can tap into, including the Small Business Improvement Fund"
+      }
+    ],
+    "why_gap": [
+      {
+        "title": "Improving Zoning Together: Available Groceries & Healthcare Outcome > Metropolitan Planning Council",
+        "url": "https://metroplanning.org/improving-zoning-together-groceries-healthcare-outcome",
+        "snippet": "# Improving Zoning Together: Available Groceries & Healthcare Outcome\n## Improving Zoning Together: How do zoning and land use affect access to groceries and healthcare?\nMetropolitan Planning Council (MPC) and the Urban Institute are conducting research on how zoning and land use impact Chicago\u2019s neighborhoods and residents from an equity, sustainability, and public health perspective. We are asse"
+      },
+      {
+        "title": "How to Start a Business in Chicago, Illinois",
+        "url": "https://www.vjmglobal.com/feeds/blog/start-business-chicago",
+        "snippet": "# Secure Chicago Licenses, Permits, Zoning, and Insurance\n## Identify Your License Type\nA BACP license is not the same as a permit. Food operators often need separate health approvals, and many storefronts still need building or signage permits before opening day.\n\n### Zoning Comes Before the Lease\n\nEvery Chicago business license application, expansion, or location change must clear a zoning revie"
+      },
+      {
+        "title": "Food Access in Illinois 2024",
+        "url": "https://dceo.illinois.gov/content/dam/soi/en/web/dceo/aboutdceo/reportsrequiredbystatute/report-on-food-access-in-illinois-2024-4.29.2025.pdf",
+        "snippet": "Market failures can create food deserts when free market decisions made by food retailers lead them to move their business away from a neighborhood, or to close their business altogether, leaving the community without the ability to purchase fresh food locally. Changing locations based on market conditions can be the right move for business owners. Unfortunately, the decision to leave a community "
+      },
+      {
+        "title": "So hard to hear about another big business pulling out of Chicago ...",
+        "url": "https://www.facebook.com/myblockmyhoodmycity/posts/so-hard-to-hear-about-another-big-business-pulling-out-of-chicago-especially-one/603715565117845",
+        "snippet": "Public Chicago's latest attempt to solve food access problems with taxpayer money is falling apart. \"inequitable access to food retail.\""
+      },
+      {
+        "title": "CHICAGO SUN-TIMES: Time for Chicago to buy into public-owned grocery store concept - Economic Security Project",
+        "url": "https://economicsecurityproject.org/news/chicago-sun-times-time-for-chicago-to-buy-into-public-owned-grocery-store-concept",
+        "snippet": "In the Media\n\n## CHICAGO SUN-TIMES: Time for Chicago to buy into public-owned grocery store concept\n\n08\\. 05. 2026\n\nGrocery access should be treated like any other essential public service.\n\nAnother seven grocery stores closed on Chicago\u2019s South and West sides last month, leaving thousands of families wondering where they\u2019ll buy fresh food next.\n\nMore closures are another reminder that access to s"
+      },
+      {
+        "title": "Guidance on Opening Food Pantries",
+        "url": "https://www.chicago.gov/content/city/en/sites/advancing-food-equity-in-chicago/home/guidance-on-opening-food-pantries.html",
+        "snippet": "# Guidance on Opening Food Pantries\n#### The Problem\n\nChicago must make structural changes to ensure every Chicagoan has access to healthy, affordable food and that food becomes an engine for community wealth building. Black, Indigenous and people of color (BIPOC) community members and, particularly, neighborhoods on the South and West Sides, do not have sufficient access to healthy food and exper"
+      }
+    ],
+    "rules": [
+      {
+        "title": "City of Chicago :: Register a Cottage Food Operation",
+        "url": "https://chicago.gov/city/en/depts/cdph/provdrs/food_safety/svcs/register_a_cottagefoodoperation.html",
+        "snippet": "Refer to the law for a complete list of prohibited foods. The law does not allow these homemade products to be sold in any type of retail food establishment. Retail food establishments include but not limited to retail stores, grocery stores, and restaurants. In addition, the products must meet specific labeling requirements.\n\nFood and drinks produced by a Cottage Food Operation shall be sold directly to consumers for their own consumption and not for resale. Sales directly to consumers include sales at or through:\n\nIf you wish to sell home-prepared foods at these locations and the home that you prepare these foods is in Chicago, you must register with the Chicago Department of Public Health.\n\n## Frequently Asked Questions\n\nQ: Can I ship food under this law? [...] Flag\ngovernment\nsecure\nLogo of the City of Chicago\nclose\n\n# Chicago Department of Public Health\n\n### Providing guidance, services, and strategies that make Chicago a healthier and safer city.\n\n# Register a Cottage Food Operation\n\n## What is the Cottage Food Operation law?\n\nhomemade jams stacked on a market table\n\nMajor changes took effect January 1, 2022 due to the passage of the Home-to-Market Act (Public Act 102-0633 amending 410 ILCS 625/4 Food Handling Regulation Enforcement Act.\")). This law allows certain foods made in home kitchens to be sold directly to consumers with limited regulation. [...] Q: Can I ship food under this law?\n\nA: Only food that is non-TCS\\ may be shipped. Cottage food products cannot be sh"
+      }
+    ],
+    "competitors": [
+      {
+        "name": "Mindy's Bakery",
+        "address": "1623 N Milwaukee Ave, Chicago, Illinois 60647, United States",
+        "category": "bakery, food, food and drink",
+        "lng": -87.67807941,
+        "lat": 41.91106882,
+        "web": [
+          {
+            "title": "2026 Mindy\u2019s Bakery (Wicker Park, Chicago) - Restaurant reviews, menu & contact | Trip.com",
+            "url": "https://us.trip.com/restaurant/united-states/chicago/detail/mindys-bakery-134965493",
+            "snippet": "# Mindy\u2019s Bakery\n## Reviews\nMindy\u2019s Bakery is a cute little stop with a great selection of pastries and sweets! The space itself is quite small, but there were still plenty of tempting options to choose from. The cookies were especially excellent\u2014big, flavorful, and definitely worth trying. Prices f"
+          },
+          {
+            "title": "MINDY'S BAKERY, Chicago - West Town - Restaurant Reviews, Photos & Phone Number - Tripadvisor",
+            "url": "https://www.tripadvisor.com/Restaurant_Review-g35805-d570076-Reviews-or30-Mindy_s_Bakery-Chicago_Illinois.html",
+            "snippet": "# Mindy's Bakery\n## Reviews\n### A definite must visit!\nWent for brunch on Father's Day and the food was outstanding. The hot chocolate is a must! We each had a different type and they were rich and smooth. The seasonal quiche was very light and the crust, which I normally leave behind, will have you"
+          },
+          {
+            "title": "Mindy\u2019s Bakery in Chicago, IL United States - Apple Maps",
+            "url": "https://maps.apple.com/place?address=1623+N+Milwaukee+Ave%2C+Chicago%2C+IL++60647%2C+United+States&coordinate=41.9109964%2C-87.678186&name=Mindy%E2%80%99s+Bakery&place-id=I459CD53B0E2B7972&_provider=9902",
+            "snippet": "# Mindy\u2019s Bakery\n## Ratings & Reviews\nSuch a cute bakery! Got to try the plain bagel, garlic challah bagel, and the basil pesto bialy. The bialy was my favorite!! So flavorful! Would love to come back and try other items on the menu.Everything from Mindy's is so so yummy! Very much comparable to Eur"
+          }
+        ]
+      },
+      {
+        "name": "Starbucks",
+        "address": "1588 North Milwaukee Avenue, Chicago, Illinois 60622, United States",
+        "category": "bakery, caf\u00e9, coffee",
+        "lng": -87.67768096923828,
+        "lat": 41.91022872924805,
+        "web": [
+          {
+            "title": "Starbucks - Coffee shop in Chicago | ZAUBEE",
+            "url": "https://zaubee.com/biz/starbucks-59dskztf",
+            "snippet": "# Starbucks\n## Similar businesses\n### Chicago French Press at UIC Richard J. Daley Library\n\u2022 3.6 km\n\n\"Alliance Bakery is the best! We got our wedding, rehearsal dinner, and bridal shower cakes from them, and we received so many compliments on the taste! They also looked so great. The planning proces"
+          },
+          {
+            "title": "Best Bakery in Chicago, IL - Checkle",
+            "url": "https://checkle.com/search/category=Bakery/location=Chicago,%20IL/sortby=review_count",
+            "snippet": "Checkle Logo\n\n# Best Bakery in Chicago, IL\n\nShowing 1-20 of 473 results\n\nStarbucks Reserve Roastery\n\n## Starbucks Reserve Roastery\n\n(13,875+ Reviews)\n\nLittle Goat Diner\n\n## Little Goat Diner\n\n(8,225+ Reviews)\n\nWeber's Bakery\n\n## Weber's Bakery\n\n(3,450+ Reviews)\n\nCrumbl - Wicker Park\n\n## Crumbl - Wic"
+          },
+          {
+            "title": "STARBUCKS, Chicago - 540 N Michigan Ave, Magnificent Mile - Menu & Prices - Tripadvisor",
+            "url": "https://www.tripadvisor.com/Restaurant_Review-g35805-d5106133-Reviews-Starbucks-Chicago_Illinois.html",
+            "snippet": "# Starbucks\n## Reviews\n### Awesome!\nImage 9\n\njohnclaurie\n\nOverland Park, Kansas 69 contributions\n\n0\n\n### ONe of Seven in the World\n\nFeb 2020\n\nThe largest (4 floors) and most beautiful coffee Roaster I have ever seen. Many new coffee flavors, excellent bakery and lunch items. The location is perfect "
+          }
+        ]
+      },
+      {
+        "name": "Artemio's Bakery",
+        "address": "1443 N Milwaukee Ave, Chicago, Illinois 60622, United States",
+        "category": "bakery, food, food and drink",
+        "lng": -87.67386996,
+        "lat": 41.9081468,
+        "web": [
+          {
+            "title": "Artemio Bakery in Chicago, IL United States - Apple Maps",
+            "url": "https://maps.apple.com/place?place-id=IDE9DB50553A389D",
+            "snippet": "# Artemio Bakery\n## Ratings & Reviews\nThe cake that Artemio's prepared was beautiful and delicious.I went there today to purchase as usual. Service was rude, rude attendant. Not only she uses a loud condescending tone but makes faces too. I opted to put my bread order down and leave. Will not be reT"
+          },
+          {
+            "title": "Artemios Bakery: Fresh Mexican Bread and Delights Await in Chicago",
+            "url": "https://artemios-bakery.res-menu.net",
+            "snippet": "# Artemio's Bakery: Fresh Mexican Bread and Delights Await in Chicago\n## Popular Menu Items\nMj Mj\n\nAmazing place to buy your Mexican bread ! It lasts long too! I have bought from other locations and the bread turns into concrete in 24 hrs. Ha ha not funny ! The flavor and choices are great. Will def"
+          },
+          {
+            "title": "Artemio's Bakery in Chicago, IL \u2013 Reviews, Hours, and Contact Details",
+            "url": "https://local.yahoo.com/info-17415749-artemio-s-bakery-chicago",
+            "snippet": "1443 N Milwaukee AveChicago, IL 60622\n\nIs this your business?Verify your listing\n\n### Reviews\n\nyelp\n\nThe best bakery in town. This style of bakery is hard to find amongst a gentrified neighborhood. The employees are kind, and hard working people who take pride in the business. I always feel...\n\nMore"
+          }
+        ]
+      },
+      {
+        "name": "Roeser's Bakery",
+        "address": "3216 W North Ave, Chicago, Illinois 60647, United States",
+        "category": "bakery, food, food and drink",
+        "lng": -87.70760598,
+        "lat": 41.91037024,
+        "web": [
+          {
+            "title": "ROESER'S BAKERY, Chicago - Humboldt Park - Restaurant Reviews, Photos & Phone Number - Tripadvisor",
+            "url": "https://www.tripadvisor.com/Restaurant_Review-g35805-d859115-Reviews-Roeser_s_Bakery-Chicago_Illinois.html",
+            "snippet": "# Roeser's Bakery\n## Why travelers love this\nbe one of our stops everytime we come to Chicago!Read more\n- \u00b7Sep 2015Not only is everything here great, but OREO and ALMOND JOY DONUTS!!! They're kind of a religious experience. The red velvet cupcakes are amazing as well. There's generally a long line b"
+          },
+          {
+            "title": "Excellent Staff! - Review of Roeser's Bakery, Chicago, IL - Tripadvisor",
+            "url": "https://www.tripadvisor.com/ShowUserReviews-g35805-d859115-r888431469-Roeser_s_Bakery-Chicago_Illinois.html",
+            "snippet": "# \u201cExcellent Staff!\u201d Review of Roeser's Bakery\nGreat Bakery!\n\nOn a trip to see family in Chicago, we stayed just north of Humboldt Park. I love good breakfast pastries when on holiday, and had this bakery by the owner of our airb&&. Man, I was not disappointed! Got a selection of donuts, Danishes, a"
+          },
+          {
+            "title": "Incredibly tasty old world yumminess! - Review of Roeser's Bakery, Chicago, IL - Tripadvisor",
+            "url": "https://www.tripadvisor.com/ShowUserReviews-g35805-d859115-r934639178-Roeser_s_Bakery-Chicago_Illinois.html",
+            "snippet": "# \u201cIncredibly tasty old world yumminess!\u201d Review of Roeser's Bakery\nGreat Bakery!\n\nOn a trip to see family in Chicago, we stayed just north of Humboldt Park. I love good breakfast pastries when on holiday, and had this bakery by the owner of our airb&&. Man, I was not disappointed! Got a selection o"
+          }
+        ]
+      },
+      {
+        "name": "Starbucks",
+        "address": "1701 West Division Street, Chicago, Illinois 60622, United States",
+        "category": "bakery, caf\u00e9, coffee",
+        "lng": -87.67011260986328,
+        "lat": 41.903099060058594
+      },
+      {
+        "name": "D'Amato's Bakery",
+        "address": "1124 W Grand Ave, Chicago, Illinois 60642, United States",
+        "category": "bakery, food, food and drink",
+        "lng": -87.65566206,
+        "lat": 41.89121709
+      },
+      {
+        "name": "Letizia's Natural Bakery",
+        "address": "2144 W Division St, Chicago, Illinois 60622, United States",
+        "category": "bakery, food, food and drink",
+        "lng": -87.68147172,
+        "lat": 41.90321777
+      },
+      {
+        "name": "Alliance Bakery \u2014 Division",
+        "address": "1736 W Division St, Chicago, Illinois 60622, United States",
+        "category": "bakery, food, food and drink",
+        "lng": -87.67142939,
+        "lat": 41.90343409
+      },
+      {
+        "name": "Tous les Jours Bakery Caf\u00e9 - Division St",
+        "address": "1726 W Division St, Chicago, Illinois 60622, United States",
+        "category": "bakery, food, food and drink",
+        "lng": -87.67111816,
+        "lat": 41.90342364
+      },
+      {
+        "name": "Levain Bakery",
+        "address": "849 W Armitage Ave, Chicago, Illinois 60614, United States",
+        "category": "bakery, food, food and drink",
+        "lng": -87.65038837,
+        "lat": 41.91799433
+      }
+    ]
+  },
+  "scores": {
+    "neighborhoods": [
+      {
+        "name": "Wicker Park",
+        "gap": {
+          "score": 4,
+          "why": "Plenty of bakeries (Mindy's, Tous Les Jours, Artemio's, Letizia's, Alliance Division, Crumbl), but none in the evidence is a home-style pie and cobbler preorder specialist.",
+          "sources": [
+            "https://www.postcard.inc/places/tous-les-jours-chicago",
+            "https://theinfatuation.com/chicago/reviews/mindys-bakery"
+          ]
+        },
+        "demand": {
+          "score": 7,
+          "why": "The area has an established farmers market culture and a new Whole Foods is planned, and bakeries elsewhere draw long lines, but no pie-specific demand data was found.",
+          "sources": [
+            "https://www.wickerparkbucktown.com/about-the-market",
+            "https://chicago.suntimes.com/business/2026/04/20/whole-foods-grocery-store-wicker-park-lake-view",
+            "https://chicago.suntimes.com/food-drink/2025/05/02/bakeries-lines-waits-delsur-del-sur-justin-lerias-beachwater-bagels-middle-brow-fat-peach-sugar-moon-bakery-kasama"
+          ]
+        },
+        "fit": {
+          "score": 9,
+          "why": "The founder knows the area, a weekend preorder model fits 15 hours a week, and there is no lease and low risk.",
+          "sources": []
+        },
+        "cost": {
+          "score": 8,
+          "why": "A home kitchen plus a cottage food registration keeps costs well under $2,000, and a local farmers market is a possible low-cost venue.",
+          "sources": []
+        },
+        "venues": "Wicker Park Farmers Markets (Wicker Park & Bucktown Chamber). No church halls or rec centers found in the evidence.",
+        "total": 67
+      },
+      {
+        "name": "Humboldt Park",
+        "gap": {
+          "score": 5,
+          "why": "Legacy bakeries (Roeser's, San Juan, Cafe Marie-Jeanne, Spinning J) serve traditional tastes, and there is no specific evidence on pie or cobbler gaps.",
+          "sources": [
+            "https://hoodline.com/2026/09/humboldt-park-s-roeser-s-bakery-has-baked-the-same-way-since-1911",
+            "https://chicagoreader.com/food/cafe-marie-jeanne-is-humboldt-parks-corner-bakery"
+          ]
+        },
+        "demand": {
+          "score": 6,
+          "why": "Loyal followings at neighborhood bakeries and ongoing community investment suggest local appetite.",
+          "sources": [
+            "https://www.choosechicago.com/blog/neighborhoods-blog/take-a-walking-tour-of-chicagos-humboldt-park-neighborhood",
+            "https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2026/may/blocks-together-groundbreaking.html"
+          ]
+        },
+        "fit": {
+          "score": 6,
+          "why": "It is a close neighbor of Wicker Park, but legacy bakeries have deep loyalty.",
+          "sources": []
+        },
+        "cost": {
+          "score": 7,
+          "why": "A home-based preorder model with short delivery distances keeps costs low.",
+          "sources": []
+        },
+        "venues": "A new Blocks Together Community Plaza is planned in West Humboldt Park (a possible future venue, unconfirmed for vendors).",
+        "total": 60
+      },
+      {
+        "name": "West Town",
+        "gap": {
+          "score": 3,
+          "why": "Alliance Bakery, West Town Bakery (which already sells preorder seasonal pies), and the new Guillotine Bakery compete directly.",
+          "sources": [
+            "https://www.westtownbakery.com",
+            "https://alliancebakery.com",
+            "https://blockclubchicago.org/2026/06/08/guillotine-bakery-counts-down-to-next-weeks-opening-in-west-town"
+          ]
+        },
+        "demand": {
+          "score": 7,
+          "why": "West Town Bakery's online preorders for pies and the hype around new bakeries show appetite for baked goods.",
+          "sources": [
+            "https://www.westtownbakery.com",
+            "https://www.undergrounddonuttour.com/guides/best-bakeries-chicago"
+          ]
+        },
+        "fit": {
+          "score": 7,
+          "why": "It is adjacent to Wicker Park, so the founder could deliver or offer pickup there.",
+          "sources": []
+        },
+        "cost": {
+          "score": 7,
+          "why": "Same home-based model as Wicker Park, with only a short delivery distance added.",
+          "sources": []
+        },
+        "venues": "not found",
+        "total": 57
+      },
+      {
+        "name": "River North",
+        "gap": {
+          "score": 6,
+          "why": "Evidence shows only a few bakeries (Levain, Panango) in a mostly commercial and tourist area, but that is thin evidence.",
+          "sources": [
+            "https://blockclubchicago.org/2023/09/18/levain-bakery-opens-second-chicago-location-in-river-north",
+            "https://abc7chicago.com/post/new-bakery-in-river-north-puts-creative-twist-on-traditional-mexican-recipes/5752256"
+          ]
+        },
+        "demand": {
+          "score": 5,
+          "why": "Levain's cult following signals demand for premium baked goods, but there is no resident-specific evidence.",
+          "sources": [
+            "https://secretchicago.com/river-north-chicago"
+          ]
+        },
+        "fit": {
+          "score": 4,
+          "why": "It is far from the founder's neighborhood, and the audience is mainly visitors and office workers.",
+          "sources": []
+        },
+        "cost": {
+          "score": 5,
+          "why": "Delivery logistics are harder and no venues were found.",
+          "sources": []
+        },
+        "venues": "not found",
+        "total": 49
+      },
+      {
+        "name": "Lincoln Park",
+        "gap": {
+          "score": 3,
+          "why": "Many established bakeries are listed (Floriole, Dorothy's, Roggenart, Klein's, Levain Armitage), so it is a crowded field.",
+          "sources": [
+            "https://livelincolnpark.com/places/floriole-cafe-bakery",
+            "https://livelincolnpark.com/places/dorothys-bakery",
+            "https://livelincolnpark.com/places/kleins-bakery-and-cafe"
+          ]
+        },
+        "demand": {
+          "score": 6,
+          "why": "Dense grocery and bakery activity suggests spending power, but there are no pie-specific signals.",
+          "sources": [
+            "https://www.hotspotrentals.com/the-ultimate-guide-to-chicagos-lincoln-park-neighborhood"
+          ]
+        },
+        "fit": {
+          "score": 5,
+          "why": "It is farther from the founder's home base and well served by strong brands.",
+          "sources": []
+        },
+        "cost": {
+          "score": 6,
+          "why": "Home production keeps costs low, but delivery from Wicker Park and no known venues add friction.",
+          "sources": []
+        },
+        "venues": "not found",
+        "total": 48
+      }
+    ],
+    "headline": "A weekend-only pie and cobbler preorder business lets a Wicker Park home baker sell family recipes with no lease, in a neighborhood full of pastry shops but with no clear home-style pie specialist in the evidence.",
+    "why_gap": {
+      "findings": [
+        {
+          "text": "Cottage food rules limit a home baker to direct-to-consumer sales (not retail stores or restaurants), and Chicago home kitchens must register with CDPH. That narrows the format to preorders, markets and delivery.",
+          "source": "https://chicago.gov/city/en/depts/cdph/provdrs/food_safety/svcs/register_a_cottagefoodoperation.html"
+        },
+        {
+          "text": "Storefronts require zoning review, a BACP license and separate health approvals before opening, which raises the capital and time needed to compete with the shops.",
+          "source": "https://www.vjmglobal.com/feeds/blog/start-business-chicago"
+        },
+        {
+          "text": "The city is tracking and penalizing vacant storefronts and funding pop-ups, which suggests storefront economics are hard and temporary formats are encouraged.",
+          "source": "https://www.chicago.gov/content/city/en/depts/bldgs/provdrs/inspect/news/2024/june/vacantstorefrontregistration.html"
+        },
+        {
+          "text": "Popular bakeries have long weekend lines, so people waste time waiting while preorder pickup serves them better.",
+          "source": "https://www.thechoppingblock.com/blog/chicago-bakeries-worth-the-wait"
+        }
+      ],
+      "so": "Run a preorder-only, weekend pickup and delivery menu from a registered home kitchen, with no lease and no walk-in lines."
+    },
+    "cheap_test": {
+      "neighborhood": "Wicker Park",
+      "steps": [
+        {
+          "step": "Register as a Cottage Food Operation with the Chicago Department of Public Health (home must be in Chicago), and confirm which of your pies and cobblers are allowed and what labeling is required. Do this before taking any orders.",
+          "source": "https://chicago.gov/city/en/depts/cdph/provdrs/food_safety/svcs/register_a_cottagefoodoperation.html"
+        },
+        {
+          "step": "Offer only 2-3 non-TCS items (for example fruit pies and cobblers) on a simple online order form, with a Friday cutoff and Saturday or Sunday pickup. Sell directly to consumers only, not through shops or restaurants.",
+          "source": "https://chicago.gov/city/en/depts/cdph/provdrs/food_safety/svcs/register_a_cottagefoodoperation.html"
+        },
+        {
+          "step": "Contact the Wicker Park & Bucktown Chamber about vendor options at the Wicker Park Farmers Markets, and in the meantime promote to neighbors for porch pickup.",
+          "source": "https://www.wickerparkbucktown.com/about-the-market"
+        },
+        {
+          "step": "Run 2 to 3 weekends, track orders and repeat buyers, and compare your pricing with West Town Bakery's seasonal pie preorders.",
+          "source": "https://www.westtownbakery.com"
+        }
+      ],
+      "go_no_go": "Go if you reach at least 25 paid preorders over 3 weekends with at least 5 repeat customers, at a margin of 50% or more after ingredients and packaging. No-go if you get fewer than 12 orders.",
+      "budget": [
+        {
+          "item": "Ingredients for test batches",
+          "usd": 350
+        },
+        {
+          "item": "Packaging and labels",
+          "usd": 200
+        },
+        {
+          "item": "Registration/food handler training (estimate, verify fees)",
+          "usd": 150
+        },
+        {
+          "item": "Order form and payment fees",
+          "usd": 100
+        },
+        {
+          "item": "Liability insurance or market fee (estimate)",
+          "usd": 250
+        },
+        {
+          "item": "Flyers, photos and delivery costs",
+          "usd": 150
+        }
+      ]
+    },
+    "edge": [
+      {
+        "idea": "Preorder pickup with no lines",
+        "beats": "Mindy's Bakery, Tous Les Jours and other Wicker Park shops that draw weekend lines",
+        "why": "Guaranteed, scheduled pickup spares customers the wait that popular bakeries impose on weekends.",
+        "source": "https://www.thechoppingblock.com/blog/chicago-bakeries-worth-the-wait"
+      },
+      {
+        "idea": "Family-recipe pies and cobblers as a niche",
+        "beats": "Tous Les Jours (Korean-French), Artemio's (Mexican bread), Mindy's (bagels and pastries), Alliance (French-inspired)",
+        "why": "Nearby listings emphasize other styles, and none in the evidence centers on home-style pies and cobblers.",
+        "source": "https://www.postcard.inc/places/tous-les-jours-chicago"
+      },
+      {
+        "idea": "Hyperlocal delivery and market presence without a lease",
+        "beats": "West Town Bakery's citywide preorder pies, and chains like Crumbl and Starbucks",
+        "why": "A personal baker with neighbor delivery and farmers market presence offers a story and convenience that storefronts cannot match, at far lower overhead.",
+        "source": "https://www.wickerparkbucktown.com/about-the-market"
+      }
+    ],
+    "caveats": [
+      "No evidence directly measures demand for pies or cobblers in any neighborhood, so demand scores are inferred from general bakery signals.",
+      "Which pies qualify under cottage food rules (for example, custard or cream pies are likely excluded) must be verified with CDPH, since the evidence only says non-TCS foods may be shipped and lists prohibited foods by reference.",
+      "Costs in the budget (registration, insurance, market fees) are estimates, not from the evidence.",
+      "Pop-up venue evidence is thin: only the Wicker Park Farmers Markets are named, with no church halls or rec centers found.",
+      "The search results include several articles dated in the future relative to normal publication, so recency of some sources is uncertain."
+    ]
+  },
+  "from_cache": false,
+  "map": {
+    "center": {
+      "label": "Wicker Park, Chicago, Illinois, United States",
+      "lng": -87.6775,
+      "lat": 41.910465
+    },
+    "neighborhoods": [
+      {
+        "name": "Wicker Park",
+        "lng": -87.6775,
+        "lat": 41.910465
+      },
+      {
+        "name": "Lincoln Park",
+        "lng": -87.6775,
+        "lat": 41.928465
+      },
+      {
+        "name": "West Town",
+        "lng": -87.6775,
+        "lat": 41.892465
+      },
+      {
+        "name": "River North",
+        "lng": -87.6532,
+        "lat": 41.910465
+      },
+      {
+        "name": "Humboldt Park",
+        "lng": -87.70179999999999,
+        "lat": 41.910465
+      }
+    ]
+  },
+  "ran_at": "Dec 12, 2026, 1:36 PM"
+}
