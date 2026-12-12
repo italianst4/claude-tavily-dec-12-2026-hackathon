@@ -7,7 +7,14 @@ export type Profile = {
   hours_per_week: number;
   risk: string;
   area: string;
+  /** Optional searched spot in Detroit (from /api/geocode). Neighborhoods and competitors are derived from it server-side. */
+  location?: Place;
 };
+
+export type Place = { label: string; lng: number; lat: number };
+export type PlacePoint = { name: string; lng: number; lat: number };
+export type Competitor = { name: string; address: string; category: string; lng: number; lat: number; web?: Source[] };
+export type Edge = { idea: string; beats: string; why: string; source?: string };
 
 export type Idea = {
   name: string;
@@ -43,6 +50,7 @@ export type Scores = {
     go_no_go: string;
     budget: { item: string; usd: number }[];
   };
+  edge: Edge[];
   caveats: string[];
 };
 
@@ -52,6 +60,7 @@ export type Evidence = {
   demand: Source[];
   why_gap: Source[];
   rules: Source[];
+  competitors: Competitor[];
 };
 
 export type AnalysisResult = {
@@ -60,6 +69,7 @@ export type AnalysisResult = {
   scores: Scores;
   ran_at: string;
   from_cache: boolean;
+  map: { center?: Place; neighborhoods: PlacePoint[] };
 };
 
 export const DEMO_PERSONA: Profile = {

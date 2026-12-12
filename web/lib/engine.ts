@@ -4,7 +4,8 @@ import { tavily } from "@tavily/core";
 import { createHash } from "node:crypto";
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import type { AnalysisResult, Evidence, Idea, Neighborhood, Part, Profile, Scores, Source } from "./types";
+import { mapToken, nearbyCompetitors, nearbyNeighborhoods } from "./mapbox";
+import type { AnalysisResult, Competitor, Evidence, Idea, Neighborhood, Part, PlacePoint, Profile, Scores, Source } from "./types";
 
 const MODEL = "claude-sonnet-5-5";
 const CACHE_DIR = path.join(process.cwd(), ".cache");
@@ -91,7 +92,7 @@ Order ideas best fit first.`;
 const slim = (r: { results: { title: string; url: string; content: string }[] }, n = 400): Source[] =>
   r.results.map((x) => ({ title: x.title, url: x.url, snippet: (x.content || "").slice(0, n) }));
 
-export async function gatherEvidence(idea: Idea, log: (m: string) => void): Promise<Evidence> {
+export async function gatherEvidence(idea: Idea, hoods: string[], competitors: Competitor[], log: (m: string) => void): Promise<Evidence> {
   const { tv } = clients();
   const cat = idea.category;
 
@@ -116,24 +117,34 @@ export async function gatherEvidence(idea: Idea, log: (m: string) => void): Prom
     return ex.results.map((x) => ({ title: x.title ?? undefined, url: x.url, snippet: (x.rawContent || "").slice(0, 1500) }));
   };
 
-  log(`Tavily: searching ${NEIGHBORHOODS.length} east-side neighborhoods for existing ${cat} businesses…`);
+  // What people say about the nearest real competitors (from Mapbox): reviews, news, closures.
+  const competitorWeb = async (c: Competitor): Promise<Competitor> => ({
+    ...c, web: slim(await tv.search(`"${c.name}" Detroit ${cat} reviews`, { searchDepth: "basic", maxResults: 3 }), 300),
+  });
+
+  log(`Tavily: searching ${hoods.length} neighborhoods (${hoods.join(", ")}) for existing ${cat} businesses…`);
+  if (competitors.length) log(`Tavily: reading reviews and news on the ${Math.min(4, competitors.length)} closest competitors Mapbox found…`);
   log("Tavily: searching r/Detroit + local news for demand signals and why the gap exists…");
   log("Tavily: finding and extracting official city/state rules (detroitmi.gov, michigan.gov)…");
   log("Tavily: reading local reporting on food access and venues in each neighborhood…");
-  const [sup, ctx, d, w, ru] = await Promise.all([
-    Promise.all(NEIGHBORHOODS.map(supply)), Promise.all(NEIGHBORHOODS.map(context)), demand(), whyGap(), rules(),
+  const [sup, ctx, d, w, ru, comp] = await Promise.all([
+    Promise.all(hoods.map(supply)), Promise.all(hoods.map(context)), demand(), whyGap(), rules(),
+    Promise.all(competitors.slice(0, 4).map((c) => competitorWeb(c).catch(() => c))),
   ]);
-  return { supply: Object.fromEntries(sup), neighborhood_context: Object.fromEntries(ctx), demand: d, why_gap: w, rules: ru };
+  return {
+    supply: Object.fromEntries(sup), neighborhood_context: Object.fromEntries(ctx), demand: d, why_gap: w, rules: ru,
+    competitors: [...comp, ...competitors.slice(4)],
+  };
 }
 
 // ---------- Step 3: Claude scores each neighborhood from the evidence ----------
-export async function score(profile: Profile, idea: Idea, evidence: Evidence): Promise<Scores> {
+export async function score(profile: Profile, idea: Idea, evidence: Evidence, hoodNames: string[]): Promise<Scores> {
   const prompt = `You are scoring where in Detroit a first-time founder should test a business. Use ONLY the evidence below;
 cite source URLs from it. If evidence is thin, say so.
 
 Founder: <profile>${JSON.stringify(profile)}</profile>
 Idea: ${JSON.stringify(idea)}
-Neighborhoods: ${JSON.stringify(NEIGHBORHOODS)}
+Neighborhoods: ${JSON.stringify(hoodNames)}
 Live Tavily web results: <evidence>${JSON.stringify(evidence)}</evidence>
 
 Score each neighborhood 1-10 on four parts (10 = best for the founder). Use the full range and DIFFERENTIATE
@@ -147,6 +158,10 @@ Then explain WHY the gap exists (failed businesses, rent, insurance, zoning, cap
 source URL from the evidence, and a 'so' line: the format that works around it. Then one cheap test for the top
 neighborhood: 3-5 concrete steps grounded in the official rules evidence (which office, form or rule, by when), a
 go/no-go target with a number, and a budget that fits $${profile.budget_usd}.
+Finally, COMPETITIVE EDGE: using evidence.competitors (real nearby businesses from Mapbox, with Tavily reviews/news)
+and the supply results, give 3 specific ways this founder could beat the local competitors: each names which
+competitor(s) or gap it beats (hours, price, delivery, product, format, who they ignore), why, and a source URL.
+If no competitors were found, base it on the supply results and say so.
 Keep each 'why' to one sentence so the whole JSON fits.
 
 Return ONLY JSON:
@@ -155,6 +170,7 @@ Return ONLY JSON:
  "headline": "one plain sentence: why this idea fits this founder and this gap",
  "why_gap": {"findings": [{"text": "", "source": ""}], "so": ""},
  "cheap_test": {"neighborhood": "", "steps": [{"step": "", "source": ""}], "go_no_go": "", "budget": [{"item": "", "usd": 0}]},
+ "edge": [{"idea": "short name of the edge", "beats": "which competitor(s) or gap", "why": "", "source": ""}],
  "caveats": [""]}`;
 
   let out: any;
@@ -163,8 +179,9 @@ Return ONLY JSON:
     if (out?.neighborhoods && out?.why_gap && out?.cheap_test) break; // retry once if a section is missing
   }
   if (!out?.neighborhoods || !out?.why_gap || !out?.cheap_test) throw new Error("Claude's scoring was incomplete");
+  const allowed = new Set(hoodNames);
 
-  const hoods: Neighborhood[] = (out.neighborhoods as any[]).slice(0, NEIGHBORHOODS.length).map((n) => {
+  const hoods: Neighborhood[] = (out.neighborhoods as any[]).filter((n) => allowed.has(n?.name)).slice(0, hoodNames.length).map((n) => {
     const p = { gap: part(n.gap), demand: part(n.demand), fit: part(n.fit), cost: part(n.cost) };
     const prod = p.gap.score * p.demand.score * p.fit.score * p.cost.score;
     // Match = 10 x 4th root of the product: still gap x demand x fit x cost (one weak part sinks it), on a 0-100 scale.
@@ -185,6 +202,9 @@ Return ONLY JSON:
       go_no_go: str(ct.go_no_go, 400),
       budget: (ct.budget || []).slice(0, 10).map((b: any) => ({ item: str(b?.item, 120), usd: num(b?.usd, 0, 1_000_000) })),
     },
+    edge: (out.edge || []).slice(0, 4).map((e: any) => ({
+      idea: str(e?.idea, 120), beats: str(e?.beats, 200), why: str(e?.why), source: urls([e?.source])[0],
+    })),
     caveats: (out.caveats || []).slice(0, 5).map((c: unknown) => str(c, 400)).filter(Boolean),
   };
 }
@@ -194,11 +214,23 @@ export async function analyze(profile: Profile, idea: Idea, log: (m: string) => 
   const key = createHash("sha256").update(JSON.stringify([profile, idea])).digest("hex").slice(0, 16);
   const file = path.join(CACHE_DIR, `${key}.json`);
   try {
-    const evidence = await gatherEvidence(idea, log);
-    log("Claude: weighing the evidence and scoring each neighborhood…");
-    const scores = await score(profile, idea, evidence);
+    let points: PlacePoint[] = [];
+    let competitors: Competitor[] = [];
+    const loc = profile.location;
+    if (loc && mapToken()) {
+      log(`Mapbox: finding neighborhoods around ${loc.label} and nearby ${idea.category} businesses…`);
+      [points, competitors] = await Promise.all([
+        nearbyNeighborhoods(loc.lng, loc.lat).catch((e) => { console.error("[mapbox hoods]", e); return []; }),
+        nearbyCompetitors(idea.category, loc.lng, loc.lat).catch((e) => { console.error("[mapbox poi]", e); return []; }),
+      ]);
+      log(`Mapbox: ${points.length} neighborhoods, ${competitors.length} nearby ${idea.category} businesses on the map.`);
+    }
+    const hoodNames = points.length >= 2 ? points.map((p) => p.name) : NEIGHBORHOODS;
+    const evidence = await gatherEvidence(idea, hoodNames, competitors, log);
+    log("Claude: weighing the evidence, scoring each neighborhood and finding your competitive edge…");
+    const scores = await score(profile, idea, evidence, hoodNames);
     const result: AnalysisResult = {
-      idea, evidence, scores, from_cache: false,
+      idea, evidence, scores, from_cache: false, map: { center: loc, neighborhoods: points.length >= 2 ? points : [] },
       ran_at: new Date().toLocaleString("en-US", { timeZone: "America/Detroit", dateStyle: "medium", timeStyle: "short" }),
     };
     await fs.mkdir(CACHE_DIR, { recursive: true });

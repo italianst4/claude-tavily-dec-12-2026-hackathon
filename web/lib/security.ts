@@ -1,6 +1,7 @@
 import "server-only";
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
+import { inDetroit } from "./mapbox";
 import type { Idea, Profile } from "./types";
 
 /*
@@ -25,8 +26,15 @@ export const ProfileSchema = z
     hours_per_week: z.number().int().min(1).max(80),
     risk: z.string().trim().max(200),
     area: z.string().trim().max(100),
+    location: z
+      .object({ label: z.string().trim().min(1).max(200), lng: z.number(), lat: z.number() })
+      .strict()
+      .refine((l) => inDetroit(l.lng, l.lat), "Location must be in Detroit")
+      .optional(),
   })
   .strict();
+
+export const GeocodeBody = z.object({ q: z.string().trim().min(2).max(120) }).strict();
 
 export const IdeaSchema = z
   .object({

@@ -1,0 +1,814 @@
+{
+  "profile": {
+    "skills": "Home cook. Known on my block for Southern comfort food, peach cobbler and sweet potato pies. I've cooked for church events and family reunions of 80+ people. No formal business experience.",
+    "interests": "Food, feeding my neighborhood, something my kids can help with on weekends",
+    "budget_usd": 2000,
+    "hours_per_week": 15,
+    "risk": "Low: I can't quit my job or sign a lease",
+    "area": "Detroit's east side",
+    "location": {
+      "label": "Mack Avenue and Alter Road, Detroit, Michigan 48215, United States",
+      "lng": -82.947684,
+      "lat": 42.3873
+    }
+  },
+  "ideas": [
+    {
+      "name": "Weekend Cobbler & Pie Preorders",
+      "category": "bakery",
+      "format": "preorder/delivery",
+      "why_fits": "Her peach cobbler and sweet potato pies are already a neighborhood favorite, and weekly preorders with porch pickup let her kids help bake and box on weekends with no lease.",
+      "est_startup_cost_usd": 600,
+      "fit": 9
+    },
+    {
+      "name": "Soul Food Sunday Plate Pre-Sale",
+      "category": "prepared meals",
+      "format": "preorder/delivery",
+      "why_fits": "Cooking Southern comfort plates for 80+ person church and family events shows she can batch cook, and a limited weekly preorder menu of plates fits 15 hours and a low-risk budget.",
+      "est_startup_cost_usd": 900,
+      "fit": 8
+    },
+    {
+      "name": "Small Event & Repast Catering",
+      "category": "catering",
+      "format": "catering",
+      "why_fits": "Her experience feeding large church and reunion crowds translates directly into paid catering for east side gatherings, repasts and celebrations, booked only when she has time.",
+      "est_startup_cost_usd": 1200,
+      "fit": 7
+    }
+  ],
+  "idea": {
+    "name": "Weekend Cobbler & Pie Preorders",
+    "category": "bakery",
+    "format": "preorder/delivery",
+    "why_fits": "Her peach cobbler and sweet potato pies are already a neighborhood favorite, and weekly preorders with porch pickup let her kids help bake and box on weekends with no lease.",
+    "est_startup_cost_usd": 600,
+    "fit": 9
+  },
+  "evidence": {
+    "supply": {
+      "Fox Creek": [
+        {
+          "title": "Fox Creek Plaza Bakery – COBS Bread",
+          "url": "https://www.cobsbread.com/pages/bakeries/fox-creek-plaza-bakery",
+          "snippet": "Skip to content [...] \n# Country/Region\nSelect a bakery to order online\\\n\n \n\nHello \n\nSign in   Join COBS CLUB\n\nSelect a bakery to order online\\\n\nBack to bakery finder\n\nMy bakery\n\n# Loading store...\n\nChecking hours...\n\nLoading address...\n\nGet directio"
+        },
+        {
+          "title": "Best Bakery in Grosse Pointe Park, MI | LeRouge Boulangerie | Bakery near me",
+          "url": "https://lerougebakery.com",
+          "snippet": "# Artisan French Bakery with Freshly Made Pastries in Grosse Pointe Park\n## Frequently asked questions\n### What areas do you serve?\nWe serve the following areas: Grosse Pointe Park, Grosse Pointe, Grosse Pointe Farms, Fox Creek, Harper Woods, East En"
+        },
+        {
+          "title": "18 Best Bakeries in Detroit (2026 Local Guide)",
+          "url": "https://www.undergrounddonuttour.com/guides/best-bakeries-detroit",
+          "snippet": "Home › Donut Guides › Bakery Guides › Best Bakeries in Detroit [...] \n\n# Best Bakeries in Detroit\nThe best bakeries in Detroit include Avalon Cafe and Bakery (Downtown, Campus Martius), Astoria Pastry Shop (Greektown) and Milano Bakery and Cafe (East"
+        },
+        {
+          "title": "HOME | Fox Family Bakery",
+          "url": "https://www.foxfamilybakery.com",
+          "snippet": "top of page [...] \n\n# ​\nEvery bite is a taste of home, baked with love and tradition, making fox family bakery a place where comfort and flavor come together in every delicious creation.\n\nabout us\n\n## CAPS TITLE\n\n## THE TASTE OF JOY\n\nMENU [...] \n# GL"
+        },
+        {
+          "title": "Bakeries Cass Ave, Detroit, MI - Last Updated December 2026 - Yelp",
+          "url": "https://www.yelp.com/search?find_desc=Bakeries&find_loc=Cass+Ave%2C+Detroit%2C+MI",
+          "snippet": "# All \"bakeries\" results near me in Detroit, Michigan - December 2026\n- 4.3 (473 reviews)Midtown$$Open until 9:00 PMLocally owned & operatedWomen-owned & operated\n  - 0.4 Miles\n\"Some of the most creative, amazing, enormous, and surprisingly delicious"
+        }
+      ],
+      "Morningside": [
+        {
+          "title": "Morningside Community Organization - Detroit",
+          "url": "https://www.morningsidedetroit.org",
+          "snippet": "# Welcome to Morningside!\nRead more →\n\nTerri’s Detroit, located at 16311 E Warren Ave, is the frosting on a cake-making story that began in 1977, when Garnet’s mother, Terri, baked for people she knew. In 2014, Garnet took up that work, formally esta"
+        },
+        {
+          "title": "Morningside Bakery Wood-Fired Pizza and Provisions (@themorningsidebakery) • Instagram photos and videos",
+          "url": "https://www.instagram.com/themorningsidebakery?hl=en",
+          "snippet": "# themorningsidebakery\n* 2,492 followers\n* 1,131 following\nMorningside Bakery Wood-Fired Pizza and Provisions\n\nHours:  \nMonday - Wednesday: 6:00am - 5:00pm  \nThursday - Friday: 6:00am - 7:00pm  \nSaturday: 7:00am - 7:00pm  \nSunday: 7:00am -\n\n...\n\nmore"
+        },
+        {
+          "title": "Morningside Cafe, 16369 E Warren Ave, Unit C, Detroit, MI 48224, US - MapQuest",
+          "url": "https://www.mapquest.com/us/michigan/morningside-cafe-480466663",
+          "snippet": "# Morningside Cafe\nAdvertisement\n\nAdvertisement\n\n## Photos\n\nTop review\n\n“Cozy, inviting, nice selection but not overwhelming menu options; a business clearly run with passion for hospitality! My highlights: Latte in a real cup to stay. Cozy inviting "
+        },
+        {
+          "title": "https://www.linkedin.com/in/morningside-bakery-b9a93964",
+          "url": "https://www.linkedin.com/in/morningside-bakery-b9a93964",
+          "snippet": "# Morningside Bakery\nHeadline: Owner\nCurrent role: Owner\nSeniority: Owner, General Management\nLocation: Pittsfield, Massachusetts, United States\nLinkedIn:  · 1 followers\n## Experience\n- Owner at Morningside Bakery"
+        },
+        {
+          "title": "The Best Bakeries In Detroit You Can't Miss",
+          "url": "https://www.tastingtable.com/1581550/best-bakeries-metro-detroit",
+          "snippet": "# A Local Tells Us 11 Detroit Bakeries You Should Know About \\[Temp Hed]\n## On The Rise Bakery & Café\nThis is the bakery to visit for classic comforts like pineapple upside-down cake, magic bars, and banana pudding, with special-order cakes available"
+        }
+      ],
+      "Jefferson Chalmers": [
+        {
+          "title": "Detroit Developments | Cafe heading to Jefferson-Chalmers | Chef, menu change-up at Besa | Cookie maker rises in Ferndale | Facebook",
+          "url": "https://www.facebook.com/groups/detroitdevelopments/posts/1147402388983000",
+          "snippet": "The 1,200-square-foot shop will open at 1447 E. Jefferson Ave. after an estimated $150,000 build-out.\n\nThe coffee shop and small bakery will be staffed with around 10 people serving fresh-roasted coffee, yeast and cake donuts and fried chicken sandwi"
+        },
+        {
+          "title": "I'm obsessed with Yellow Light doughnuts in Jefferson Chalmers - Axios Detroit",
+          "url": "https://www.axios.com/local/detroit/2024/03/12/im-obsessed-with-yellow-light-doughnuts-in-jefferson-chalmers-detroit",
+          "snippet": "# I'm obsessed with Yellow Light Coffee & Donuts in Jefferson Chalmers\n👋 Annalise here. I'm pretty sure I've given a small fortune to Yellow Light doughnuts in Jefferson Chalmers.\n- My dog might like the drive-thru-only spot for coffee, fresh doughn"
+        },
+        {
+          "title": "SUBWAY, Detroit - 14820 E Jefferson Ave, Jefferson Chalmers - Menu & Prices - Tripadvisor",
+          "url": "https://www.tripadvisor.com/Restaurant_Review-g42139-d4954950-Reviews-Subway-Detroit_Michigan.html",
+          "snippet": "# Subway\nWe deliver these mouth-watering flavors with our famous Footlongs, 6\" sandwiches, wraps and salads. And we offer a variety of ways to order-quick and easy in the app or online, convenient delivery, come into your neighborhood shop for an in-"
+        },
+        {
+          "title": "Jefferson Chalmers, Detroit 48215 neighborhood guide",
+          "url": "https://rebuilddetroit.com/neighborhoods/jefferson-chalmers",
+          "snippet": "# Jefferson Chalmers, Detroit MI\n## About Jefferson Chalmers\n### District 4 Life in Nature, Parks, and Canals\nFor more extensive outdoor recreation, the 48215 ZIP code's Mariners' marina district has sailing, fishing, and youth programs.\n\n### Food & "
+        },
+        {
+          "title": "Black-owned grocery store hopes to drain the ‘food swamp’ in Detroit’s Jefferson Chalmers",
+          "url": "https://www.metrotimes.com/food-drink/black-owned-grocery-store-hopes-to-drain-the-food-swamp-in-detroits-jefferson-chalmers-34343274",
+          "snippet": "# Black-owned grocery store hopes to drain the ‘food swamp’ in Detroit’s Jefferson Chalmers\n## Share this:\n“There’s no grocery store over there within a mile, there’s just fast food, and a lot of that stuff is even closed now,” Wright tells Metro Tim"
+        }
+      ],
+      "Conner Creek Industrial": [
+        {
+          "title": "Best Bakery in Grosse Pointe Park, MI | LeRouge Boulangerie | Bakery near me",
+          "url": "https://lerougebakery.com",
+          "snippet": "# Artisan French Bakery with Freshly Made Pastries in Grosse Pointe Park\n## Frequently asked questions\n### What areas do you serve?\nWe serve the following areas: Grosse Pointe Park, Grosse Pointe, Grosse Pointe Farms, Fox Creek, Harper Woods, East En"
+        },
+        {
+          "title": "MotorCities - Conner Creek Industrial Area",
+          "url": "https://www.motorcities.org/locations/conner-creek-industrial-area",
+          "snippet": "# Conner Creek Industrial Area\nOn Detroit’s eastside, Conner Creek once flowed from what is now the City of Warren to the Detroit River. It was a significant natural feature for Native American and European settlers. At one point ribbon farms dominat"
+        },
+        {
+          "title": "18 Best Bakeries in Detroit (2026 Local Guide)",
+          "url": "https://www.undergrounddonuttour.com/guides/best-bakeries-detroit",
+          "snippet": "Home › Donut Guides › Bakery Guides › Best Bakeries in Detroit [...] \n\n# Best Bakeries in Detroit\nThe best bakeries in Detroit include Avalon Cafe and Bakery (Downtown, Campus Martius), Astoria Pastry Shop (Greektown) and Milano Bakery and Cafe (East"
+        },
+        {
+          "title": "Discover East Village / Conner Creek Detroit – Your Guide",
+          "url": "https://lizindetroit.com/neighborhoods/east-village-conner-creek",
+          "snippet": "The Conner Creek area on Detroit's East Side is broadly defined by the Greater Warren/Conner Framework Plan planning area. Its boundaries generally run from I-94 to the north and the commercial corridor of Mack Avenue/East Vernor Highway to the south"
+        },
+        {
+          "title": "Good Cakes and Bakes | Bakery in Detroit, MI",
+          "url": "https://www.goodcakesandbakes.com",
+          "snippet": "Good Cakes & Bakes Home\n\nGood Cakes & Bakes Home\n* Facebook\n* Instagram\n* Email\npowered by BentoBox\n\n# Homepage\n\nMain content starts here, tab to start navigating\n- a bench in front of a store\nSlide 1 of 4\n- a close up of a book shelf filled with boo"
+        }
+      ],
+      "East English Village": [
+        {
+          "title": "East Detroit Bakery & Deli (@eastdetroitbakery)",
+          "url": "https://www.instagram.com/eastdetroitbakery?hl=en",
+          "snippet": "# East Detroit Bakery & Deli (@eastdetroitbakery)\n(586) 776-6450\nSTORE HOURS:\nMonday - Saturday: 7AM-6PM\nSUNDAY:                   7am-5pm\n- Account: @eastdetroitbakery (East Detroit Bakery & Deli)\n- Website: \n- Followers: 3061\n- Following: 239\n## Po"
+        },
+        {
+          "title": "East Detroit Bakery & Deli",
+          "url": "https://www.facebook.com/EastDetroitBakery",
+          "snippet": "# East Detroit Bakery & Deli\n## Posts\n### East Detroit Bakery & Deli · 2026-02-15T15:44:47+00:00\nIt’s that time of year! Come get your Paczki’s! We are open tomorrow and Tuesday!!! 🤗\n- Author: East Detroit Bakery & Deli\n- Posted: 2026-02-15T15:44:47"
+        },
+        {
+          "title": "On the Rise Bakery is Detroit's hidden baked goods destination - Axios Detroit",
+          "url": "https://www.axios.com/local/detroit/2024/03/05/on-the-rise-bakery-east-side-baked-goods",
+          "snippet": "# On the Rise Bakery is the east side's hidden baked goods destination\n- Annalise Frank\n<!--THE END-->\n- email (opens in new window)\n- sms (opens in new window)\n- facebook (opens in new window) [...] \ntwitter (opens in new window)\n  \n  linkedin (open"
+        },
+        {
+          "title": "Good Cakes and Bakes | Bakery in Detroit, MI",
+          "url": "https://www.goodcakesandbakes.com",
+          "snippet": "Good Cakes & Bakes Home\n\nGood Cakes & Bakes Home\n* Facebook\n* Instagram\n* Email\npowered by BentoBox\n\n# Homepage\n\nMain content starts here, tab to start navigating\n- a bench in front of a store\nSlide 1 of 4\n- a close up of a book shelf filled with boo"
+        },
+        {
+          "title": "Bakeries in Metro Detroit and Ann Arbor",
+          "url": "https://www.metroparent.com/things-to-do/bakeries-in-metro-detroit-and-ann-arbor-1076",
+          "snippet": "# Amalia Bakery Detroit\nAmalia Bakery delivers unique and quality made baked goods, candy, pastries and wedding cakes, using quality, local (when possible), all-natural ingredients. Amalia Bakery has many vegan options and a few gluten-free items, to"
+        }
+      ]
+    },
+    "neighborhood_context": {
+      "Fox Creek": [
+        {
+          "title": "Fox Creek - Detroit, MI - Niche",
+          "url": "https://www.niche.com/places-to-live/n/fox-creek-detroit-mi",
+          "snippet": "In Fox Creek there are a lot of bars, restaurants, and parks. Many families live in Fox Creek and residents tend to be liberal."
+        },
+        {
+          "title": "Detroit's new Black-owned grocery store aims to improve food access",
+          "url": "https://www.bridgedetroit.com/detroits-only-black-owned-grocery-store-aims-to-improve-food-access",
+          "snippet": "Jefferson Chalmers on the city's east side is providing vital food access. 500 Manistique St. on Sunday. Seawalls along Fox Creek canal in"
+        },
+        {
+          "title": "Fox Creek Neighborhood Guide - Detroit - Homes.com",
+          "url": "https://www.homes.com/local-guide/detroit-mi/fox-creek-neighborhood",
+          "snippet": "Located just a few miles from downtown Detroit, Fox Creek offers a unique blend of industrial aesthetics and modern amenities.“This is a neighborhood that many"
+        },
+        {
+          "title": "Neighborhood Grocery in Detroit offers much more than food",
+          "url": "https://outliermedia.org/neighborhood-grocery-detroit-raphael-wright-community",
+          "snippet": "On a rainy summer afternoon on Detroit’s eastside, Raphael Wright steps away from the cash register at Neighborhood Grocery — not to restock shelves, but to walk a customer and several seeded watermelons to their car. It’s a small gesture that speaks volumes about the store’s mission and the man behind it.\n\n“People call me a grocer,” Wright said, l"
+        }
+      ],
+      "Morningside": [
+        {
+          "title": "Entrepreneur launches crowdfunding campaign to bring Morningside Café to east-side neighborhood – Model D",
+          "url": "https://modeldmedia.com/morningsidecafe",
+          "snippet": "Title: Entrepreneur launches crowdfunding campaign to bring Morningside Café to east-side neighborhood – Model D"
+        },
+        {
+          "title": "Morningside Neighborhood Housing Revitalization Strategy",
+          "url": "https://reicenter.org/upload/Projects/SLFG%202024/Kotval/[ADA]%2001%20Morningside%20Housing%20Revitalization%20Strategy%20Report.pdf",
+          "snippet": "By growing fresh fruits and vegetables locally, Morningside residents can improve access to nutritious food options."
+        },
+        {
+          "title": "Morningside Community Organization - Detroit",
+          "url": "https://www.morningsidedetroit.org",
+          "snippet": "# Welcome to Morningside!\nRead more →\n\nWe’re connecting with residents at existing Morningside community meetings and plan to attend the December meeting with an information table and an interactive activity where residents can learn about the project and share their ideas.\n\nRead more →\n\nIt was a perfect autumn day for Featherstone Garden’s annual "
+        },
+        {
+          "title": "Morningside Archives - Detroit Metro Times",
+          "url": "https://www.metrotimes.com/tag/morningside",
+          "snippet": "Title: Morningside Archives - Detroit Metro Times"
+        }
+      ],
+      "Jefferson Chalmers": [
+        {
+          "title": "Jefferson Chalmers Archives – Model D",
+          "url": "https://modeldmedia.com/place/jeffeast",
+          "snippet": "Title: Jefferson Chalmers Archives – Model D"
+        },
+        {
+          "title": "Jefferson-Chalmers Historic Business District",
+          "url": "https://detroitmi.gov/sites/detroitmi.localhost/files/2018-08/Jefferson-Chalmers%20HD%20Final%20Report.pdf",
+          "snippet": "As the residential population grew in the area, the Jefferson-Chalmers Historic Business District became a thriving entertainment and commercial strip with storefronts serving the residents= needs. These included Winkleman=s, Nash Pharmacy, E.M. Ramsay Mens= and 14 Boys= Clothing, and Cassell=s Conservatories, a florist shop. Area residents also ha"
+        },
+        {
+          "title": "Jefferson Chalmers residents weigh in on revitalization plan – Model D",
+          "url": "https://modeldmedia.com/jefferson-chalmers-plan",
+          "snippet": "Title: Jefferson Chalmers residents weigh in on revitalization plan – Model D"
+        },
+        {
+          "title": "https://detroitmi.gov/sites/detroitmi.localhost/files/2019-05/Jefferson%20Chalmers_Final%20Book.pdf",
+          "url": "https://detroitmi.gov/sites/detroitmi.localhost/files/2019-05/Jefferson%20Chalmers_Final%20Book.pdf",
+          "snippet": "have a grocery store over here instead of going somewhere 20 or 30 minutes out to get some food.” The City will partner with a developer to redevelop the vacant tract of land bound by E Jefferson, Piper, Freud, and Newport according to the concept that emerged from the planning study. The concept calls for a full-service grocery store to anchor the"
+        }
+      ],
+      "Conner Creek Industrial": [
+        {
+          "title": "GLWA Conner Creek - City of Detroit",
+          "url": "https://detroitmi.gov/sites/detroitmi.localhost/files/events/2026-07/Staff%20Report%20-%20GLWA%20Conner%20Creek.pdf",
+          "snippet": "Urban Renewal Area (Historic PD Zoning) The subject area is currently within the Conner Creek community and City Council District 4. The site is also located within the former Jefferson Chalmers urban renewal area created by City Council in 1971. The general boundaries of this urban renewal area are East Jefferson Avenue, Alter Road, the Detroit Ri"
+        },
+        {
+          "title": "MotorCities - Conner Creek Industrial Area",
+          "url": "https://www.motorcities.org/locations/conner-creek-industrial-area",
+          "snippet": "# Conner Creek Industrial Area\nWhile much of the original creek was tunneled underground, the planned Greenway follows the creek’s historic route to connect residents, neighborhoods and commerce via landscaped paths and bike trails instead of water. From the Fisher Mansion at the Detroit River to the Huppmobile and Chrysler Viper Plant near Eight M"
+        },
+        {
+          "title": "Conner Creek Industrial - Detroit, MI - Niche",
+          "url": "https://www.niche.com/places-to-live/n/conner-creek-industrial-detroit-mi",
+          "snippet": "Conner Creek Industrial is a neighborhood in Detroit, Michigan with a population of 458. Conner Creek Industrial is in Wayne County."
+        },
+        {
+          "title": "NEIGHBORHOOD RETAIL OPPORTUNITY STUDY - City of Detroit",
+          "url": "https://detroitmi.gov/sites/detroitmi.localhost/files/2020-10/DEGC_Neighborhood%20Retail%20Opportunity%20Study_January2018.pdf",
+          "snippet": "The road network, physical barriers (the Detroit River, Conner Creek Industrial, and the railroad tracks), and the location of grocers and other Neighborhood Goods & Service retailers had the greatest impact on the Primary Trade Area boundaries. The Secondary Trade Area and Tertiary Trade Area boundaries were determined through an assessment of dri"
+        }
+      ],
+      "East English Village": [
+        {
+          "title": "About — East English Village",
+          "url": "https://eastenglishvillage.org/about",
+          "snippet": "# About us\n## Community\nWith many amenities – quick access to downtown Detroit neighboring suburbs, good shopping choices, public/private schools and an active, engaged community – the neighborhood is an excellent choice for families and individual homeowners. The Neighborhood Association publishes a Quarterly Newsletter printed and delivered to th"
+        },
+        {
+          "title": "East English Village - Detroit, MI",
+          "url": "https://www.niche.com/places-to-live/n/east-english-village-detroit-mi",
+          "snippet": "East English Village is in Wayne County. Living in East English Village offers residents a sparse suburban feel and most residents own their homes. In East"
+        },
+        {
+          "title": "Two Detroit residents, one lifelong and one new, look to start small-scale neighborhood grocery – Model D",
+          "url": "https://modeldmedia.com/neighborhood-grocery-081418",
+          "snippet": "# Two Detroit residents, one lifelong and one new, look to start small-scale neighborhood grocery\nBut, she says, Detroit’s food business ecosystem is unlike anything she’s encountered — in a good way. “This city has far surpassed my expectations for community and neighborhood support,” she says. “I’ve spent my whole life working in food, and Detroi"
+        },
+        {
+          "title": "East-side Detroit corridor prepares for revitalization plan",
+          "url": "https://www.detroitnews.com/story/news/local/detroit-city/2021/03/15/east-side-detroit-warren-corridor-revitalization-plan/6950102002",
+          "snippet": "Title: East-side Detroit corridor prepares for revitalization plan"
+        }
+      ]
+    },
+    "demand": [
+      {
+        "title": "Rose Kuczynski Kuechenmeister on Facebook: \"The city was asking for business to bring to our city. Well how about a good bakery where you can ge…\"",
+        "url": "https://www.facebook.com/groups/1655707094475771/posts/2468502329862906",
+        "snippet": "# Comments\n- Laurie Jenkins-Paul: Tringalis Bakery is at 12 and Schoenherr. Best around. Best cannoli, fresh bread daily, a deli. Awesome Bakery with awesome people.\n- Dao Euk: Too many bakerys.. we need a strip club\n- Eleanor Rigby: I'm still hoping to see a Long John Silver's in Roseville some day.\n- Jerry Swanson: Or in the New Junction.\n- Linda Blunk-Weishaupt: EnJoya Sweets at 17804 E 13 Mile"
+      },
+      {
+        "title": "Supporting East Detroit Bakery despite construction - Facebook",
+        "url": "https://www.facebook.com/groups/719568554914764/posts/2277154319156172",
+        "snippet": "What people are saying. Residents vow to continue supporting local businesses despite construction inconvenience."
+      },
+      {
+        "title": "East-side Detroit corridor prepares for revitalization plan",
+        "url": "https://www.detroitnews.com/story/news/local/detroit-city/2021/03/15/east-side-detroit-warren-corridor-revitalization-plan/6950102002",
+        "snippet": "# East-side Detroit corridor prepares for revitalization plan\nThe plan will also highlight the ways to stabilize the neighborhoods, including through the sale of side lots to neighbors, demolitions and home rehabilitations.\n\nBalduck Park in Cornerstone Village is slated for work, including possible improvements to the Aspen Trail and the creation of a central promenade walk.\n\nAmong the first impro"
+      },
+      {
+        "title": "East Detroit Bakery & Deli Reviews - Read Full Reviews, Menu, Photos, Location",
+        "url": "https://eastdetroitbakerydeli.restaurants-us.com",
+        "snippet": "View About\n\nEast Detroit Bakery & Deli\n\n# East Detroit Bakery & Deli\n\nLocated at 17530 E 9 Mile Rd, Eastpointe, MI, East Detroit Bakery & Deli has been serving up a delightful mix of classic bakery treats and hearty deli options for years. This family-owned business has earned a reputation for its welcoming atmosphere and top-quality food, making it a must-visit spot for both locals and visitors a"
+      },
+      {
+        "title": "On the Rise Bakery is Detroit's hidden baked goods destination - Axios Detroit",
+        "url": "https://www.axios.com/local/detroit/2024/03/05/on-the-rise-bakery-east-side-baked-goods",
+        "snippet": "# On the Rise Bakery is the east side's hidden baked goods destination\n- Annalise Frank\n<!--THE END-->\n- email (opens in new window)\n- sms (opens in new window)\n- facebook (opens in new window) [...] \ntwitter (opens in new window)\n  \n  linkedin (opens in new window)\n  \n  bluesky (opens in new window)\n  \n  nextdoor (opens in new window)\n\nAdd Axios on Google\n\nAdd Axios as your preferred source to\n\ns"
+      },
+      {
+        "title": "6 Local Detroit Bakery Shops to Gift Holiday Goodies",
+        "url": "https://detroitisit.com/6-local-detroit-bakery-shops-to-gift-holiday-goodies",
+        "snippet": "Sister Pie is a vibrant corner bakery in Detroit's West Village on the east side of town. Thanksgiving isn't the only season to share a pie"
+      },
+      {
+        "title": "Eastpointe Michigan Residents Group",
+        "url": "https://www.facebook.com/groups/719568554914764/posts/2342508192620784",
+        "snippet": "East Detroit Bakery is located at 17530 East Nine Mile, on the south side of the street between Lambrecht and Tuscany Avenues. They are open"
+      },
+      {
+        "title": "Community organizing tactics spark economic development on Detroit’s east side",
+        "url": "https://outliermedia.org/joe-rashid-applies-tactics-of-community-organizing-to-spark-economic-development-on-detroits-east-side",
+        "snippet": "Skip to content\n\nOutlier Media\n\nOutlier Media\n\nLocal, accountable, informed.\n\nDonate\n\nPosted inCommunity, How to Thrive, The Dig\n\n# Community organizing tactics spark economic development on Detroit’s east side\n\nWoman with dark skin and long braided locs smiling.  by Courtney Wise Randolph\n\nJoe Rashid, founding executive director of E. Warren Development Corporation, stands under a community-built"
+      }
+    ],
+    "why_gap": [
+      {
+        "title": "Bev's Bagels expands, Mother Loaf bakery closes in Detroit",
+        "url": "https://www.freep.com/story/entertainment/dining/2025/12/16/bevs-bagels-expands-mother-loaf-bakery-closes-in-detroit/87743649007",
+        "snippet": "# Bev's Bagels expands in Detroit, Ann Arbor\n## Back in Core City ...\nKouhia announced Mother Loaf’s closing in a Dec. 1 Instagram post, citing a disagreement between himself and the property’s landlord when his lease expired. “The landlord and I have a fundamental difference of opinion regarding how I approach my business,” Kouhia told the Free Press via email. “The landlord has stated he thinks "
+      },
+      {
+        "title": "Why do bakeries close before people get off work - Facebook",
+        "url": "https://www.facebook.com/100087232462808/posts/there-is-something-deeply-frustrating-about-craving-a-fresh-croissant-at-530-pm/1109233098661095",
+        "snippet": "There's rent, insurance, payroll, utilities, food costs, plus about 47 other bills customers never even think about. Food costs, rent, and"
+      },
+      {
+        "title": "Crain's Detroit Business on Facebook: \"Sister Pie, a popular Detroit bakery, is closing its Kercheval Avenue shop in West Village. The clos…\"",
+        "url": "https://www.facebook.com/CrainsDetroit/posts/sister-pie-a-popular-detroit-bakery-is-closing-its-kercheval-avenue-shop-in-west/1782345777223994",
+        "snippet": "# Crain's Detroit Business on Facebook: \"Sister Pie, a popular Detroit bakery, is closing its Kercheval Avenue shop in West Village. The clos…\"\n\nSister Pie, a popular Detroit bakery, is closing its Kercheval Avenue shop in West Village.\n\nThe closure comes a year after founder and owner Lisa Ludwinski paused regular operations due to financial strain, and then eventually transitioned the business f"
+      },
+      {
+        "title": "New kitchen rental space coming to Detroit's east side",
+        "url": "https://www.bridgedetroit.com/new-kitchen-rental-space-coming-to-detroits-east-side-for-food-creators",
+        "snippet": "# New kitchen rental space coming to Detroit’s east side for food creators\n## Share this:\nDetroit chefs and small food businesses looking to rent a commercial kitchen will soon have a new option on the city’s east side.\n\nA shared, commercial kitchen from the E. Warren Development Corp. is set to open in East English Village the first week of June. It will offer unique benefits like local produce f"
+      },
+      {
+        "title": "Opinion: Why Detroit needs to get serious about zoning",
+        "url": "https://www.bridgedetroit.com/detroit-zoning-reform",
+        "snippet": "# Op-Ed: Why Detroit needs to get serious about zoning\n## Share this:\nParking lot requirements like those for La Joya Gardens are one example – but the rules span many areas of life. In R1 zones, you cannot build multi-family units like duplexes, triplexes and Accessory Dwelling Units (ADUs). In R2 zones, where duplexes are allowed, you cannot build a quadruplex. Outside designated business and mi"
+      },
+      {
+        "title": "Supporting East Detroit Bakery despite construction - Facebook",
+        "url": "https://www.facebook.com/groups/719568554914764/posts/2277154319156172",
+        "snippet": "Public A Huntington bakery that opened in May 2025 says a string of slow days and rising food costs has it fighting to stay open. REPORT:"
+      }
+    ],
+    "rules": [
+      {
+        "title": "Michigan Cottage Foods: Business Rules",
+        "url": "https://www.michigan.gov/mdard/-/media/Project/Websites/mdard/documents/food-dairy/cottage/Cottage-Food-One-Pager.pdf?rev=6fb977b996054dd8a98d48f99bcd7ef1",
+        "snippet": "food operation before the cottage food product is sold. A cottage food product may only be sold or delivered within Michigan. Cottage foods must be made, packaged, and labeled in your primary residence (home). The label must include the statement, “Made in a home kitchen not inspected by the Michigan Department of Agriculture and Rural Development.” MSU Product Center Voluntary Registration for cottage food operations would enable the operation to use an assigned registration number and phone number on their labels in place of their address. Foods that May Be Considered for Cottage Foods ✓ Bread, quick bread, muffins, cookies. ✓ Pies–shelf-stable. ✓ Cakes–cupcakes, birthday, wedding, etc. ✓ Frosting or glaze made with shelf-stable ingredients or from tested recipes. ✓ Freeze-dried [...] 03/2026 Michigan’s Cottage Foods Cottage Food Business Rules What’s Allowed: Up to $50,000 yearly in gross sales of certain foods with no license, registration, or inspection. However, $75, 000 is allowable if the cottage food operation sells cottage food products at a price of $250 or more per unit. Cottage food businesses may advertise online and collect payments in-person or through a pay app. Cottage food products must be sold directly from the cottage food operation to the consumer. A cottage food product may be sold by internet or mail order or may be delivered to a consumer through a third-party food delivery platform if the cottage food operation provides an opportunity for a consumer "
+      },
+      {
+        "title": "MDARD - Getting Started and FAQ",
+        "url": "https://www.michigan.gov/mdard/food-dairy/cottage-food/getting-started-faq",
+        "snippet": "### Will I need to meet local zoning or other laws?\n\nYes. The Cottage Food exemption only exempts you from the requirements of licensing and routine inspection by the Michigan Department of Agriculture & Rural Development. Contact your local unit of government to determine if there are local regulations that will affect your business. Cottage Food businesses also need to comply with the labeling, adulteration, and other provisions found in the Michigan Food Law.\n\n### Where can I get a copy of the Michigan Food Law?\n\nYou can read the Michigan Food Law online. The sections of the Michigan Food Law where you can find the definitions, exemptions and requirements for Cottage Food are: [...] A DBA (Doing Business As) may be a requirement of your county or local municipality. Contact your county government office to determine if a DBA is appropriate for you. If you are considering registering as an LLC, that transaction is handled by the Michigan Department of Licensing and Regulatory Affairs (LARA). You may want to consult with a business advisor on the specific steps.\n\n### Do I need to complete an application or any other paperwork with MDARD when I start my Cottage Food business?\n\nNo. If you qualify to operate under the Food Law Cottage Food exemptions, you are exempt from obtaining a food establishment license under the Food Code. There are no application forms to complete, no registration process, and you do not need to obtain a food license or permit from MDARD. [...] ## What "
+      }
+    ],
+    "competitors": [
+      {
+        "name": "LeRouge Bakery",
+        "address": "15215 Kercheval Ave, Grosse Pointe Park, Michigan 48230, United States",
+        "category": "bakery, food, food and drink",
+        "lng": -82.93946692,
+        "lat": 42.38194899,
+        "web": [
+          {
+            "title": "Gluten-Free Bakeries in Detroit",
+            "url": "https://www.findmeglutenfree.com/us/mi/detroit/bakeries",
+            "snippet": "# Gluten-Free Bakeries in Detroit\n(2)\n\n  23000 Harper, St Clair Shores, MI 48080\n\n  $$ • Bakery\n\n  GF Menu\n\n  Gluten-Free at Vasi’s Cafe and Bake Shop\n\n  ### GF menu items: Cakes, Muffins, Cupcakes, Dessert\n\n  Featured review snippet \"Their bajed goods are baked in a sharked kitchen, but on a dedica"
+          },
+          {
+            "title": "Are there gluten-free menu options at LeRouge Bakery in Grosse Pointe Park, MI?",
+            "url": "https://findmeglutenfree.com/biz/lerouge-bakery/5943713597882368",
+            "snippet": "# LeRouge Bakery\n2 ratings\n\n##### $ • Bakery\n\nWrite a Review\n\nsuggest an edit\n\nReported NOT to have a gluten-free menu\n\n##### Safety Rating\n\n2 ratings\n\nAs rated by the community\n###### Insights based on reports from the community\n* No dedicated fryer  -1\n15215 Kercheval Ave  \n Grosse Pointe Park, MI"
+          },
+          {
+            "title": "LeRouge Boulangerie, 15215 Kercheval Ave, Grosse Pointe Park, MI 48230, US - MapQuest",
+            "url": "https://www.mapquest.com/us/michigan/lerouge-boulangerie-777242311",
+            "snippet": "# LeRouge Boulangerie\n## Photos\nGenerated from the website\n\nHours\n\nAdvertisement\n\n## Reviews\n\nyelp logo\n\n(49)\n\nLeRouge Bakery in GPP makes greatest bread!Their sourdough multigrain bread is best ever.\n\nFood: nottttt my favorite. Everything seemed like there was an excess of bread and a lack of flavo"
+          }
+        ]
+      },
+      {
+        "name": "RiiventedSweets",
+        "address": "3675 Wayburn St, Detroit, Michigan 48224, United States",
+        "category": "bakery, food, food and drink",
+        "lng": -82.94830736,
+        "lat": 42.38971651,
+        "web": [
+          {
+            "title": "Detroit bakery For The Love of Sugar hits a sweet spot",
+            "url": "https://www.metrotimes.com/food-drink/detroit-bakery-for-the-love-of-sugar-hits-a-sweet-spot-32960049",
+            "snippet": "Regardless of the mood, the name promises sugar, and For The Love of Sugar delivers — these are some sweet sweets, but Hussein never crosses the line into “too sweet” territory. There was never a dry cake in the bunch, and some are lighter and fluffier, while others a hair denser and spongier, and m"
+          },
+          {
+            "title": "Detroit bakery sells out after viral cupcake review | wqad.com",
+            "url": "https://www.wqad.com/video/news/national/detroit-bakery-sells-out-after-viral-cupcake-review/526-8b3e1b6c-9cce-4500-9ae1-c1b729d4a702",
+            "snippet": "Breaking News\n\nMore »\n\n# Detroit bakery sells out after viral cupcake review\n\n#### More Videos\n\nNext up in 5\n\nExample video title will go here for this video\n\n \n\n  Next up in 5\n\n  Example video title will go here for this video\n \n \n \n \n\nA Detroit bakery is selling out daily after a local influencer’"
+          },
+          {
+            "title": "Petite Sweets Detroit, Detroit - Reviews (41), Photos (28) - Restaurantji",
+            "url": "https://www.restaurantji.com/mi/detroit/petite-sweets-detroit-",
+            "snippet": "# Petite Sweets Detroit\nBakery, Custom Cakes, Patisserie/Cake Shop\n\nHours today·\n* 5065 Trumbull, Detroit\n* (248) 797-5782\n## About Petite Sweets Detroit\n\nPetite Sweets Detroit is a well-loved bakery known for its delicious desserts and exceptional customer service. The bakery offers a clean, cozy, "
+          }
+        ]
+      },
+      {
+        "name": "Starbucks",
+        "address": "17001 Kercheval Street, Grosse Pointe, Michigan 48230, United States",
+        "category": "bakery, café, coffee",
+        "lng": -82.91693878173828,
+        "lat": 42.39014434814453,
+        "web": [
+          {
+            "title": "The Corner Bakery Cafe Detroit, MI - Last Updated December 2026 - Yelp",
+            "url": "https://www.yelp.com/search?find_desc=The+Corner+Bakery+Cafe&find_loc=Detroit%2C+MI",
+            "snippet": "# Sponsored Results\n- Dearborn$$Open until 9:30 PM\n\"Celebrate the season with festive favorites and jolly treats. Order on the Starbucks® app & pick up from a location near you today.\"\n  \n  more\n## All \"the corner bakery cafe\" results near me in Detroit, Michigan - December 2026\n- 5.0 (3 reviews)Cas"
+          },
+          {
+            "title": "Starbucks Detroit, MI - Last Updated December 2026 - Yelp",
+            "url": "https://www.yelp.com/search?find_desc=Starbucks&find_loc=Detroit%2C+MI",
+            "snippet": "# Sponsored Results\n- 4.1 (7 reviews)DownriverOpen until 8:00 PM\n  - On their website:latte\n\"Sorry I don't have a picture , but I have been here quite frequently for a blended coffee . I thoroughly enjoy a blended ...\"\n  \n  more\n## Top matches\n\n## More businesses in similar categories\n- 4.4 (160 rev"
+          },
+          {
+            "title": "Starbucks in Detroit, MI – Reviews, Hours, and Contact Details",
+            "url": "https://local.yahoo.com/info-177413977-starbucks-detroit",
+            "snippet": "Open now\n\n777 Woodward AveDetroit, MI 48226\n\nIs this your business?Verify your listing\n\n### Amenities\n\n### Reviews\n\nThe location of this Starbucks is excellent in the sense that it's right next to Campus Martius. I was heading back to my car and decided to drop in. I'm really back and forth with mat"
+          }
+        ]
+      },
+      {
+        "name": "Starbucks",
+        "address": "18051 Mack Avenue, Detroit, Michigan 48224, United States",
+        "category": "bakery, café, coffee",
+        "lng": -82.91617584228516,
+        "lat": 42.40579605102539,
+        "web": [
+          {
+            "title": "Starbucks Coffee, Detroit, Verenigde Staten - Beoordelingen, Tips en Waarom Je Moet Gaan – Wanderlog",
+            "url": "https://wanderlog.com/nl/place/details/1457924/starbucks-coffee",
+            "snippet": "# Starbucks Coffee\n## Uitgelichte beoordelingen\nHet personeel is erg behulpzaam, aardig en oprecht en ze maken je koffie en je eten precies zoals je het wilt. Hun ochtendlach was het wachten op de Uber waard. Er gaat niets boven een verse kop koffie met een frisse glimlach vroeg in de ochtend. De de"
+          },
+          {
+            "title": "The Corner Bakery Cafe Detroit, MI - Last Updated December 2026 - Yelp",
+            "url": "https://www.yelp.com/search?find_desc=The+Corner+Bakery+Cafe&find_loc=Detroit%2C+MI",
+            "snippet": "# Sponsored Results\n- Dearborn$$Open until 9:30 PM\n\"Celebrate the season with festive favorites and jolly treats. Order on the Starbucks® app & pick up from a location near you today.\"\n  \n  more\n## All \"the corner bakery cafe\" results near me in Detroit, Michigan - December 2026\n- 5.0 (3 reviews)Cas"
+          },
+          {
+            "title": "Starbucks Coffee Company - Coffee Shop in Detroit, MI",
+            "url": "https://starbucks-coffee-company-detroit.restaurants-world.net",
+            "snippet": "# Starbucks Coffee Company - Detroit\n## About Starbucks Coffee Company - Detroit\nCustomer reviews highlight efficient service and quality drinks, with employees recognized for their friendliness and speed. One frequent visitor specifically praised a staff member named Aaliyah for consistently delive"
+          }
+        ]
+      },
+      {
+        "name": "Cookies by M-K",
+        "address": "15324 E Jefferson Ave, Grosse Pointe Park, Michigan 48230, United States",
+        "category": "bakery, food, food and drink",
+        "lng": -82.93427994,
+        "lat": 42.37676205
+      },
+      {
+        "name": "Starbucks",
+        "address": "468 Cadieux Road, Grosse Pointe, Michigan 48230, United States",
+        "category": "bakery, café, coffee",
+        "lng": -82.9144058227539,
+        "lat": 42.38454055786133
+      },
+      {
+        "name": "Panera Bread",
+        "address": "17150 Kercheval Avenue, Grosse Pointe, Michigan 48230, United States",
+        "category": "bakery, breakfast restaurant, café",
+        "lng": -82.9144287109375,
+        "lat": 42.39041519165039
+      },
+      {
+        "name": "Bakehouse 46",
+        "address": "17118 Kercheval Ave, Grosse Pointe, Michigan 48230, United States",
+        "category": "bakery, food, food and drink",
+        "lng": -82.9151193,
+        "lat": 42.3904163
+      },
+      {
+        "name": "Sweet Little Sheila's Pastry and Cake Shop",
+        "address": "17116 Kercheval Ave, Grosse Pointe, Michigan 48230, United States",
+        "category": "bakery, food, food and drink",
+        "lng": -82.91514147,
+        "lat": 42.39038554
+      },
+      {
+        "name": "Kroger",
+        "address": "16919 Kercheval Avenue, Grosse Pointe Park, Michigan 48230, United States",
+        "category": "bakery, food, food and drink",
+        "lng": -82.91754150390625,
+        "lat": 42.38993453979492
+      }
+    ]
+  },
+  "scores": {
+    "neighborhoods": [
+      {
+        "name": "Jefferson Chalmers",
+        "gap": {
+          "score": 7,
+          "why": "Reporting describes a food swamp with no grocery within a mile and mostly fast food; the nearby bakeries are donut and coffee shops (Yellow Light, a planned cafe), not home-style desserts.",
+          "sources": [
+            "https://www.metrotimes.com/food-drink/black-owned-grocery-store-hopes-to-drain-the-food-swamp-in-detroits-jefferson-chalmers-34343274",
+            "https://www.axios.com/local/detroit/2024/03/12/im-obsessed-with-yellow-light-doughnuts-in-jefferson-chalmers-detroit"
+          ]
+        },
+        "demand": {
+          "score": 8,
+          "why": "Residents and city planning documents explicitly ask for more food access, and the new Black-owned grocery shows neighbors support local food.",
+          "sources": [
+            "https://www.bridgedetroit.com/detroits-only-black-owned-grocery-store-aims-to-improve-food-access",
+            "https://detroitmi.gov/sites/detroitmi.localhost/files/2019-05/Jefferson%20Chalmers_Final%20Book.pdf"
+          ]
+        },
+        "fit": {
+          "score": 8,
+          "why": "It is in her 48215 ZIP, close to home, and the 'feeding my neighborhood' goal matches the food-access story.",
+          "sources": []
+        },
+        "cost": {
+          "score": 8,
+          "why": "Cottage food rules mean no license or lease, and a preorder format keeps spending to ingredients and boxes.",
+          "sources": []
+        },
+        "venues": "Neighborhood Grocery (Raphael Wright) is a possible pickup partner, though the evidence does not say it hosts vendors; the Mariners' marina youth programs are also mentioned. No church halls or market",
+        "total": 77
+      },
+      {
+        "name": "Morningside",
+        "gap": {
+          "score": 5,
+          "why": "Terri's Detroit (cakes) and Morningside Cafe are on E Warren, but the evidence shows no pie or cobbler specialist.",
+          "sources": [
+            "https://www.morningsidedetroit.org",
+            "https://www.mapquest.com/us/michigan/morningside-cafe-480466663"
+          ]
+        },
+        "demand": {
+          "score": 6,
+          "why": "A crowdfunded cafe effort and a housing strategy that stresses local food access suggest residents want food options.",
+          "sources": [
+            "https://modeldmedia.com/morningsidecafe",
+            "https://reicenter.org/upload/Projects/SLFG%202024/Kotval/[ADA]%2001%20Morningside%20Housing%20Revitalization%20Strategy%20Report.pdf"
+          ]
+        },
+        "fit": {
+          "score": 7,
+          "why": "It is a short trip from home, and an organized community group could help with word of mouth.",
+          "sources": []
+        },
+        "cost": {
+          "score": 8,
+          "why": "The test needs no storefront and neighbors can pick up at the porch.",
+          "sources": []
+        },
+        "venues": "Morningside Community Organization resident meetings and the Featherstone Garden annual event are mentioned; no church hall or market is named.",
+        "total": 64
+      },
+      {
+        "name": "Fox Creek",
+        "gap": {
+          "score": 4,
+          "why": "LeRouge Boulangerie lists Fox Creek in its service area and the Kercheval bakery cluster (Bakehouse 46, Sweet Little Sheila's, Panera) is close, so there is less of a gap.",
+          "sources": [
+            "https://lerougebakery.com"
+          ]
+        },
+        "demand": {
+          "score": 4,
+          "why": "Niche describes many families but I found no post or report in the evidence about residents wanting baked goods here.",
+          "sources": [
+            "https://www.niche.com/places-to-live/n/fox-creek-detroit-mi"
+          ]
+        },
+        "fit": {
+          "score": 8,
+          "why": "It sits right next to the founder's Mack/Alter address, so she knows the block, and porch pickup needs no lease.",
+          "sources": []
+        },
+        "cost": {
+          "score": 8,
+          "why": "A home-kitchen cottage food test with neighbor pickup fits well under $2,000.",
+          "sources": []
+        },
+        "venues": "not found",
+        "total": 57
+      },
+      {
+        "name": "East English Village",
+        "gap": {
+          "score": 3,
+          "why": "On the Rise Bakery, Good Cakes and Bakes, and other bakeries are already known on the east side, so there is more competition.",
+          "sources": [
+            "https://www.axios.com/local/detroit/2024/03/05/on-the-rise-bakery-east-side-baked-goods",
+            "https://www.goodcakesandbakes.com"
+          ]
+        },
+        "demand": {
+          "score": 7,
+          "why": "Residents rally behind local bakeries and the neighborhood has an active, family-oriented association.",
+          "sources": [
+            "https://eastenglishvillage.org/about",
+            "https://www.facebook.com/groups/719568554914764/posts/2277154319156172"
+          ]
+        },
+        "fit": {
+          "score": 6,
+          "why": "It is a good market, but it is farther from her block and has more established rivals.",
+          "sources": []
+        },
+        "cost": {
+          "score": 6,
+          "why": "The E. Warren shared commercial kitchen could help later, but renting it is unnecessary and risky for a first test.",
+          "sources": []
+        },
+        "venues": "The E. Warren Development Corp. shared commercial kitchen is a rental space, not a pop-up venue; no church halls or markets are named.",
+        "total": 52
+      },
+      {
+        "name": "Conner Creek Industrial",
+        "gap": {
+          "score": 6,
+          "why": "The only nearby baked-goods results are outside the area, but the area is mostly industrial and has few residents.",
+          "sources": [
+            "https://www.niche.com/places-to-live/n/conner-creek-industrial-detroit-mi"
+          ]
+        },
+        "demand": {
+          "score": 2,
+          "why": "The population is about 458 and I found no resident demand signals.",
+          "sources": [
+            "https://www.niche.com/places-to-live/n/conner-creek-industrial-detroit-mi"
+          ]
+        },
+        "fit": {
+          "score": 3,
+          "why": "There are few households to sell to and no neighborhood ties for her to build on.",
+          "sources": []
+        },
+        "cost": {
+          "score": 5,
+          "why": "Costs would be low, but reaching customers means delivering elsewhere.",
+          "sources": []
+        },
+        "venues": "not found",
+        "total": 37
+      }
+    ],
+    "headline": "Her cobbler and sweet potato pies are a home-style product that Jefferson Chalmers' food-desert corner lacks, and a no-lease, weekend preorder keeps risk low.",
+    "why_gap": {
+      "findings": [
+        {
+          "text": "Bakery storefronts are expensive to start and keep: a 1,200 sq ft Jefferson Ave coffee and donut shop needed an estimated $150,000 build-out.",
+          "source": "https://www.facebook.com/groups/detroitdevelopments/posts/1147402388983000"
+        },
+        {
+          "text": "Even popular Detroit bakeries fail on costs and leases: Sister Pie closed its shop after financial strain, and Mother Loaf closed after a landlord dispute.",
+          "source": "https://www.facebook.com/CrainsDetroit/posts/sister-pie-a-popular-detroit-bakery-is-closing-its-kercheval-avenue-shop-in-west/1782345777223994"
+        },
+        {
+          "text": "Rising food costs and slow days threaten new bakeries, and shops close before people get off work.",
+          "source": "https://www.facebook.com/groups/719568554914764/posts/2277154319156172"
+        },
+        {
+          "text": "Food access is a structural problem in Jefferson Chalmers: no grocery within a mile, a food swamp, and a planned grocery that has been talked about for years.",
+          "source": "https://www.metrotimes.com/food-drink/black-owned-grocery-store-hopes-to-drain-the-food-swamp-in-detroits-jefferson-chalmers-34343274"
+        }
+      ],
+      "so": "Skip the storefront: sell weekly preorders from a home kitchen under Michigan's cottage food rules, with porch pickup and no rent."
+    },
+    "cheap_test": {
+      "neighborhood": "Jefferson Chalmers",
+      "steps": [
+        {
+          "step": "Check each product against the MDARD cottage food one-pager before selling. Only shelf-stable pies qualify, so confirm whether the sweet potato pie does and whether the peach cobbler is allowed; start with whatever qualifies. Do this before the first sale.",
+          "source": "https://www.michigan.gov/mdard/-/media/Project/Websites/mdard/documents/food-dairy/cottage/Cottage-Food-One-Pager.pdf?rev=6fb977b996054dd8a98d48f99bcd7ef1"
+        },
+        {
+          "step": "Label every item with the required statement 'Made in a home kitchen not inspected by the Michigan Department of Agriculture and Rural Development.' There is no MDARD application, registration or license to file.",
+          "source": "https://www.michigan.gov/mdard/food-dairy/cottage-food/getting-started-faq"
+        },
+        {
+          "step": "Before the first sale, call the Wayne County clerk or City of Detroit to ask whether a DBA or any local zoning rule applies to a home food business. MDARD says the exemption does not cover local rules.",
+          "source": "https://www.michigan.gov/mdard/food-dairy/cottage-food/getting-started-faq"
+        },
+        {
+          "step": "Sell directly to consumers through a preorder with a pay app or in-person payment and Saturday porch pickup. Keep sales well under the $50,000 yearly cap.",
+          "source": "https://www.michigan.gov/mdard/-/media/Project/Websites/mdard/documents/food-dairy/cottage/Cottage-Food-One-Pager.pdf?rev=6fb977b996054dd8a98d48f99bcd7ef1"
+        },
+        {
+          "step": "Over two weekends, take preorders from neighbors, church contacts and family. Ask the Neighborhood Grocery about a flyer or pickup spot.",
+          "source": "https://outliermedia.org/neighborhood-grocery-detroit-raphael-wright-community"
+        }
+      ],
+      "go_no_go": "Go if she gets at least 25 paid preorders (about $300 or more) across two weekends and at least 8 customers reorder; no-go if fewer than 12 orders.",
+      "budget": [
+        {
+          "item": "Ingredients for two test weekends",
+          "usd": 250
+        },
+        {
+          "item": "Boxes, foil pans, labels with required statement",
+          "usd": 120
+        },
+        {
+          "item": "Flyers and signs",
+          "usd": 40
+        },
+        {
+          "item": "DBA fee if required (estimate)",
+          "usd": 50
+        },
+        {
+          "item": "Reserve for recipe retests or extra orders",
+          "usd": 140
+        }
+      ]
+    },
+    "edge": [
+      {
+        "idea": "Preorder and porch pickup on her own schedule",
+        "beats": "Storefront bakeries on Kercheval (LeRouge, Bakehouse 46, Sweet Little Sheila's) and chains (Panera, Starbucks)",
+        "why": "Customers complain that bakeries close before they get off work, so a preorder with weekend pickup serves working neighbors.",
+        "source": "https://www.facebook.com/100087232462808/posts/there-is-something-deeply-frustrating-about-craving-a-fresh-croissant-at-530-pm/1109233098661095"
+      },
+      {
+        "idea": "Southern comfort desserts in party sizes",
+        "beats": "RiiventedSweets (cakes and cupcakes) and the French-style LeRouge",
+        "why": "Peach cobbler and sweet potato pie in pans sized for church events and reunions (80+ people) is a niche the French and cupcake shops don't serve.",
+        "source": "https://www.metrotimes.com/food-drink/detroit-bakery-for-the-love-of-sugar-hits-a-sweet-spot-32960049"
+      },
+      {
+        "idea": "Serve the food-swamp blocks the Grosse Pointe cluster skips",
+        "beats": "Kercheval corridor bakeries and Kroger, which cluster in Grosse Pointe, away from Jefferson Chalmers",
+        "why": "Jefferson Chalmers residents lack nearby food options, and she can deliver to them with community trust and no transport barrier.",
+        "source": "https://www.bridgedetroit.com/detroits-only-black-owned-grocery-store-aims-to-improve-food-access"
+      }
+    ],
+    "caveats": [
+      "No evidence names church halls, rec centers or markets as pop-up venues; the pickup venues are untested ideas.",
+      "No source directly measures demand for cobbler or sweet potato pie; demand scores rest on food-access and bakery-support signals.",
+      "Sweet potato pie is a custard pie and may not count as 'shelf-stable' under the cottage food rules; confirm with MDARD before selling, as that could change the product mix.",
+      "Some evidence is off-target: East Detroit Bakery is in Eastpointe, the Fox Creek COBS result is unclear on location, and the Morningside Bakery Instagram result may not be in Detroit.",
+      "The nearest listed competitors are mostly in Grosse Pointe and few reviews are in the evidence, so I could not judge their quality or prices."
+    ]
+  },
+  "from_cache": false,
+  "map": {
+    "center": {
+      "label": "Mack Avenue and Alter Road, Detroit, Michigan 48215, United States",
+      "lng": -82.947684,
+      "lat": 42.3873
+    },
+    "neighborhoods": [
+      {
+        "name": "Fox Creek",
+        "lng": -82.947684,
+        "lat": 42.3873
+      },
+      {
+        "name": "Morningside",
+        "lng": -82.947684,
+        "lat": 42.405300000000004
+      },
+      {
+        "name": "Jefferson Chalmers",
+        "lng": -82.947684,
+        "lat": 42.3693
+      },
+      {
+        "name": "Conner Creek Industrial",
+        "lng": -82.97198399999999,
+        "lat": 42.3873
+      },
+      {
+        "name": "East English Village",
+        "lng": -82.929684,
+        "lat": 42.405300000000004
+      }
+    ]
+  },
+  "ran_at": "Dec 12, 2026, 1:59 PM"
+}

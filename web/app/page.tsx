@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { DEMO_PERSONA, type AnalysisResult, type Profile, type SignedIdea, type Source } from "@/lib/types";
+import { useEffect, useState } from "react";
+import { DEMO_PERSONA, type AnalysisResult, type Place, type Profile, type SignedIdea, type Source } from "@/lib/types";
+import ResultMap from "./ResultMap";
 
 const PARTS = [["Supply gap", "gap"], ["Demand signal", "demand"], ["Fit with you", "fit"], ["Low startup cost", "cost"]] as const;
 
@@ -17,7 +18,27 @@ function Src({ url }: { url?: string }) {
 }
 
 export default function Home() {
-  const [form, setForm] = useState({ ...DEMO_PERSONA, budget_usd: String(DEMO_PERSONA.budget_usd), hours_per_week: String(DEMO_PERSONA.hours_per_week) });
+  const [form, setForm] = useState({
+    skills: DEMO_PERSONA.skills, interests: DEMO_PERSONA.interests, risk: DEMO_PERSONA.risk, area: DEMO_PERSONA.area,
+    budget_usd: String(DEMO_PERSONA.budget_usd), hours_per_week: String(DEMO_PERSONA.hours_per_week),
+  });
+  const [mapToken, setMapToken] = useState<string | null>(null);
+  const [q, setQ] = useState("");
+  const [places, setPlaces] = useState<Place[]>([]);
+  const [location, setLocation] = useState<Place | null>(null);
+  const [geoMsg, setGeoMsg] = useState("");
+  useEffect(() => { fetch("/api/map-config").then((r) => r.json()).then((j) => setMapToken(j.token)).catch(() => {}); }, []);
+
+  async function searchPlace() {
+    setGeoMsg("Searching…");
+    try {
+      const { places } = await (await post("/api/geocode", { q })).json();
+      setPlaces(places);
+      setGeoMsg(places.length ? "" : "No Detroit match. Try a street, intersection or neighborhood.");
+    } catch (e) {
+      setGeoMsg((e as Error).message);
+    }
+  }
   const [profile, setProfile] = useState<Profile | null>(null);
   const [ideas, setIdeas] = useState<SignedIdea[]>([]);
   const [log, setLog] = useState<string[]>([]);
@@ -67,6 +88,7 @@ export default function Home() {
     e.preventDefault();
     const p: Profile = {
       ...form,
+      ...(location ? { location } : {}),
       budget_usd: Math.round(Number(form.budget_usd.replace(/[^0-9.]/g, "")) || 0),
       hours_per_week: Math.max(1, Math.min(80, Math.round(Number(form.hours_per_week) || 1))),
     };
@@ -127,6 +149,28 @@ export default function Home() {
             </div>
             <div className="field"><label htmlFor="ri">Risk you can take</label><input id="ri" maxLength={200} {...field("risk")} /></div>
             <div className="field"><label htmlFor="ar">Area you know</label><input id="ar" maxLength={100} {...field("area")} /></div>
+            {mapToken && (
+              <div className="field">
+                <label htmlFor="geo">Where in Detroit? (optional, via Mapbox)</label>
+                <div style={{ display: "flex", gap: 8 }}>
+                  <input id="geo" maxLength={120} placeholder="e.g. Mack Ave & Alter Rd, or Osborn" value={q}
+                    onChange={(e) => setQ(e.target.value)}
+                    onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); if (q.trim().length > 1) searchPlace(); } }} />
+                  <button type="button" className="btn" style={{ marginTop: 0, padding: "0 14px", minHeight: 44 }}
+                    disabled={q.trim().length < 2} onClick={searchPlace}>Search</button>
+                </div>
+                {location && <div className="muted">📍 {location.label} <button type="button" className="alt" style={{ display: "inline", padding: "2px 8px", minHeight: 0, flex: "none" }} onClick={() => setLocation(null)}>clear</button></div>}
+                {geoMsg && <div className="muted">{geoMsg}</div>}
+                {places.length > 0 && (
+                  <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                    {places.map((pl, i) => (
+                      <button key={i} type="button" className="alt" style={{ flex: "none", border: "1px solid #d6d6d6" }}
+                        onClick={() => { setLocation(pl); setPlaces([]); setQ(pl.label); }}>{pl.label}</button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
             <button className="btn" type="submit" disabled={busy}>{busy ? "Working…" : "Find my white space"}</button>
           </form>
 
@@ -184,7 +228,7 @@ export default function Home() {
             <section style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
                 <h2 style={{ fontSize: 26 }}>Where to start</h2>
-                <span className="muted">Ranked for {result.idea.name.toLowerCase()} · 5 east-side neighborhoods</span>
+                <span className="muted">Ranked for {result.idea.name.toLowerCase()} · {result.map?.center ? `around ${result.map.center.label}` : "5 east-side neighborhoods"}</span>
               </div>
               <div style={{ overflowX: "auto" }}>
                 <table className="t" style={{ minWidth: 640 }}>
@@ -222,6 +266,32 @@ export default function Home() {
               <div className="muted">Match = 10 × ⁴√(gap × demand × fit × cost). Each part is 1–10, and one weak part pulls the whole match down. Click a row to see the evidence.</div>
             </section>
 
+            {mapToken && result.map?.center && (
+              <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+                <ResultMap result={result} token={mapToken} />
+                <div className="muted">Green labels: neighborhoods and their match. Black dots: existing {result.idea.category} businesses found by Mapbox (click for name).</div>
+              </section>
+            )}
+
+            {s.edge?.length > 0 && (
+              <section className="card" style={{ background: "#f0f0ee", borderColor: "#f0f0ee" }}>
+                <h2 style={{ fontSize: 22 }}>Your competitive edge</h2>
+                <p className="muted" style={{ margin: 0 }}>
+                  Claude's read of {result.evidence.competitors?.length ? `${result.evidence.competitors.length} nearby competitors (Mapbox) and what reviews and news say about them (Tavily)` : "the existing businesses Tavily found"}
+                </p>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16 }}>
+                  {s.edge.map((e, i) => (
+                    <div key={i} style={{ background: "#fff", borderRadius: 10, padding: 16, display: "flex", flexDirection: "column", gap: 6 }}>
+                      <strong style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 18 }}>{e.idea}</strong>
+                      <span className="muted">Beats: {e.beats}</span>
+                      <span style={{ fontSize: 15 }}>{e.why}</span>
+                      <Src url={e.source} />
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
             <section style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
               <div className="card" style={{ flex: "1 1 340px" }}>
                 <h2 style={{ fontSize: 22 }}>Why the gap exists</h2>
@@ -256,6 +326,7 @@ export default function Home() {
                 {group("Official rules (detroitmi.gov, michigan.gov, extracted)", result.evidence.rules)}
                 {Object.entries(result.evidence.neighborhood_context || {}).map(([h, items]) => group(`${h}: local context`, items))}
                 {Object.entries(result.evidence.supply || {}).map(([h, items]) => group(`${h}: existing businesses`, items))}
+                {(result.evidence.competitors || []).filter((c) => c.web?.length).map((c) => group(`${c.name}: reviews and news`, c.web))}
               </div>
             </section>
           </>
