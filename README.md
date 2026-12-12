@@ -80,7 +80,7 @@ Scores are Claude's judgment from the cited evidence, not counts of businesses o
 
 ## How it works
 ```
-browser ──POST /api/ideas──▶ Claude (3 ideas, each HMAC-signed)
+browser ──POST /api/idea──▶ Claude (structures the founder's idea; HMAC-signed)
         ──POST /api/analyze (signed idea)──▶ Tavily ×14 in parallel ──▶ Claude (score, diagnose, plan)
         ◀── streamed NDJSON: live progress lines, then the result
                    ├ search  "<category> in <neighborhood>, Detroit" ×5         → supply gap
