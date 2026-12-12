@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>White Space Engine · Detroit</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+body{margin:0;background:#fff;color:#0d0d0d;font-family:Inter,system-ui,sans-serif}
+a{color:#0d0d0d}a:hover{color:#444}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;margin:0}
+label{font-size:13px;font-weight:600;color:#3d3d3d}
+input,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #0d0d0d;border-radius:8px;background:#fff;color:#0d0d0d;width:100%;box-sizing:border-box}
+textarea{resize:vertical;min-height:64px}
+.t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;font-size:15px}
+.t th,.t td{padding:12px 10px;text-align:left;border-bottom:1px solid #d6d6d6;vertical-align:top}
+.t thead th{font-size:13px;color:#3d3d3d;font-weight:600;border-bottom:1.5px solid #0d0d0d}
+.t tbody tr.row{cursor:pointer}.t tbody tr.row:hover{background:#f6f6f4}
+.t tr.detail td{background:#f6f6f4;font-size:14px}
+.card{border:1.5px solid #0d0d0d;border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.btn{margin-top:6px;min-height:48px;border:0;border-radius:10px;background:#0d0d0d;color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:wait}
+.bar{height:10px;background:rgba(13,13,13,.15);border-radius:5px;margin-top:6px}.bar>div{height:100%;background:#0d0d0d;border-radius:5px;transition:width .6s}
+.alt{flex:1 1 220px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:#fff;border-radius:10px;text-decoration:none;min-height:44px;box-sizing:border-box;border:0;font:inherit;cursor:pointer;text-align:left}
+.alt:hover{outline:1.5px solid #0d0d0d}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:#b8f5d0;color:#0d0d0d;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.src{font-size:12px;color:#555;word-break:break-all}.dark .src{color:#9fdcb8}
+.muted{font-size:13px;color:#555}
+#log{font:13px ui-monospace,Menlo,monospace;background:#0d0d0d;color:#b8f5d0;border-radius:10px;padding:12px 14px;white-space:pre-wrap;margin:0}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header style="background:#0d0d0d;color:#fff;padding:16px 24px">
+  <div style="max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:12px">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" fill="none" stroke="#b8f5d0" stroke-width="2"/><rect x="15" y="6" width="7" height="7" rx="1.5" fill="#b8f5d0"/></svg>
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:20px">White Space Engine</span>
+      <span style="font-size:13px;background:#b8f5d0;color:#0d0d0d;padding:4px 10px;border-radius:999px;font-weight:600">Detroit</span>
+    </div>
+    <span id="status" style="font-size:13px;color:#cfcfcf">Live web evidence via Tavily · reasoning by Claude</span>
+  </div>
+</header>
+
+<main style="max-width:1240px;margin:0 auto;padding:32px 24px 48px;display:flex;flex-direction:column;gap:32px">
+
+<section style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
+  <form id="form" class="card" style="flex:1 1 300px;gap:14px">
+    <h2 style="font-size:22px">Your profile</h2>
+    <div class="field"><label for="sk">Skills and background</label><textarea id="sk" rows="3"></textarea></div>
+    <div class="field"><label for="in">What you enjoy</label><input id="in"></div>
+    <div style="display:flex;gap:12px">
+      <div class="field" style="flex:1"><label for="bu">Budget ($)</label><input id="bu" inputmode="numeric"></div>
+      <div class="field" style="flex:1"><label for="hr">Hours a week</label><input id="hr" inputmode="numeric"></div>
+    </div>
+    <div class="field"><label for="ri">Risk you can take</label><input id="ri"></div>
+    <div class="field"><label for="ar">Area you know</label><input id="ar"></div>
+    <button id="go" class="btn" type="submit">Find my white space</button>
+  </form>
+
+  <div id="hero" style="flex:2 1 520px;background:#b8f5d0;border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:20px">
+    <div id="intro">
+      <div style="font-size:14px;font-weight:600">How it works</div>
+      <h1 style="font-size:44px;line-height:1.05;margin-top:6px">Which business is your neighborhood missing?</h1>
+      <p style="margin:10px 0 0;font-size:16px;max-width:52ch">Claude suggests 3 businesses that fit you. Tavily then searches Detroit news, Reddit, and city and state sites live for the best one. It checks who already sells it, whether residents are asking for it, and why the gap exists. Every east-side neighborhood is scored on <strong>gap × demand × fit × cost</strong>.</p>
+    </div>
+    <pre id="log" class="hidden"></pre>
+    <div id="top" class="hidden" style="display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-start">
+        <div style="flex:1 1 280px">
+          <div style="font-size:14px;font-weight:600">Top match · <span id="topFormat"></span></div>
+          <h1 id="topName" style="font-size:44px;line-height:1.05;margin-top:6px"></h1>
+          <p id="topWhy" style="margin:10px 0 0;font-size:16px;max-width:46ch"></p>
+        </div>
+        <div style="text-align:right"><div id="topScore" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:88px;line-height:.9"></div><div style="font-size:14px;font-weight:600">out of 100 in <span id="topHood"></span></div></div>
+      </div>
+      <div id="bars" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px"></div>
+      <div>
+        <div class="muted" style="color:#0d0d0d;margin-bottom:8px">Other ideas · fit score only, so click one to check it against Detroit data</div>
+        <div id="alts" style="display:flex;flex-wrap:wrap;gap:10px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="results" class="hidden" style="display:flex;flex-direction:column;gap:32px">
+<section style="display:flex;flex-direction:column;gap:14px">
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px">
+    <h2 style="font-size:26px">Where to start</h2>
+    <span id="rankNote" class="muted"></span>
+  </div>
+  <div style="overflow-x:auto">
+    <table class="t" style="min-width:640px">
+      <thead><tr>
+        <th scope="col" style="width:22%">Neighborhood</th>
+        <th scope="col" style="width:13%">Supply gap</th>
+        <th scope="col" style="width:13%">Demand</th>
+        <th scope="col" style="width:13%">Fit</th>
+        <th scope="col" style="width:13%">Low cost</th>
+        <th scope="col" style="width:18%">Pop-up venues</th>
+        <th scope="col" style="width:8%;text-align:right">Match</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="muted">Match = 10 × ⁴√(gap × demand × fit × cost). Each part is 1–10, and one weak part pulls the whole match down. Click a row to see the evidence.</div>
+</section>
+
+<section style="display:flex;flex-wrap:wrap;gap:24px">
+  <div class="card" style="flex:1 1 340px">
+    <h2 style="font-size:22px">Why the gap exists</h2>
+    <p class="muted" style="margin:0">What Tavily found in Detroit news, local posts and reports</p>
+    <ul id="whyList" style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px"></ul>
+    <div style="background:#f0f0ee;border-radius:10px;padding:12px 14px;font-size:15px"><strong>So:</strong> <span id="whySo"></span></div>
+  </div>
+  <div class="card dark" style="flex:1 1 340px;background:#0d0d0d;color:#fff;border-color:#0d0d0d;gap:14px">
+    <h2 style="font-size:22px">Test it before you spend <span id="testHood" style="font-weight:500;color:#b8f5d0"></span></h2>
+    <ol id="steps" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px"></ol>
+    <div style="background:#1f1f1f;border-radius:10px;padding:12px 14px"><strong style="color:#b8f5d0">Go / no-go:</strong> <span id="goNoGo"></span></div>
+    <div id="budget" style="font-size:14px"></div>
+    <a href="#sources" style="margin-top:auto;align-self:flex-start;background:#b8f5d0;color:#0d0d0d;padding:12px 18px;border-radius:10px;font-weight:600;text-decoration:none;min-height:44px;box-sizing:border-box;display:flex;align-items:center">See every source behind this</a>
+  </div>
+</section>
+
+<section id="sources" class="card">
+  <h2 style="font-size:22px">Sources</h2>
+  <p id="caveats" class="muted" style="margin:0"></p>
+  <div id="srcList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;font-size:14px"></div>
+</section>
+</div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const link = u => u && /^https?:\/\//.test(u) ? `<a class="src" href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\/(www\.)?/, "").slice(0, 70))}</a>` : (u ? `<span class="src">${esc(u)}</span>` : "");
+let profile, ideas = [];
+
+fetch("/api/persona").then(r => r.json()).then(p => {
+  $("sk").value = p.skills; $("in").value = p.interests; $("bu").value = p.budget_usd;
+  $("hr").value = p.hours_per_week; $("ri").value = p.risk; $("ar").value = p.area;
+});
+
+function log(msg) { const l = $("log"); l.classList.remove("hidden"); l.textContent += msg + "\n"; }
+function busy(on) { $("go").disabled = on; document.querySelectorAll(".alt").forEach(b => b.disabled = on); }
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  profile = { skills: $("sk").value, interests: $("in").value, budget_usd: Number(String($("bu").value).replace(/[^0-9.]/g, "")) || 0,
+              hours_per_week: Number($("hr").value) || 0, risk: $("ri").value, area: $("ar").value };
+  busy(true); $("intro").classList.add("hidden"); $("top").classList.add("hidden"); $("log").textContent = "";
+  log("Claude: matching your skills to business formats…");
+  try {
+    const r = await fetch("/api/ideas", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ profile }) });
+    const j = await r.json(); if (j.error) throw new Error(j.error);
+    ideas = j.ideas;
+    log(`Claude: ${ideas.length} ideas. Checking the best fit, "${ideas[0].name}", against Detroit data…`);
+    await analyze(ideas[0]);
+  } catch (err) { log("Error: " + err.message); busy(false); }
+});
+
+async function analyze(idea) {
+  busy(true); $("log").classList.remove("hidden");
+  const r = await fetch("/api/analyze", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ profile, idea }) });
+  const reader = r.body.getReader(), dec = new TextDecoder(); let buf = "";
+  while (true) {
+    const { value, done } = await reader.read(); if (done) break;
+    buf += dec.decode(value, { stream: true });
+    let i; while ((i = buf.indexOf("\n")) >= 0) {
+      const line = buf.slice(0, i); buf = buf.slice(i + 1); if (!line) continue;
+      const m = JSON.parse(line);
+      if (m.log) log(m.log);
+      if (m.error) { log("Error: " + m.error); busy(false); return; }
+      if (m.result) render(m.result);
+    }
+  }
+  busy(false);
+}
+
+function render(r) {
+  const s = r.scores, top = s.neighborhoods[0], idea = r.idea;
+  $("status").textContent = r.from_cache ? `⚠ Live call failed, so showing the last good live run (${r.ran_at})` : `Live run · ${r.ran_at} · Tavily + Claude`;
+  $("status").style.color = r.from_cache ? "#ffd27a" : "#b8f5d0";
+  $("log").classList.add("hidden"); $("top").classList.remove("hidden"); $("results").classList.remove("hidden");
+
+  $("topFormat").textContent = idea.format; $("topName").textContent = idea.name;
+  $("topWhy").textContent = s.headline || idea.why_fits; $("topScore").textContent = top.total; $("topHood").textContent = top.name;
+  $("bars").innerHTML = [["Supply gap", "gap"], ["Demand signal", "demand"], ["Fit with you", "fit"], ["Low startup cost", "cost"]].map(([label, k]) =>
+    `<div title="${esc(top[k].why)}"><div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span>${label}</span><span>${top[k].score}/10</span></div><div class="bar"><div style="width:${top[k].score * 10}%"></div></div></div>`).join("");
+  $("alts").innerHTML = ideas.filter(i => i.name !== idea.name).map(i =>
+    `<button type="button" class="alt" data-name="${esc(i.name)}"><span><strong>${esc(i.format)}</strong> · ${esc(i.name)}</span><strong title="Fit with you, before checking Detroit data">fit ${esc(i.fit)}/10</strong></button>`).join("");
+  document.querySelectorAll(".alt").forEach(b => b.onclick = () => { $("log").textContent = ""; log(`Checking "${b.dataset.name}" against Detroit data…`); analyze(ideas.find(i => i.name === b.dataset.name)); });
+
+  $("rankNote").textContent = `Ranked for ${idea.name.toLowerCase()} · 5 east-side neighborhoods`;
+  $("rows").innerHTML = s.neighborhoods.map((n, i) => `
+    <tr class="row" data-i="${i}"><th scope="row" style="font-weight:600">${esc(n.name)}</th>
+      <td>${n.gap.score}/10</td><td>${n.demand.score}/10</td><td>${n.fit.score}/10</td><td>${n.cost.score}/10</td>
+      <td>${esc(n.venues)}</td><td style="text-align:right;font-weight:700">${n.total}</td></tr>
+    <tr class="detail hidden" id="d${i}"><td colspan="7"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">
+      ${["gap", "demand", "fit", "cost"].map(k => `<div><strong>${k[0].toUpperCase() + k.slice(1)}:</strong> ${esc(n[k].why)}<div>${(n[k].sources || []).map(link).join("<br>")}</div></div>`).join("")}
+    </div></td></tr>`).join("");
+  document.querySelectorAll("tr.row").forEach(tr => tr.onclick = () => $("d" + tr.dataset.i).classList.toggle("hidden"));
+
+  $("whyList").innerHTML = s.why_gap.findings.map(f => `<li>${esc(f.text)}<br>${link(f.source)}</li>`).join("");
+  $("whySo").textContent = s.why_gap.so;
+  const ct = s.cheap_test;
+  $("testHood").textContent = "· " + ct.neighborhood;
+  $("steps").innerHTML = ct.steps.map((st, i) => `<li style="display:flex;gap:12px"><span class="num">${i + 1}</span><span>${esc(st.step)}${st.source ? "<br>" + link(st.source) : ""}</span></li>`).join("");
+  $("goNoGo").textContent = ct.go_no_go;
+  const total = ct.budget.reduce((a, b) => a + (Number(b.usd) || 0), 0);
+  $("budget").innerHTML = `<strong>Budget: $${total.toLocaleString()} of $${profile.budget_usd.toLocaleString()}</strong> · ` + ct.budget.map(b => `${esc(b.item)} $${esc(b.usd)}`).join(" · ");
+
+  $("caveats").textContent = (s.caveats || []).filter(Boolean).join(" ");
+  const ev = r.evidence, group = (title, items) => `<div><strong>${title}</strong><ul style="padding-left:18px;margin:6px 0">${(items || []).map(x => `<li>${esc(x.title || "")} ${link(x.url)}</li>`).join("")}</ul></div>`;
+  $("srcList").innerHTML = group("Demand signals (local news, Reddit)", ev.demand) + group("Why the gap exists", ev.why_gap) +
+    group("Official rules (detroitmi.gov, michigan.gov, extracted)", ev.rules) +
+    Object.entries(ev.neighborhood_context || {}).map(([h, items]) => group(`${h}: local context`, items)).join("") +
+    Object.entries(ev.supply || {}).map(([h, items]) => group(`${h}: existing businesses`, items)).join("");
+}
+</script>
+</body>
+</html>
