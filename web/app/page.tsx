@@ -308,7 +308,7 @@ export default function Home() {
             <textarea className="big" rows={1} autoFocus maxLength={600} value={ideaText} onChange={(e) => setIdeaText(e.target.value)}
               ref={(el) => { if (el) { el.style.height = "auto"; el.style.height = `${el.scrollHeight}px`; } }}
               onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); (e.currentTarget.form as HTMLFormElement | null)?.requestSubmit(); } }}
-              placeholder={listening ? "Listening…" : "e.g. weekend pie preorders. I'm a home baker with $2,000 and 15 hours a week"} aria-label={`What business do you want to build in ${city.name}?`}
+              placeholder={listening ? "Listening…" : "e.g. pie preorders. I'm a home baker with $2,000"} aria-label={`What business do you want to build in ${city.name}?`}
               style={{ paddingRight: voiceOk ? 76 : undefined }} />
             {voiceOk && (
               <button type="button" className={`mic ${listening ? "on" : ""}`} onClick={toggleVoice}

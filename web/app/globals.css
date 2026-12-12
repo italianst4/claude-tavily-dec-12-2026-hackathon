@@ -80,6 +80,7 @@ input.big{font-size:24px;padding:20px 26px;border-radius:18px;max-width:760px;bo
 @keyframes slide{from{transform:translateX(100%)}}
 @keyframes pop{from{opacity:0;transform:translate(-50%,-46%) scale(.97)}}
 input.big{max-width:none;width:100%}
+textarea.big::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 textarea.big{display:block;width:100%;max-width:none;min-height:0;resize:none;overflow:hidden;font-size:24px;line-height:1.35;padding:20px 26px;border-radius:18px;box-shadow:var(--shadow);border-color:transparent}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:4px;vertical-align:middle;animation:blink 1s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
