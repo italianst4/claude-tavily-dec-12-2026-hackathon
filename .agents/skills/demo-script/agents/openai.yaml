@@ -1,0 +1,4 @@
+interface:
+  display_name: "Demo Script"
+  short_description: "Refresh the Detroit demo from current app evidence"
+  default_prompt: "Use $demo-script to regenerate the 90-second judging video script from the current website and rubric."
