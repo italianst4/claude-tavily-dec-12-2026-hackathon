@@ -34,6 +34,7 @@ export const ProfileSchema = z
   })
   .strict();
 
+export const IdeaTextBody = z.object({ profile: ProfileSchema, idea_text: z.string().trim().min(3).max(300) }).strict();
 export const GeocodeBody = z.object({ q: z.string().trim().min(2).max(120) }).strict();
 
 export const IdeaSchema = z

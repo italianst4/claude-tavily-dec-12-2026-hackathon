@@ -88,6 +88,21 @@ Order ideas best fit first.`;
   return (Array.isArray(out?.ideas) ? out.ideas : []).slice(0, 3).map(normalizeIdea);
 }
 
+/** The founder's own idea, structured by Claude (category for searching, format, fit). */
+export async function structureIdea(profile: Profile, ideaText: string): Promise<Idea> {
+  const prompt = `A would-be Detroit founder described the business they want to build.
+<profile>${JSON.stringify(profile)}</profile>
+<profile>${JSON.stringify({ idea: ideaText })}</profile>
+
+Turn their idea into one structured idea. Keep their idea; don't replace it. Pick the format that avoids a lease if it fits.
+Return ONLY JSON:
+{"name": "short name for their idea", "category": "1-2 word broad category local search results will mention, e.g. 'bakery', 'prepared meals', 'barbershop'",
+"format": "pop-up | preorder/delivery | market stall | catering | storefront | consulting | content | service",
+"why_fits": "one sentence on how it fits their skills, budget and hours (or what's missing)", "est_startup_cost_usd": 0,
+"fit": "1-10 fit with their skills, hours, budget and risk"}`;
+  return normalizeIdea(await askJson(prompt, 1500));
+}
+
 // ---------- Step 2: Tavily pulls Detroit evidence for the chosen idea ----------
 const slim = (r: { results: { title: string; url: string; content: string }[] }, n = 400): Source[] =>
   r.results.map((x) => ({ title: x.title, url: x.url, snippet: (x.content || "").slice(0, n) }));

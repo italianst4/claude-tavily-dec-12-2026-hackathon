@@ -1,77 +1,93 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DEMO_PERSONA, type AnalysisResult, type Place, type Profile, type SignedIdea, type Source } from "@/lib/types";
 import ResultMap from "./ResultMap";
-import { downloadReport } from "@/lib/report";
+import SearchMap from "./SearchMap";
 
 const PARTS = [["Supply gap", "gap"], ["Demand signal", "demand"], ["Fit with you", "fit"], ["Low startup cost", "cost"]] as const;
 
-/** Only render http(s) links from model/web output; anything else becomes plain text. */
+/** Visual stages, each driven by real events streamed from the server (matched by service + keywords). */
+const STAGES = [
+  { title: "Understanding your idea", sub: "Claude turns it into a business type to search for", phase: 0, match: (l: string) => l.startsWith("Claude: reading") },
+  { title: "Searching the area", sub: "Mapbox finds your neighborhood, its neighbors and nearby businesses", phase: 1, match: (l: string) => l.startsWith("Mapbox") },
+  { title: "Considering the business potential", sub: "Tavily reads Detroit news, Reddit, food-access reports and city rules", phase: 2, match: (l: string) => l.startsWith("Tavily") && /demand|rules|food access/.test(l) },
+  { title: "Sizing up the local competition", sub: "Tavily checks existing businesses and their reviews", phase: 2, match: (l: string) => l.startsWith("Tavily") && /existing|competitors/.test(l) },
+  { title: "Working out how to stand out", sub: "Claude scores each neighborhood and finds your edge", phase: 3, match: (l: string) => l.startsWith("Claude: weighing") },
+];
+
 function Src({ url }: { url?: string }) {
-  if (!url) return null;
-  if (!/^https?:\/\//.test(url)) return <span className="src">{url}</span>;
-  return (
-    <a className="src" href={url} target="_blank" rel="noopener noreferrer">
-      {url.replace(/^https?:\/\/(www\.)?/, "").slice(0, 70)}
-    </a>
-  );
+  if (!url || !/^https?:\/\//.test(url)) return null;
+  return <a className="src" href={url} target="_blank" rel="noopener noreferrer">{url.replace(/^https?:\/\/(www\.)?/, "").slice(0, 70)}</a>;
 }
 
-/** Live progress as an Apple-style checklist. Each line is a real event streamed from the server; lines from the
- *  service that is currently working (Mapbox, Tavily or Claude) spin, earlier ones are checked. */
-function Steps({ lines, busy }: { lines: string[]; busy: boolean }) {
-  const who = (l: string) => l.split(":")[0];
-  const current = busy ? who(lines[lines.length - 1] || "") : "";
-  // Only the trailing run of lines from the service that's working now is active (earlier runs are done).
-  let runStart = lines.length;
-  while (busy && runStart > 0 && who(lines[runStart - 1]) === current) runStart--;
-  return (
-    <ul className="steps" aria-live="polite">
-      {lines.map((l, i) => {
-        const err = l.startsWith("Error");
-        const state = err ? "err" : busy && i >= runStart ? "active" : "done";
-        const at = l.indexOf(": ");
-        return (
-          <li key={i} className={state}>
-            <span className="ic">{state === "done" ? "✓" : state === "err" ? "!" : ""}</span>
-            <span>{at > 0 && at < 12 ? <><b>{l.slice(0, at)}</b> {l.slice(at + 2)}</> : l}</span>
-          </li>
-        );
-      })}
-    </ul>
-  );
+function CountUp({ to }: { to: number }) {
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    let raf = 0;
+    const t0 = performance.now();
+    const tick = (t: number) => {
+      const p = Math.min(1, (t - t0) / 1400);
+      setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if (p < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [to]);
+  return <>{n}</>;
 }
+
+type Form = { skills: string; interests: string; budget_usd: string; hours_per_week: string; risk: string; area: string };
+const EMPTY: Form = { skills: "", interests: "", budget_usd: "", hours_per_week: "", risk: "", area: "" };
+type Tab = "neighborhoods" | "plan" | "why" | "sources";
 
 export default function Home() {
-  const [form, setForm] = useState({
-    skills: DEMO_PERSONA.skills, interests: DEMO_PERSONA.interests, risk: DEMO_PERSONA.risk, area: DEMO_PERSONA.area,
-    budget_usd: String(DEMO_PERSONA.budget_usd), hours_per_week: String(DEMO_PERSONA.hours_per_week),
-  });
+  const [ideaText, setIdeaText] = useState("");
+  const [form, setForm] = useState<Form>(EMPTY);
   const [mapToken, setMapToken] = useState<string | null>(null);
   const [q, setQ] = useState("");
   const [places, setPlaces] = useState<Place[]>([]);
   const [location, setLocation] = useState<Place | null>(null);
   const [geoMsg, setGeoMsg] = useState("");
-  useEffect(() => { fetch("/api/map-config").then((r) => r.json()).then((j) => setMapToken(j.token)).catch(() => {}); }, []);
-
-  async function searchPlace() {
-    setGeoMsg("Searching…");
-    try {
-      const { places } = await (await post("/api/geocode", { q })).json();
-      setPlaces(places);
-      setGeoMsg(places.length ? "" : "No Detroit match. Try a street, intersection or neighborhood.");
-    } catch (e) {
-      setGeoMsg((e as Error).message);
-    }
-  }
   const [profile, setProfile] = useState<Profile | null>(null);
-  const [ideas, setIdeas] = useState<SignedIdea[]>([]);
   const [log, setLog] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<AnalysisResult | null>(null);
-  const [open, setOpen] = useState<number | null>(null);
+  const [sheet, setSheet] = useState<Tab | null>(null);
+  const [edgeOpen, setEdgeOpen] = useState(false);
+  const runRef = useRef<HTMLDivElement>(null);
   const addLog = (m: string) => setLog((l) => [...l, m]);
+
+  // Voice input: the browser's own speech recognition (no audio goes through our server).
+  const [listening, setListening] = useState(false);
+  const [voiceOk, setVoiceOk] = useState(false);
+  const recRef = useRef<any>(null);
+  useEffect(() => { setVoiceOk(!!((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition)); }, []);
+  function toggleVoice() {
+    if (listening) { recRef.current?.stop(); return; }
+    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+    if (!SR) return;
+    const rec = new SR();
+    rec.lang = "en-US";
+    rec.interimResults = true;
+    const base = ideaText.trim() ? ideaText.trim() + " " : "";
+    rec.onresult = (e: any) => {
+      let t = "";
+      for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+      setIdeaText((base + t).slice(0, 300));
+    };
+    rec.onend = () => setListening(false);
+    rec.onerror = () => setListening(false);
+    recRef.current = rec;
+    rec.start();
+    setListening(true);
+  }
+  useEffect(() => { fetch("/api/map-config").then((r) => r.json()).then((j) => setMapToken(j.token)).catch(() => {}); }, []);
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") { setSheet(null); setEdgeOpen(false); } };
+    window.addEventListener("keydown", esc);
+    return () => window.removeEventListener("keydown", esc);
+  }, []);
 
   async function post(url: string, body: unknown) {
     const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
@@ -79,11 +95,48 @@ export default function Home() {
     return r;
   }
 
-  async function analyze(p: Profile, idea: SignedIdea) {
-    setBusy(true);
-    setResult(null);
-    const { sig, ...plain } = idea;
+  async function searchPlace() {
+    setGeoMsg("Searching…");
     try {
+      const { places } = await (await post("/api/geocode", { q })).json();
+      setPlaces(places);
+      setGeoMsg(places.length ? "" : "No Detroit match. Try a street, intersection or neighborhood.");
+    } catch (e) { setGeoMsg((e as Error).message); }
+  }
+
+  function useDemo() {
+    setForm({ skills: DEMO_PERSONA.skills, interests: DEMO_PERSONA.interests, budget_usd: String(DEMO_PERSONA.budget_usd),
+      hours_per_week: String(DEMO_PERSONA.hours_per_week), risk: DEMO_PERSONA.risk, area: DEMO_PERSONA.area });
+    if (!ideaText) setIdeaText("A weekend peach cobbler and sweet potato pie preorder business");
+  }
+
+  const items: { key: keyof Form | "location"; label: string; done: boolean; required?: boolean }[] = [
+    ...(mapToken ? [{ key: "location" as const, label: "Where in Detroit", done: !!location, required: true }] : []),
+    { key: "skills", label: "Skills and background", done: form.skills.trim().length > 2 },
+    { key: "interests", label: "What you enjoy", done: form.interests.trim().length > 1 },
+    { key: "budget_usd", label: "Budget", done: Number(form.budget_usd.replace(/[^0-9.]/g, "")) > 0 },
+    { key: "hours_per_week", label: "Hours a week", done: Number(form.hours_per_week) > 0 },
+    { key: "risk", label: "Risk you can take", done: form.risk.trim().length > 1 },
+    { key: "area", label: "Area you know", done: form.area.trim().length > 1 },
+  ];
+  const doneCount = items.filter((i) => i.done).length;
+  const ready = ideaText.trim().length >= 3 && items.every((i) => !i.required || i.done);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!ready || busy) return;
+    const p: Profile = {
+      skills: form.skills.trim() || "Not specified", interests: form.interests.trim(), risk: form.risk.trim() || "Low",
+      area: form.area.trim() || "Detroit", budget_usd: Math.round(Number(form.budget_usd.replace(/[^0-9.]/g, "")) || 1000),
+      hours_per_week: Math.max(1, Math.min(80, Math.round(Number(form.hours_per_week) || 10))),
+      ...(location ? { location } : {}),
+    };
+    setProfile(p); setResult(null); setSheet(null); setEdgeOpen(false); setBusy(true);
+    setLog(["Claude: reading your idea…"]);
+    setTimeout(() => runRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    try {
+      const { idea } = (await (await post("/api/idea", { profile: p, idea_text: ideaText.trim() })).json()) as { idea: SignedIdea };
+      const { sig, ...plain } = idea;
       const r = await post("/api/analyze", { profile: p, idea: plain, sig });
       const reader = r.body!.getReader();
       const dec = new TextDecoder();
@@ -94,8 +147,7 @@ export default function Home() {
         buf += dec.decode(value, { stream: true });
         let i;
         while ((i = buf.indexOf("\n")) >= 0) {
-          const line = buf.slice(0, i);
-          buf = buf.slice(i + 1);
+          const line = buf.slice(0, i); buf = buf.slice(i + 1);
           if (!line) continue;
           const m = JSON.parse(line);
           if (m.log) addLog(m.log);
@@ -103,47 +155,21 @@ export default function Home() {
           if (m.result) setResult(m.result);
         }
       }
-    } catch (e) {
-      addLog("Error: " + (e as Error).message);
+    } catch (err) {
+      addLog("Error: " + (err as Error).message);
     } finally {
       setBusy(false);
     }
   }
 
-  async function submit(e: React.FormEvent) {
-    e.preventDefault();
-    const p: Profile = {
-      ...form,
-      ...(location ? { location } : {}),
-      budget_usd: Math.round(Number(form.budget_usd.replace(/[^0-9.]/g, "")) || 0),
-      hours_per_week: Math.max(1, Math.min(80, Math.round(Number(form.hours_per_week) || 1))),
-    };
-    setProfile(p);
-    setIdeas([]);
-    setResult(null);
-    setOpen(null);
-    setLog(["Claude: matching your skills to business formats…"]);
-    setBusy(true);
-    try {
-      const { ideas } = await (await post("/api/ideas", { profile: p })).json();
-      setIdeas(ideas);
-      addLog(`Claude: ${ideas.length} ideas. Checking the best fit, "${ideas[0].name}", against Detroit data…`);
-      await analyze(p, ideas[0]);
-    } catch (err) {
-      addLog("Error: " + (err as Error).message);
-      setBusy(false);
-    }
-  }
-
+  const maxPhase = Math.max(-1, ...STAGES.filter((st) => log.some(st.match)).map((st) => st.phase));
+  const error = log.find((l) => l.startsWith("Error"));
   const s = result?.scores;
   const top = s?.neighborhoods[0];
-  const field = (k: keyof typeof form) => ({ value: form[k], onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form, [k]: e.target.value }) });
-  const budgetTotal = s ? s.cheap_test.budget.reduce((a, b) => a + b.usd, 0) : 0;
-  const group = (title: string, items: Source[] = []) => (
-    <div key={title}>
-      <strong>{title}</strong>
-      <ul>{items.map((x, i) => <li key={i}>{x.title} <Src url={x.url} /></li>)}</ul>
-    </div>
+  const comps = result?.evidence.competitors || [];
+  const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form, [k]: e.target.value });
+  const group = (title: string, list: Source[] = []) => (
+    <div key={title} style={{ marginBottom: 14 }}><strong>{title}</strong><ul>{list.map((x, i) => <li key={i}>{x.title} <Src url={x.url} /></li>)}</ul></div>
   );
 
   return (
@@ -156,209 +182,229 @@ export default function Home() {
             <span style={{ fontSize: 13, background: "#e8f2ff", color: "#0071e3", padding: "3px 10px", borderRadius: 999, fontWeight: 500 }}>Detroit</span>
           </div>
           <span style={{ fontSize: 13, color: result ? (result.from_cache ? "#b25000" : "#1d7f3f") : "#6e6e73" }}>
-            {!result ? "Live web evidence via Tavily · reasoning by Claude"
-              : result.from_cache ? `⚠ Live call failed, so showing the last good live run (${result.ran_at})`
-              : `Live run · ${result.ran_at} · Tavily + Claude`}
+            {!result ? "Live: Mapbox + Tavily + Claude" : result.from_cache ? `⚠ Live call failed, so showing the last good live run (${result.ran_at})` : `Live run · ${result.ran_at}`}
           </span>
         </div>
       </header>
 
-      <main className="wrap" style={{ padding: "40px 24px 72px", display: "flex", flexDirection: "column", gap: 28 }}>
-        <section style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "stretch" }}>
-          <form onSubmit={submit} className="card" style={{ flex: "1 1 300px", gap: 14 }}>
-            <h2 style={{ fontSize: 24 }}>Your profile</h2>
-            <div className="field"><label htmlFor="sk">Skills and background</label><textarea id="sk" rows={3} maxLength={600} {...field("skills")} /></div>
-            <div className="field"><label htmlFor="in">What you enjoy</label><input id="in" maxLength={300} {...field("interests")} /></div>
-            <div style={{ display: "flex", gap: 12 }}>
-              <div className="field" style={{ flex: 1 }}><label htmlFor="bu">Budget ($)</label><input id="bu" inputMode="numeric" maxLength={9} {...field("budget_usd")} /></div>
-              <div className="field" style={{ flex: 1 }}><label htmlFor="hr">Hours a week</label><input id="hr" inputMode="numeric" maxLength={2} {...field("hours_per_week")} /></div>
-            </div>
-            <div className="field"><label htmlFor="ri">Risk you can take</label><input id="ri" maxLength={200} {...field("risk")} /></div>
-            <div className="field"><label htmlFor="ar">Area you know</label><input id="ar" maxLength={100} {...field("area")} /></div>
-            {mapToken && (
-              <div className="field">
-                <label htmlFor="geo">Where in Detroit? (optional, via Mapbox)</label>
-                <div style={{ display: "flex", gap: 8 }}>
-                  <input id="geo" maxLength={120} placeholder="e.g. Mack Ave & Alter Rd, or Osborn" value={q}
-                    onChange={(e) => setQ(e.target.value)}
-                    onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); if (q.trim().length > 1) searchPlace(); } }} />
-                  <button type="button" className="btn" style={{ marginTop: 0, padding: "0 14px", minHeight: 44 }}
-                    disabled={q.trim().length < 2} onClick={searchPlace}>Search</button>
-                </div>
-                {location && <div className="muted">📍 {location.label} <button type="button" className="alt" style={{ display: "inline", padding: "2px 8px", minHeight: 0, flex: "none" }} onClick={() => setLocation(null)}>clear</button></div>}
-                {geoMsg && <div className="muted">{geoMsg}</div>}
-                {places.length > 0 && (
-                  <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                    {places.map((pl, i) => (
-                      <button key={i} type="button" className="alt" style={{ flex: "none", border: "1px solid #d6d6d6" }}
-                        onClick={() => { setLocation(pl); setPlaces([]); setQ(pl.label); }}>{pl.label}</button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-            <button className="btn" type="submit" disabled={busy}>{busy ? "Working…" : "Find my white space"}</button>
-          </form>
-
-          <div className="card hero" style={{ flex: "2 1 520px", padding: 36, gap: 24 }}>
-            {!log.length && !result && (
-              <div>
-                <div className="eyebrow">How it works</div>
-                <h1 style={{ fontSize: 48, lineHeight: 1.06, marginTop: 8 }}>Which business is your neighborhood missing?</h1>
-                <p style={{ margin: "14px 0 0", fontSize: 19, lineHeight: 1.45, color: "#6e6e73", maxWidth: "50ch" }}>
-                  Claude suggests 3 businesses that fit you. Tavily then searches Detroit news, Reddit, and city and state sites live for the best one.
-                  It checks who already sells it, whether residents are asking for it, and why the gap exists. Every east-side neighborhood is scored on <strong>gap × demand × fit × cost</strong>.
-                </p>
-              </div>
-            )}
-            {(busy || (!result && log.length > 0)) && <Steps lines={log} busy={busy} />}
-            {result && top && s && (
-              <>
-                <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 16, alignItems: "flex-start" }}>
-                  <div style={{ flex: "1 1 280px" }}>
-                    <div className="eyebrow">Top match · {result.idea.format}</div>
-                    <h1 style={{ fontSize: 44, lineHeight: 1.06, marginTop: 8 }}>{result.idea.name}</h1>
-                    <p style={{ margin: "12px 0 0", fontSize: 17, color: "#6e6e73", maxWidth: "46ch" }}>{s.headline || result.idea.why_fits}</p>
-                  </div>
-                  <div style={{ textAlign: "right" }}>
-                    <div style={{ fontWeight: 600, fontSize: 96, lineHeight: 0.9, letterSpacing: "-0.05em", color: "#0071e3" }}>{top.total}</div>
-                    <div className="muted" style={{ fontWeight: 500 }}>out of 100 in {top.name}</div>
-                  </div>
-                </div>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "14px 24px" }}>
-                  {PARTS.map(([label, k]) => (
-                    <div key={k} title={top[k].why}>
-                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: 500 }}><span>{label}</span><span style={{ color: "#6e6e73" }}>{top[k].score}/10</span></div>
-                      <div className="bar"><div style={{ width: `${top[k].score * 10}%` }} /></div>
-                    </div>
-                  ))}
-                </div>
-                <div>
-                  <div className="muted" style={{ marginBottom: 10 }}>Other ideas · fit score only, so click one to check it against Detroit data</div>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-                    {ideas.filter((i) => i.name !== result.idea.name).map((i) => (
-                      <button key={i.sig} type="button" className="alt" disabled={busy}
-                        onClick={() => { setLog([`Checking "${i.name}" against Detroit data…`]); setOpen(null); analyze(profile!, i); }}>
-                        <span><strong>{i.format}</strong> · {i.name}</span><strong title="Fit with you, before checking Detroit data">fit {i.fit}/10</strong>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </>
+      <main className="wrap" style={{ padding: "56px 24px 80px", display: "flex", flexDirection: "column", gap: 28 }}>
+        {/* 1. One question; the checklist appears as they type */}
+        <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 20, alignItems: "center" }}>
+          <div className="eyebrow">Detroit's white space, for your idea</div>
+          <h1 style={{ fontSize: 56, lineHeight: 1.05, textAlign: "center", maxWidth: "16ch" }}>What business do you want to build?</h1>
+          <div style={{ position: "relative", width: "100%", maxWidth: 760 }}>
+            <input className="big" autoFocus maxLength={300} value={ideaText} onChange={(e) => setIdeaText(e.target.value)}
+              placeholder={listening ? "Listening…" : "e.g. a weekend pie and cobbler preorder business"} aria-label="What business do you want to build?"
+              style={{ paddingRight: voiceOk ? 76 : undefined }} />
+            {voiceOk && (
+              <button type="button" className={`mic ${listening ? "on" : ""}`} onClick={toggleVoice}
+                aria-label={listening ? "Stop recording" : "Say your idea"} title={listening ? "Stop recording" : "Say your idea"}>
+                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z" /></svg>
+              </button>
             )}
           </div>
-        </section>
+          {!ideaText && <button type="button" className="linkbtn" onClick={useDemo}>Try the demo founder: an east-side home cook with $2,000</button>}
 
-        {result && s && (
+          {ideaText.trim().length > 0 && (
+            <div className="card" style={{ width: "100%", maxWidth: 760, gap: 4 }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 8, gap: 8, flexWrap: "wrap" }}>
+                <h2 style={{ fontSize: 22 }}>A few details to check it locally</h2>
+                <span className="muted">{doneCount} of {items.length} ready{!form.skills && <> · <button type="button" className="linkbtn" onClick={useDemo}>fill demo founder</button></>}</span>
+              </div>
+              {items.map((it) => (
+                <div key={it.key} className={`check ${it.done ? "on" : ""}`}>
+                  <span className="tick">{it.done ? "✓" : ""}</span>
+                  <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 6 }}>
+                    <label>{it.label}{it.required ? " · required" : ""}</label>
+                    {it.key === "location" ? (
+                      <>
+                        <div style={{ display: "flex", gap: 8 }}>
+                          <input maxLength={120} placeholder="Street, intersection or neighborhood, e.g. Mack Ave & Alter Rd" value={q}
+                            onChange={(e) => { setQ(e.target.value); setLocation(null); }}
+                            onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); if (q.trim().length > 1) searchPlace(); } }} />
+                          <button type="button" className="btn" style={{ marginTop: 0, minHeight: 44 }} disabled={q.trim().length < 2} onClick={searchPlace}>Search</button>
+                        </div>
+                        {geoMsg && <span className="muted">{geoMsg}</span>}
+                        {places.map((pl, i) => (
+                          <button key={i} type="button" className="alt" style={{ flex: "none" }} onClick={() => { setLocation(pl); setPlaces([]); setQ(pl.label); }}>📍 {pl.label}</button>
+                        ))}
+                      </>
+                    ) : it.key === "skills" ? (
+                      <textarea rows={2} maxLength={600} value={form.skills} onChange={set("skills")} placeholder="What you're good at, and what you've done" />
+                    ) : (
+                      <input maxLength={it.key === "budget_usd" ? 9 : it.key === "hours_per_week" ? 2 : 200}
+                        inputMode={it.key === "budget_usd" || it.key === "hours_per_week" ? "numeric" : undefined}
+                        value={form[it.key as keyof Form]} onChange={set(it.key as keyof Form)}
+                        placeholder={({ interests: "What you enjoy doing", budget_usd: "$ you can put in", hours_per_week: "Hours per week", risk: "e.g. low: can't sign a lease", area: "e.g. Detroit's east side" } as Record<string, string>)[it.key]} />
+                    )}
+                  </div>
+                </div>
+              ))}
+              <button className="btn" type="submit" disabled={!ready || busy} style={{ marginTop: 16 }}>{busy ? "Checking Detroit…" : "Check my idea in Detroit"}</button>
+            </div>
+          )}
+        </form>
+
+        {/* 2. The visual run, driven by live events */}
+        {(busy || log.length > 0) && !result && (
+          <section ref={runRef} style={{ display: "flex", flexWrap: "wrap", gap: 24, scrollMarginTop: 80 }}>
+            <div className="card" style={{ flex: "1 1 380px", gap: 18 }}>
+              <h2 style={{ fontSize: 24 }}>Checking your idea in Detroit</h2>
+              {STAGES.map((st, i) => {
+                const started = log.some(st.match);
+                const state = maxPhase > st.phase ? "done" : started && !error ? "active" : started ? "done" : "pending";
+                const last = [...log].reverse().find(st.match);
+                return (
+                  <div key={i} className={`stage ${state}`}>
+                    <span className="ic">{state === "done" ? "✓" : ""}</span>
+                    <div><div style={{ fontWeight: 600 }}>{st.title}</div><div className="muted">{state === "pending" ? st.sub : (last || st.sub).replace(/^\w+: /, "")}</div></div>
+                  </div>
+                );
+              })}
+              {error && <div style={{ color: "#ff3b30" }}>{error}</div>}
+            </div>
+            {mapToken && location && <div style={{ flex: "1 1 380px", minHeight: 360 }}><SearchMap token={mapToken} center={location} /></div>}
+          </section>
+        )}
+
+        {/* 3. Results: only what matters most; details live in the side sheet */}
+        {result && top && s && (
           <>
-            <section className="card">
-              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
-                <h2 style={{ fontSize: 28 }}>Where to start</h2>
-                <span className="muted">Ranked for {result.idea.name.toLowerCase()} · {result.map?.center ? `around ${result.map.center.label}` : "5 east-side neighborhoods"}</span>
-                <button type="button" className="btn" onClick={() => downloadReport(result)}>Download report</button>
+            <section ref={runRef} className="card hero" style={{ padding: 40, gap: 26, scrollMarginTop: 80 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 24, alignItems: "flex-end" }}>
+                <div style={{ flex: "1 1 360px" }}>
+                  <div className="eyebrow">{result.idea.format} · best spot: {top.name}</div>
+                  <h1 style={{ fontSize: 48, lineHeight: 1.05, marginTop: 8 }}>{result.idea.name}</h1>
+                  <p style={{ margin: "12px 0 0", fontSize: 19, color: "#6e6e73", maxWidth: "48ch" }}>{s.headline || result.idea.why_fits}</p>
+                </div>
+                <div style={{ textAlign: "right" }}>
+                  <div style={{ fontWeight: 600, fontSize: 120, lineHeight: 0.85, letterSpacing: "-0.05em", color: "#0071e3" }}><CountUp to={top.total} /></div>
+                  <div className="muted" style={{ fontWeight: 500, marginTop: 8 }}>White Space score in {top.name}, out of 100</div>
+                </div>
               </div>
-              <div style={{ overflowX: "auto" }}>
-                <table className="t" style={{ minWidth: 640 }}>
-                  <thead><tr>
-                    <th scope="col" style={{ width: "22%" }}>Neighborhood</th>
-                    <th scope="col" style={{ width: "13%" }}>Supply gap</th>
-                    <th scope="col" style={{ width: "13%" }}>Demand</th>
-                    <th scope="col" style={{ width: "13%" }}>Fit</th>
-                    <th scope="col" style={{ width: "13%" }}>Low cost</th>
-                    <th scope="col" style={{ width: "18%" }}>Pop-up venues</th>
-                    <th scope="col" style={{ width: "8%", textAlign: "right" }}>Match</th>
-                  </tr></thead>
-                  <tbody>
-                    {s.neighborhoods.flatMap((n, i) => [
-                      <tr key={`r${i}`} className="row" onClick={() => setOpen(open === i ? null : i)}>
-                        <th scope="row" style={{ fontWeight: 600 }}>{n.name}</th>
-                        <td>{n.gap.score}/10</td><td>{n.demand.score}/10</td><td>{n.fit.score}/10</td><td>{n.cost.score}/10</td>
-                        <td>{n.venues}</td><td style={{ textAlign: "right", fontWeight: 700 }}>{n.total}</td>
-                      </tr>,
-                      open === i ? (
-                        <tr key={`d${i}`} className="detail"><td colSpan={7}>
-                          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 12 }}>
-                            {(["gap", "demand", "fit", "cost"] as const).map((k) => (
-                              <div key={k}><strong>{k[0].toUpperCase() + k.slice(1)}:</strong> {n[k].why}
-                                <div>{(n[k].sources || []).map((u, j) => <div key={j}><Src url={u} /></div>)}</div>
-                              </div>
-                            ))}
-                          </div>
-                        </td></tr>
-                      ) : null,
-                    ])}
-                  </tbody>
-                </table>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: "16px 28px" }}>
+                {PARTS.map(([label, k], i) => (
+                  <div key={k} title={top[k].why}>
+                    <div style={{ display: "flex", justifyContent: "space-between", fontSize: 15, fontWeight: 500 }}><span>{label}</span><span style={{ color: "#6e6e73" }}>{top[k].score}/10</span></div>
+                    <div className="bar"><div className="grow" style={{ width: `${top[k].score * 10}%`, animationDelay: `${0.3 + i * 0.12}s` }} /></div>
+                  </div>
+                ))}
               </div>
-              <div className="muted">Match = 10 × ⁴√(gap × demand × fit × cost). Each part is 1–10, and one weak part pulls the whole match down. Click a row to see the evidence.</div>
+              <button type="button" className="linkbtn" style={{ alignSelf: "flex-start" }} onClick={() => setSheet("neighborhoods")}>Compare all {s.neighborhoods.length} neighborhoods ›</button>
             </section>
 
-            {mapToken && result.map?.center && (
-              <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-                <ResultMap result={result} token={mapToken} />
-                <div className="muted">Blue labels: neighborhoods and their match. Dark dots: existing {result.idea.category} businesses found by Mapbox (click for name).</div>
-              </section>
-            )}
-
-            {s.edge?.length > 0 && (
-              <section className="card">
-                <h2 style={{ fontSize: 24 }}>Your competitive edge</h2>
-                <p className="muted" style={{ margin: 0 }}>
-                  Claude's read of {result.evidence.competitors?.length ? `${result.evidence.competitors.length} nearby competitors (Mapbox) and what reviews and news say about them (Tavily)` : "the existing businesses Tavily found"}
-                </p>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16 }}>
-                  {s.edge.map((e, i) => (
-                    <div key={i} style={{ background: "#f5f5f7", borderRadius: 16, padding: 20, display: "flex", flexDirection: "column", gap: 8 }}>
-                      <strong style={{ fontSize: 18, letterSpacing: "-0.02em" }}>{e.idea}</strong>
-                      <span className="muted">Beats: {e.beats}</span>
-                      <span style={{ fontSize: 15 }}>{e.why}</span>
-                      <Src url={e.source} />
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
+            <section className="card">
+              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
+                <h2 style={{ fontSize: 28 }}>Local competition</h2>
+                <span className="muted">{comps.length ? `${comps.length} nearby ${result.idea.category} businesses · Mapbox + Tavily reviews` : "From Tavily search results"}</span>
+              </div>
+              {mapToken && result.map?.center && <ResultMap result={result} token={mapToken} />}
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", gap: 12 }}>
+                {comps.slice(0, 4).map((c, i) => (
+                  <div key={i} className="tile">
+                    <strong>{c.name}</strong>
+                    <span className="muted">{c.address ? c.address.split(",")[0] : c.category}</span>
+                  </div>
+                ))}
+                {!comps.length && Object.entries(result.evidence.supply).slice(0, 4).map(([h, list]) => (
+                  <div key={h} className="tile"><strong>{h}</strong><span className="muted">{list[0]?.title || "No listings found"}</span></div>
+                ))}
+              </div>
+              <button type="button" className="btn" style={{ alignSelf: "center", marginTop: 6 }} onClick={() => setEdgeOpen(true)}>See how to differentiate</button>
+            </section>
 
             <section style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
               <div className="card" style={{ flex: "1 1 340px" }}>
-                <h2 style={{ fontSize: 24 }}>Why the gap exists</h2>
-                <p className="muted" style={{ margin: 0 }}>What Tavily found in Detroit news, local posts and reports</p>
-                <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 10, fontSize: 15 }}>
-                  {s.why_gap.findings.map((f, i) => <li key={i}>{f.text}<br /><Src url={f.source} /></li>)}
-                </ul>
-                <div style={{ background: "#f5f5f7", borderRadius: 14, padding: "14px 16px", fontSize: 15 }}><strong>So:</strong> {s.why_gap.so}</div>
+                <div className="eyebrow">Why the gap exists</div>
+                <p style={{ margin: 0, fontSize: 19, lineHeight: 1.4 }}>{s.why_gap.so}</p>
+                <button type="button" className="linkbtn" style={{ alignSelf: "flex-start" }} onClick={() => setSheet("why")}>See the evidence ›</button>
               </div>
-              <div className="card" style={{ flex: "1 1 340px", gap: 16 }}>
-                <h2 style={{ fontSize: 24 }}>Test it before you spend <span style={{ fontWeight: 500, color: "#0071e3" }}>· {s.cheap_test.neighborhood}</span></h2>
-                <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
-                  {s.cheap_test.steps.map((st, i) => (
-                    <li key={i} style={{ display: "flex", gap: 12 }}><span className="num">{i + 1}</span><span>{st.step}{st.source && <><br /><Src url={st.source} /></>}</span></li>
-                  ))}
-                </ol>
-                <div style={{ background: "#e8f2ff", borderRadius: 14, padding: "14px 16px", fontSize: 15 }}><strong style={{ color: "#0071e3" }}>Go / no-go:</strong> {s.cheap_test.go_no_go}</div>
-                <div style={{ fontSize: 14 }}>
-                  <strong>Budget: ${budgetTotal.toLocaleString()} of ${profile?.budget_usd.toLocaleString()}</strong>
-                  {" · "}{s.cheap_test.budget.map((b) => `${b.item} $${b.usd}`).join(" · ")}
-                </div>
-                <a href="#sources" style={{ marginTop: "auto", alignSelf: "flex-start", background: "#0071e3", color: "#fff", padding: "12px 22px", borderRadius: 980, fontWeight: 500, textDecoration: "none", minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center" }}>See every source behind this</a>
+              <div className="card" style={{ flex: "1 1 340px" }}>
+                <div className="eyebrow">Test it before you spend · {s.cheap_test.neighborhood}</div>
+                <p style={{ margin: 0, fontSize: 19, lineHeight: 1.4 }}>{s.cheap_test.go_no_go}</p>
+                {s.cheap_test.steps[0] && <div className="muted" style={{ fontSize: 15 }}><strong style={{ color: "#1d1d1f" }}>First step:</strong> {s.cheap_test.steps[0].step}</div>}
+                <button type="button" className="linkbtn" style={{ alignSelf: "flex-start" }} onClick={() => setSheet("plan")}>Full plan and budget ›</button>
               </div>
             </section>
 
-            <section id="sources" className="card">
-              <h2 style={{ fontSize: 24 }}>Sources</h2>
-              {s.caveats.length > 0 && <p className="muted" style={{ margin: 0 }}><strong>Caveats:</strong> {s.caveats.join(" ")}</p>}
-              <div className="sources">
-                {group("Demand signals (local news, Reddit)", result.evidence.demand)}
-                {group("Why the gap exists", result.evidence.why_gap)}
-                {group("Official rules (detroitmi.gov, michigan.gov, extracted)", result.evidence.rules)}
-                {Object.entries(result.evidence.neighborhood_context || {}).map(([h, items]) => group(`${h}: local context`, items))}
-                {Object.entries(result.evidence.supply || {}).map(([h, items]) => group(`${h}: existing businesses`, items))}
-                {(result.evidence.competitors || []).filter((c) => c.web?.length).map((c) => group(`${c.name}: reviews and news`, c.web))}
-              </div>
-            </section>
+            <button type="button" className="linkbtn" style={{ alignSelf: "center" }} onClick={() => setSheet("sources")}>All sources behind this result ›</button>
           </>
         )}
       </main>
+
+      {/* Differentiation modal */}
+      {edgeOpen && s && (
+        <div className="scrim" onClick={() => setEdgeOpen(false)}>
+          <div className="modal" role="dialog" aria-modal="true" aria-label="How to differentiate" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <h2 style={{ fontSize: 28 }}>How to stand out</h2>
+              <button type="button" className="close" aria-label="Close" onClick={() => setEdgeOpen(false)}>×</button>
+            </div>
+            <p className="muted" style={{ margin: 0 }}>Claude's read of {comps.length ? `${comps.length} nearby competitors and what reviews and news say about them` : "the existing businesses Tavily found"}</p>
+            {s.edge.map((e, i) => (
+              <div key={i} className="tile edge" style={{ animationDelay: `${i * 0.1}s` }}>
+                <strong style={{ fontSize: 18 }}>{e.idea}</strong>
+                <span className="muted">Beats: {e.beats}</span>
+                <span style={{ fontSize: 15 }}>{e.why}</span>
+                <Src url={e.source} />
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Details side sheet */}
+      {sheet && s && result && (
+        <div className="scrim" onClick={() => setSheet(null)}>
+          <aside className="sheet" role="dialog" aria-modal="true" aria-label="Details" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <h2 style={{ fontSize: 24 }}>Details</h2>
+              <button type="button" className="close" aria-label="Close" onClick={() => setSheet(null)}>×</button>
+            </div>
+            <div className="seg">
+              {([["neighborhoods", "Neighborhoods"], ["plan", "Test plan"], ["why", "Why the gap"], ["sources", "Sources"]] as const).map(([k, l]) => (
+                <button key={k} type="button" className={sheet === k ? "on" : ""} onClick={() => setSheet(k)}>{l}</button>
+              ))}
+            </div>
+            {sheet === "neighborhoods" && s.neighborhoods.map((n) => (
+              <div key={n.name} className="tile">
+                <div style={{ display: "flex", justifyContent: "space-between" }}><strong>{n.name}</strong><strong style={{ color: "#0071e3" }}>{n.total}</strong></div>
+                <span className="muted">Gap {n.gap.score} · Demand {n.demand.score} · Fit {n.fit.score} · Cost {n.cost.score}</span>
+                <span style={{ fontSize: 14 }}>{n.gap.why} {n.demand.why}</span>
+                {n.venues && n.venues !== "not found" && <span className="muted">Pop-up venues: {n.venues}</span>}
+                {[...(n.gap.sources || []), ...(n.demand.sources || [])].slice(0, 3).map((u, j) => <Src key={j} url={u} />)}
+              </div>
+            ))}
+            {sheet === "plan" && (
+              <>
+                <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
+                  {s.cheap_test.steps.map((st, i) => (
+                    <li key={i} style={{ display: "flex", gap: 12 }}><span className="num">{i + 1}</span><span style={{ fontSize: 15 }}>{st.step}{st.source && <><br /><Src url={st.source} /></>}</span></li>
+                  ))}
+                </ol>
+                <div className="tile"><strong>Budget: ${s.cheap_test.budget.reduce((a, b) => a + b.usd, 0).toLocaleString()} of ${profile?.budget_usd.toLocaleString()}</strong>
+                  {s.cheap_test.budget.map((b, i) => <span key={i} className="muted">{b.item}: ${b.usd}</span>)}</div>
+              </>
+            )}
+            {sheet === "why" && (
+              <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 12, fontSize: 15 }}>
+                {s.why_gap.findings.map((f, i) => <li key={i}>{f.text}<br /><Src url={f.source} /></li>)}
+              </ul>
+            )}
+            {sheet === "sources" && (
+              <div className="sources" style={{ display: "block" }}>
+                {s.caveats.length > 0 && <p className="muted"><strong>Caveats:</strong> {s.caveats.join(" ")}</p>}
+                {group("Demand signals (local news, Reddit)", result.evidence.demand)}
+                {group("Why the gap exists", result.evidence.why_gap)}
+                {group("Official rules (extracted)", result.evidence.rules)}
+                {comps.filter((c) => c.web?.length).map((c) => group(`${c.name}: reviews and news`, c.web))}
+                {Object.entries(result.evidence.neighborhood_context || {}).map(([h, list]) => group(`${h}: local context`, list))}
+                {Object.entries(result.evidence.supply || {}).map(([h, list]) => group(`${h}: existing businesses`, list))}
+              </div>
+            )}
+          </aside>
+        </div>
+      )}
     </>
   );
 }
