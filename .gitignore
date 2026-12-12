@@ -11,3 +11,4 @@ web/.cache/
 *.tsbuildinfo
 .playwright-mcp/
 /demo/
+web/.data/

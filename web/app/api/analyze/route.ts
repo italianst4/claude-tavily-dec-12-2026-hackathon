@@ -1,4 +1,5 @@
 import { analyze } from "@/lib/engine";
+import { saveAnalysis, sessionUser } from "@/lib/db";
 import { AnalyzeBody, guard, jsonError, verifyIdea } from "@/lib/security";
 
 export const runtime = "nodejs";
@@ -12,12 +13,17 @@ export async function POST(req: Request) {
   const { profile, idea, sig } = body;
   if (!verifyIdea(profile, idea, sig)) return jsonError(403, "That idea wasn't generated for this profile. Run step 1 again.");
 
+  const user = sessionUser(req);
   const enc = new TextEncoder();
   const stream = new ReadableStream({
     async start(controller) {
       const send = (o: unknown) => controller.enqueue(enc.encode(JSON.stringify(o) + "\n"));
       try {
-        send({ result: await analyze(profile, idea, (m) => send({ log: m })) });
+        const result = await analyze(profile, idea, (m) => send({ log: m }));
+        if (user) {
+          try { saveAnalysis(user.id, result); } catch (e) { console.error("[save]", e); } // a failed save never hides the result
+        }
+        send({ result });
       } catch (e) {
         console.error("[analyze]", e);
         send({ error: "The Detroit analysis failed. Try again in a minute." });

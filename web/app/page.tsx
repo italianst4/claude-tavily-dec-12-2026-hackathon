@@ -6,6 +6,7 @@ import { DEMO_PERSONA, type AnalysisResult, type Place, type Profile, type Signe
 import ResultMap from "./ResultMap";
 import SearchMap from "./SearchMap";
 import OnePager from "./OnePager";
+import Account from "./Account";
 
 const PARTS = [["Supply gap", "gap"], ["Demand signal", "demand"], ["Fit with you", "fit"], ["Low startup cost", "cost"]] as const;
 
@@ -200,6 +201,7 @@ export default function Home() {
       </header>
 
       <main className="wrap" style={{ padding: "56px 24px 80px", display: "flex", flexDirection: "column", gap: 28 }}>
+        <Account onOpen={(r) => setResult(r)} refreshKey={result?.ran_at} />
         {/* After submit the form collapses to a one-line summary */}
         {collapsed && (
           <div className="card" style={{ width: "100%", maxWidth: 760, alignSelf: "center", flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 16, padding: "18px 24px" }}>
