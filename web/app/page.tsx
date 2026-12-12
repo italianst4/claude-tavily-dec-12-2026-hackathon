@@ -17,6 +17,31 @@ function Src({ url }: { url?: string }) {
   );
 }
 
+/** Live progress as an Apple-style checklist. Each line is a real event streamed from the server; lines from the
+ *  service that is currently working (Mapbox, Tavily or Claude) spin, earlier ones are checked. */
+function Steps({ lines, busy }: { lines: string[]; busy: boolean }) {
+  const who = (l: string) => l.split(":")[0];
+  const current = busy ? who(lines[lines.length - 1] || "") : "";
+  // Only the trailing run of lines from the service that's working now is active (earlier runs are done).
+  let runStart = lines.length;
+  while (busy && runStart > 0 && who(lines[runStart - 1]) === current) runStart--;
+  return (
+    <ul className="steps" aria-live="polite">
+      {lines.map((l, i) => {
+        const err = l.startsWith("Error");
+        const state = err ? "err" : busy && i >= runStart ? "active" : "done";
+        const at = l.indexOf(": ");
+        return (
+          <li key={i} className={state}>
+            <span className="ic">{state === "done" ? "✓" : state === "err" ? "!" : ""}</span>
+            <span>{at > 0 && at < 12 ? <><b>{l.slice(0, at)}</b> {l.slice(at + 2)}</> : l}</span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export default function Home() {
   const [form, setForm] = useState({
     skills: DEMO_PERSONA.skills, interests: DEMO_PERSONA.interests, risk: DEMO_PERSONA.risk, area: DEMO_PERSONA.area,
@@ -122,14 +147,14 @@ export default function Home() {
 
   return (
     <>
-      <header style={{ background: "#0d0d0d", color: "#fff", padding: "16px 24px" }}>
+      <header className="hdr">
         <div className="wrap" style={{ display: "flex", flexWrap: "wrap", gap: "12px 24px", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="6" fill="none" stroke="#b8f5d0" strokeWidth="2" /><rect x="15" y="6" width="7" height="7" rx="1.5" fill="#b8f5d0" /></svg>
-            <span style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: 20 }}>White Space Engine</span>
-            <span style={{ fontSize: 13, background: "#b8f5d0", color: "#0d0d0d", padding: "4px 10px", borderRadius: 999, fontWeight: 600 }}>Detroit</span>
+            <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="1" width="26" height="26" rx="7" fill="none" stroke="#1d1d1f" strokeWidth="1.8" /><rect x="15" y="6" width="7" height="7" rx="2" fill="#0071e3" /></svg>
+            <span style={{ fontWeight: 600, fontSize: 18, letterSpacing: "-0.02em" }}>White Space Engine</span>
+            <span style={{ fontSize: 13, background: "#e8f2ff", color: "#0071e3", padding: "3px 10px", borderRadius: 999, fontWeight: 500 }}>Detroit</span>
           </div>
-          <span style={{ fontSize: 13, color: result ? (result.from_cache ? "#ffd27a" : "#b8f5d0") : "#cfcfcf" }}>
+          <span style={{ fontSize: 13, color: result ? (result.from_cache ? "#b25000" : "#1d7f3f") : "#6e6e73" }}>
             {!result ? "Live web evidence via Tavily · reasoning by Claude"
               : result.from_cache ? `⚠ Live call failed, so showing the last good live run (${result.ran_at})`
               : `Live run · ${result.ran_at} · Tavily + Claude`}
@@ -137,10 +162,10 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="wrap" style={{ padding: "32px 24px 48px", display: "flex", flexDirection: "column", gap: 32 }}>
+      <main className="wrap" style={{ padding: "40px 24px 72px", display: "flex", flexDirection: "column", gap: 28 }}>
         <section style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "stretch" }}>
           <form onSubmit={submit} className="card" style={{ flex: "1 1 300px", gap: 14 }}>
-            <h2 style={{ fontSize: 22 }}>Your profile</h2>
+            <h2 style={{ fontSize: 24 }}>Your profile</h2>
             <div className="field"><label htmlFor="sk">Skills and background</label><textarea id="sk" rows={3} maxLength={600} {...field("skills")} /></div>
             <div className="field"><label htmlFor="in">What you enjoy</label><input id="in" maxLength={300} {...field("interests")} /></div>
             <div style={{ display: "flex", gap: 12 }}>
@@ -174,41 +199,41 @@ export default function Home() {
             <button className="btn" type="submit" disabled={busy}>{busy ? "Working…" : "Find my white space"}</button>
           </form>
 
-          <div style={{ flex: "2 1 520px", background: "#b8f5d0", borderRadius: 14, padding: 28, display: "flex", flexDirection: "column", gap: 20 }}>
+          <div className="card hero" style={{ flex: "2 1 520px", padding: 36, gap: 24 }}>
             {!log.length && !result && (
               <div>
-                <div style={{ fontSize: 14, fontWeight: 600 }}>How it works</div>
-                <h1 style={{ fontSize: 44, lineHeight: 1.05, marginTop: 6 }}>Which business is your neighborhood missing?</h1>
-                <p style={{ margin: "10px 0 0", fontSize: 16, maxWidth: "52ch" }}>
+                <div className="eyebrow">How it works</div>
+                <h1 style={{ fontSize: 48, lineHeight: 1.06, marginTop: 8 }}>Which business is your neighborhood missing?</h1>
+                <p style={{ margin: "14px 0 0", fontSize: 19, lineHeight: 1.45, color: "#6e6e73", maxWidth: "50ch" }}>
                   Claude suggests 3 businesses that fit you. Tavily then searches Detroit news, Reddit, and city and state sites live for the best one.
                   It checks who already sells it, whether residents are asking for it, and why the gap exists. Every east-side neighborhood is scored on <strong>gap × demand × fit × cost</strong>.
                 </p>
               </div>
             )}
-            {(busy || (!result && log.length > 0)) && <pre className="log">{log.join("\n")}</pre>}
+            {(busy || (!result && log.length > 0)) && <Steps lines={log} busy={busy} />}
             {result && top && s && (
               <>
                 <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: 16, alignItems: "flex-start" }}>
                   <div style={{ flex: "1 1 280px" }}>
-                    <div style={{ fontSize: 14, fontWeight: 600 }}>Top match · {result.idea.format}</div>
-                    <h1 style={{ fontSize: 44, lineHeight: 1.05, marginTop: 6 }}>{result.idea.name}</h1>
-                    <p style={{ margin: "10px 0 0", fontSize: 16, maxWidth: "46ch" }}>{s.headline || result.idea.why_fits}</p>
+                    <div className="eyebrow">Top match · {result.idea.format}</div>
+                    <h1 style={{ fontSize: 44, lineHeight: 1.06, marginTop: 8 }}>{result.idea.name}</h1>
+                    <p style={{ margin: "12px 0 0", fontSize: 17, color: "#6e6e73", maxWidth: "46ch" }}>{s.headline || result.idea.why_fits}</p>
                   </div>
                   <div style={{ textAlign: "right" }}>
-                    <div style={{ fontFamily: "'Space Grotesk',sans-serif", fontWeight: 700, fontSize: 88, lineHeight: 0.9 }}>{top.total}</div>
-                    <div style={{ fontSize: 14, fontWeight: 600 }}>out of 100 in {top.name}</div>
+                    <div style={{ fontWeight: 600, fontSize: 96, lineHeight: 0.9, letterSpacing: "-0.05em", color: "#0071e3" }}>{top.total}</div>
+                    <div className="muted" style={{ fontWeight: 500 }}>out of 100 in {top.name}</div>
                   </div>
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "14px 24px" }}>
                   {PARTS.map(([label, k]) => (
                     <div key={k} title={top[k].why}>
-                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: 600 }}><span>{label}</span><span>{top[k].score}/10</span></div>
+                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 14, fontWeight: 500 }}><span>{label}</span><span style={{ color: "#6e6e73" }}>{top[k].score}/10</span></div>
                       <div className="bar"><div style={{ width: `${top[k].score * 10}%` }} /></div>
                     </div>
                   ))}
                 </div>
                 <div>
-                  <div className="muted" style={{ color: "#0d0d0d", marginBottom: 8 }}>Other ideas · fit score only, so click one to check it against Detroit data</div>
+                  <div className="muted" style={{ marginBottom: 10 }}>Other ideas · fit score only, so click one to check it against Detroit data</div>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
                     {ideas.filter((i) => i.name !== result.idea.name).map((i) => (
                       <button key={i.sig} type="button" className="alt" disabled={busy}
@@ -225,9 +250,9 @@ export default function Home() {
 
         {result && s && (
           <>
-            <section style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+            <section className="card">
               <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: 8 }}>
-                <h2 style={{ fontSize: 26 }}>Where to start</h2>
+                <h2 style={{ fontSize: 28 }}>Where to start</h2>
                 <span className="muted">Ranked for {result.idea.name.toLowerCase()} · {result.map?.center ? `around ${result.map.center.label}` : "5 east-side neighborhoods"}</span>
               </div>
               <div style={{ overflowX: "auto" }}>
@@ -269,20 +294,20 @@ export default function Home() {
             {mapToken && result.map?.center && (
               <section style={{ display: "flex", flexDirection: "column", gap: 10 }}>
                 <ResultMap result={result} token={mapToken} />
-                <div className="muted">Green labels: neighborhoods and their match. Black dots: existing {result.idea.category} businesses found by Mapbox (click for name).</div>
+                <div className="muted">Blue labels: neighborhoods and their match. Dark dots: existing {result.idea.category} businesses found by Mapbox (click for name).</div>
               </section>
             )}
 
             {s.edge?.length > 0 && (
-              <section className="card" style={{ background: "#f0f0ee", borderColor: "#f0f0ee" }}>
-                <h2 style={{ fontSize: 22 }}>Your competitive edge</h2>
+              <section className="card">
+                <h2 style={{ fontSize: 24 }}>Your competitive edge</h2>
                 <p className="muted" style={{ margin: 0 }}>
                   Claude's read of {result.evidence.competitors?.length ? `${result.evidence.competitors.length} nearby competitors (Mapbox) and what reviews and news say about them (Tavily)` : "the existing businesses Tavily found"}
                 </p>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))", gap: 16 }}>
                   {s.edge.map((e, i) => (
-                    <div key={i} style={{ background: "#fff", borderRadius: 10, padding: 16, display: "flex", flexDirection: "column", gap: 6 }}>
-                      <strong style={{ fontFamily: "'Space Grotesk',sans-serif", fontSize: 18 }}>{e.idea}</strong>
+                    <div key={i} style={{ background: "#f5f5f7", borderRadius: 16, padding: 20, display: "flex", flexDirection: "column", gap: 8 }}>
+                      <strong style={{ fontSize: 18, letterSpacing: "-0.02em" }}>{e.idea}</strong>
                       <span className="muted">Beats: {e.beats}</span>
                       <span style={{ fontSize: 15 }}>{e.why}</span>
                       <Src url={e.source} />
@@ -294,31 +319,31 @@ export default function Home() {
 
             <section style={{ display: "flex", flexWrap: "wrap", gap: 24 }}>
               <div className="card" style={{ flex: "1 1 340px" }}>
-                <h2 style={{ fontSize: 22 }}>Why the gap exists</h2>
+                <h2 style={{ fontSize: 24 }}>Why the gap exists</h2>
                 <p className="muted" style={{ margin: 0 }}>What Tavily found in Detroit news, local posts and reports</p>
                 <ul style={{ margin: 0, paddingLeft: 20, display: "flex", flexDirection: "column", gap: 10, fontSize: 15 }}>
                   {s.why_gap.findings.map((f, i) => <li key={i}>{f.text}<br /><Src url={f.source} /></li>)}
                 </ul>
-                <div style={{ background: "#f0f0ee", borderRadius: 10, padding: "12px 14px", fontSize: 15 }}><strong>So:</strong> {s.why_gap.so}</div>
+                <div style={{ background: "#f5f5f7", borderRadius: 14, padding: "14px 16px", fontSize: 15 }}><strong>So:</strong> {s.why_gap.so}</div>
               </div>
-              <div className="card dark" style={{ flex: "1 1 340px", background: "#0d0d0d", color: "#fff", borderColor: "#0d0d0d", gap: 14 }}>
-                <h2 style={{ fontSize: 22 }}>Test it before you spend <span style={{ fontWeight: 500, color: "#b8f5d0" }}>· {s.cheap_test.neighborhood}</span></h2>
+              <div className="card" style={{ flex: "1 1 340px", gap: 16 }}>
+                <h2 style={{ fontSize: 24 }}>Test it before you spend <span style={{ fontWeight: 500, color: "#0071e3" }}>· {s.cheap_test.neighborhood}</span></h2>
                 <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
                   {s.cheap_test.steps.map((st, i) => (
                     <li key={i} style={{ display: "flex", gap: 12 }}><span className="num">{i + 1}</span><span>{st.step}{st.source && <><br /><Src url={st.source} /></>}</span></li>
                   ))}
                 </ol>
-                <div style={{ background: "#1f1f1f", borderRadius: 10, padding: "12px 14px" }}><strong style={{ color: "#b8f5d0" }}>Go / no-go:</strong> {s.cheap_test.go_no_go}</div>
+                <div style={{ background: "#e8f2ff", borderRadius: 14, padding: "14px 16px", fontSize: 15 }}><strong style={{ color: "#0071e3" }}>Go / no-go:</strong> {s.cheap_test.go_no_go}</div>
                 <div style={{ fontSize: 14 }}>
                   <strong>Budget: ${budgetTotal.toLocaleString()} of ${profile?.budget_usd.toLocaleString()}</strong>
                   {" · "}{s.cheap_test.budget.map((b) => `${b.item} $${b.usd}`).join(" · ")}
                 </div>
-                <a href="#sources" style={{ marginTop: "auto", alignSelf: "flex-start", background: "#b8f5d0", color: "#0d0d0d", padding: "12px 18px", borderRadius: 10, fontWeight: 600, textDecoration: "none", minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center" }}>See every source behind this</a>
+                <a href="#sources" style={{ marginTop: "auto", alignSelf: "flex-start", background: "#0071e3", color: "#fff", padding: "12px 22px", borderRadius: 980, fontWeight: 500, textDecoration: "none", minHeight: 44, boxSizing: "border-box", display: "flex", alignItems: "center" }}>See every source behind this</a>
               </div>
             </section>
 
             <section id="sources" className="card">
-              <h2 style={{ fontSize: 22 }}>Sources</h2>
+              <h2 style={{ fontSize: 24 }}>Sources</h2>
               {s.caveats.length > 0 && <p className="muted" style={{ margin: 0 }}><strong>Caveats:</strong> {s.caveats.join(" ")}</p>}
               <div className="sources">
                 {group("Demand signals (local news, Reddit)", result.evidence.demand)}

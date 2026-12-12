@@ -28,8 +28,8 @@ export default function ResultMap({ result, token }: { result: AnalysisResult; t
         const d = document.createElement("div");
         d.textContent = text; // never innerHTML: names come from the web
         Object.assign(d.style, {
-          background: bg, color: fg, borderRadius: "999px", border: "2px solid #0d0d0d", minWidth: `${size}px`,
-          height: `${size}px`, display: "flex", alignItems: "center", justifyContent: "center", font: "700 13px Inter, sans-serif",
+          background: bg, color: fg, borderRadius: "999px", border: "2px solid #fff", boxShadow: "0 2px 8px rgba(0,0,0,.18)", minWidth: `${size}px`,
+          height: `${size}px`, display: "flex", alignItems: "center", justifyContent: "center", font: "600 13px -apple-system, BlinkMacSystemFont, system-ui, sans-serif",
           padding: text ? "0 8px" : "0", boxSizing: "border-box", cursor: "pointer",
         });
         return d;
@@ -37,19 +37,19 @@ export default function ResultMap({ result, token }: { result: AnalysisResult; t
       const totals = new Map(result.scores.neighborhoods.map((n) => [n.name, n.total]));
       for (const n of neighborhoods) {
         const t = totals.get(n.name);
-        new mapboxgl.Marker({ element: dot("#b8f5d0", "#0d0d0d", `${n.name}${t ? ` · ${t}` : ""}`, 28) })
+        new mapboxgl.Marker({ element: dot("#fff", "#0071e3", `${n.name}${t ? ` · ${t}` : ""}`, 28) })
           .setLngLat([n.lng, n.lat]).addTo(map);
         bounds.extend([n.lng, n.lat]);
       }
       for (const c of comps) {
-        new mapboxgl.Marker({ element: dot("#0d0d0d", "#fff", "", 14) })
+        new mapboxgl.Marker({ element: dot("#1d1d1f", "#fff", "", 14) })
           .setLngLat([c.lng, c.lat])
           .setPopup(new mapboxgl.Popup({ offset: 10 }).setText(`${c.name}${c.address ? ` · ${c.address}` : ""}`))
           .addTo(map);
         bounds.extend([c.lng, c.lat]);
       }
       if (center) {
-        new mapboxgl.Marker({ color: "#0d0d0d" }).setLngLat([center.lng, center.lat])
+        new mapboxgl.Marker({ color: "#0071e3" }).setLngLat([center.lng, center.lat])
           .setPopup(new mapboxgl.Popup({ offset: 24 }).setText(center.label)).addTo(map);
         bounds.extend([center.lng, center.lat]);
       }
@@ -58,5 +58,5 @@ export default function ResultMap({ result, token }: { result: AnalysisResult; t
     return () => { cancelled = true; map?.remove(); };
   }, [result, token]);
 
-  return <div ref={el} style={{ height: 420, borderRadius: 14, border: "1.5px solid #0d0d0d", overflow: "hidden" }} />;
+  return <div ref={el} style={{ height: 460, borderRadius: 20, overflow: "hidden", boxShadow: "0 1px 2px rgba(0,0,0,.04), 0 8px 28px rgba(0,0,0,.06)" }} />;
 }

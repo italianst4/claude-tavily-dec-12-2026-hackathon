@@ -11,7 +11,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
-        {/* Self-hosted Inter + Space Grotesk (no third-party font requests; CSP font-src 'self'). */}
+        {/* Self-hosted Inter as the fallback after the system SF font stack (no third-party font requests). */}
         <link rel="stylesheet" href="/fonts/fonts.css" />
       </head>
       <body>{children}</body>
