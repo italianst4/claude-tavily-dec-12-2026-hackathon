@@ -4,57 +4,84 @@
 
 **Built at the Claude Community × Tavily Build Day, Detroit, Dec 12 2026 · Track: Main Street** (opening a business · knowing the local market). Claude Code + Claude API + Tavily.
 
-Demo video: _link coming_
+Demo video: _link coming_ · Sample live run: [`samples/east-side-home-cook.json`](samples/east-side-home-cook.json)
 
 ## The problem
 A home cook on the east side with $2,000 and 15 hours a week wants to start something. Any chatbot will say "start a bakery." It can't tell her:
-- whether Jefferson Chalmers or Osborn already has three bakeries,
-- whether residents are actually asking for one (on r/Detroit, in BridgeDetroit, in food-access reporting),
+- whether Jefferson Chalmers or Osborn already has bakeries,
+- whether residents are asking for one (on r/Detroit, in BridgeDetroit, in food-access reporting),
 - **why** the gap exists (rent, insurance, no grocery anchor, lending), and so which format survives it (preorders or a pop-up, not a storefront),
-- what the city and state actually require for the first test (Michigan's cottage food rules, Detroit licensing).
+- what Michigan and Detroit require for the first test (cottage food rules, licensing).
 
-Detroit's access gaps, food deserts above all, *are* the white space. This tool turns them into a specific "start here, test it this way" answer.
+Detroit's access gaps, food access above all, *are* the white space. This tool turns them into a specific "start here, test it this way" answer.
+
+### Why this matters in Detroit (Tavily research)
+Researched with the Tavily Research API. Full reports with sources: [`docs/research/market.md`](docs/research/market.md), [`docs/research/competitors.md`](docs/research/competitors.md).
+- **Many Detroiters want to start a business.** In a 2019 University of Michigan survey of 700+ Detroiters, 29% called themselves entrepreneurs, rising to over 40% once given a definition ([Detroit Future City report](https://detroitfuturecity.com/wp-content/uploads/2020/06/DFC-Entrepreneurship-and-Economic-Opportunity-Report-FINAL.pdf)).
+- **They start with very little capital.** In NEI's 2023 survey of 1,235 small-business owners in the region, 86% funded their business from personal savings and only 17% had applied to any lender ([NEI, May 2024](https://neweconomyinitiative.org/wp-content/uploads/2024/05/State-of-Micro-and-Small-Businesses-in-the-Detroit-region_May_2024.pdf)). Lease-free tests matter.
+- **Business ownership doesn't match the population.** Detroit is 78% Black, but Black-owned firms are about 10% of its businesses ([Chicago Fed, 2021](https://www.chicagofed.org/publications/blogs/michigan-economy/2021/detroit-business-ownership-racial-parity)).
+- **Food access is a gap you can measure.** Detroit lost 10 grocery stores after 2017 ([BridgeDetroit](https://www.bridgedetroit.com/grocery-store-access-detroiters)), and Jefferson Chalmers went decades without a grocery store.
+
+### What exists today, and the gap
+No tool takes a low-capital founder's skills and returns *which business, where, and why the gap exists*:
+- **AI idea generators and validators** (ChatGPT, ValidatorAI, DimeADozen): generic ideas with no neighborhood demand data.
+- **Location analytics** (Placer.ai at [$12k–$34k a year](https://marketintelligencetools.com/reports/placer-ai-pricing), Esri Business Analyst, SizeUp): priced and designed for analysts and institutions.
+- **Detroit programs** ([Detroit Means Business](https://detroitmeansbusiness.org/), Motor City Match, TechTown, BUILD): capital, coaching and space. White Space Engine prepares founders to walk in with a tested idea.
 
 ## What it does
-1. **Profile → 3 ideas (Claude).** Skills, interests, budget, hours and risk tolerance in; 3 lease-free business ideas out, each with a format and why it fits. Kept deliberately thin; the local evidence is the point.
-2. **Pick one → live Detroit evidence (Tavily).** For 5 real east-side neighborhoods (Jefferson Chalmers, Morningside, East English Village, Osborn, Islandview) it pulls existing competitors, resident demand signals, reasons the gap exists, and the official rules.
-3. **Score every neighborhood (Claude).** Each part (gap, demand, fit, cost) is scored 1–10 with its reasoning and source URLs. **Match = 10 × ⁴√(gap × demand × fit × cost)**, out of 100. It's still the product, so one weak part sinks the match, but on a 0–100 scale. All four parts are shown separately.
-4. **Cheap test.** For the top neighborhood: a pop-up, preorder or market-weekend plan with steps tied to official sources and a budget that fits.
+1. **Profile → 3 ideas (Claude).** You enter your skills, interests, budget, hours and how much risk you can take. Claude returns 3 lease-free business ideas, each with a format and a 1–10 fit score. This step is deliberately thin, because the local evidence is the point.
+2. **Best fit → live Detroit evidence (Tavily).** For 5 real east-side neighborhoods (Jefferson Chalmers, Morningside, East English Village, Osborn, Islandview), Tavily finds existing competitors, food-access and venue reporting, resident demand signals, reasons the gap exists, and the official rules.
+3. **Score every neighborhood (Claude).** Each part (gap, demand, fit, cost) is scored 1–10 with its reasoning and source URLs. **Match = 10 × ⁴√(gap × demand × fit × cost)**, out of 100. It's still the product, so one weak part sinks the match, but on a 0–100 scale.
+4. **Why the gap exists, plus a cheap test.** Claude lists the causes, each with a source, and a format that works around them. Then, for the top neighborhood: steps tied to official sources (for example MDARD cottage food rules), a numeric go/no-go target, and a budget that fits.
+5. **Other ideas.** Ideas 2 and 3 show their fit score; clicking one runs the full Detroit analysis for it.
 
 ## Challenge requirements
 | Requirement | How we meet it | Where |
 |---|---|---|
-| Claude API at runtime | Generates ideas; reconciles Tavily evidence into four scored parts, a "why the gap exists" diagnosis and a cheap-test plan | [`engine.py`](engine.py) `propose_ideas`, `score` |
-| Tavily at runtime | 14 calls per analysis, run in parallel: per-neighborhood supply and local-context searches (×5 each), demand and why-the-gap-exists searches preferring local outlets, a search restricted to official domains, then **extract** of those official pages | [`engine.py`](engine.py) `gather_evidence` |
+| Claude API at runtime | Generates ideas; reconciles Tavily evidence into four scored parts, a "why the gap exists" diagnosis and a cheap-test plan | [`web/lib/engine.ts`](web/lib/engine.ts) `proposeIdeas`, `score` |
+| Tavily at runtime | 14 calls per analysis, in parallel: per-neighborhood supply and local-context searches, demand and why-the-gap-exists searches preferring Detroit outlets, a search restricted to official domains, then **extract** of those official pages | [`web/lib/engine.ts`](web/lib/engine.ts) `gatherEvidence` |
 | Detroit audience + Main Street problem | East-side would-be founders deciding what to start and where | this README, [`samples/`](samples/) |
-| Four score parts visible | Bars for the top match, a table of all neighborhoods, and per-row evidence with sources | [`web/index.html`](web/index.html) |
-| Proof it ran | Real run on the demo persona | [`samples/east-side-home-cook.json`](samples/east-side-home-cook.json) |
+| Four score parts visible | Bars for the top match, a table of all neighborhoods, per-row evidence with sources | [`web/app/page.tsx`](web/app/page.tsx) |
+| Proof it ran | Real run through the API on the demo persona | [`samples/east-side-home-cook.json`](samples/east-side-home-cook.json) |
 
 ## How it works
 ```
-profile ─▶ Claude (3 ideas) ─▶ best fit ─▶ Tavily ×14 in parallel ─▶ Claude (score + diagnose + plan) ─▶ web UI
-                                        ├ search  "<category> in <neighborhood>, Detroit" ×5   → supply gap
-                                        ├ search  food access / venues per neighborhood ×5      → gap + venues
-                                        ├ search  demand signals, prefer local outlets + Reddit → demand
-                                        ├ search  why businesses close / never open             → why the gap exists
-                                        └ search  official domains only → extract w/ query      → rules for the cheap test
+browser ──POST /api/ideas──▶ Claude (3 ideas, each HMAC-signed)
+        ──POST /api/analyze (signed idea)──▶ Tavily ×14 in parallel ──▶ Claude (score, diagnose, plan)
+        ◀── streamed NDJSON: live progress lines, then the result
+                   ├ search  "<category> in <neighborhood>, Detroit" ×5         → supply gap
+                   ├ search  food access / venues per neighborhood ×5           → gap + venues
+                   ├ search  demand signals, prefer Detroit outlets + Reddit    → demand
+                   ├ search  why businesses close / never open                  → why the gap exists
+                   └ search  official domains only → extract with query         → rules for the cheap test
 ```
-- **Tavily:** `search_depth="advanced"` with `include_domains=[reddit.com, bridgedetroit.com, outliermedia.org, freep.com, crainsdetroit.com, planetdetroit.org, …]` and `include_domains_mode="prefer"`, so Detroit sources rank first without hiding others. Rules come from `include_domains=[detroitmi.gov, michigan.gov, waynecounty.com]` only, then `extract(urls, query=…, chunks_per_source=3)` pulls just the relevant passages from those official pages.
-- **Claude API (`claude-sonnet-5-5`):** told to use only the evidence and cite URLs from it, to score 3 ("unknown") when evidence is thin, and to separate *why* a gap exists from *whether* it exists. Returns JSON that the UI renders; the total is computed in code, not by the model.
-- **Live first, cache as fallback:** every run is live. Each good run is saved locally, and it is replayed only if a live call fails, with a visible warning in the header saying so.
-- **Web app:** [`server.py`](server.py) (Flask) streams Tavily's and Claude's progress to the page line by line as each call runs, so you watch the real calls happen. [`web/index.html`](web/index.html) implements our results-screen design in plain HTML, CSS and JS, with no build step. Ideas 2 and 3 show their fit score; clicking one runs the full Detroit analysis for it.
-- **Claude Code:** scoped the brief against the judging rubric, wrote the pipeline and UI, and debugged the first runs.
+- **Next.js 16 app** in [`web/`](web/). The page ([`app/page.tsx`](web/app/page.tsx)) implements our results-screen design. The API routes ([`app/api/ideas`](web/app/api/ideas/route.ts), [`app/api/analyze`](web/app/api/analyze/route.ts)) run on the server only and stream real progress, so the demo shows each Tavily and Claude step as it happens.
+- **Tavily:** `searchDepth: "advanced"` with `includeDomains: [reddit.com, bridgedetroit.com, outliermedia.org, freep.com, crainsdetroit.com, planetdetroit.org, …]` and `includeDomainsMode: "prefer"`, so Detroit sources rank first without hiding others. Rules come from `includeDomains: [detroitmi.gov, michigan.gov, waynecounty.com]` only, then `extract(urls, { query, chunksPerSource: 3 })` pulls the relevant passages from those official pages.
+- **Claude API (`claude-sonnet-5-5`):** told to use only the evidence and cite URLs from it, to separate *why* a gap exists from *whether* it exists, and to differentiate neighborhoods only where the evidence differs. The total is computed in code, not by the model.
+- **Live first, cache as fallback:** every run is live. Each good run is saved server-side, and it is replayed only if a live call fails, with a visible warning in the header.
+- **Claude Code:** scoped the team brief against the judging rubric, ran the Tavily market research, wrote the pipeline, API and UI, and debugged the live runs.
+
+## Security
+- **Keys never reach the browser.** `TAVILY_API_KEY` and `ANTHROPIC_API_KEY` are read only in `server-only` modules ([`lib/engine.ts`](web/lib/engine.ts)). The page talks only to its own API.
+- **Strict input validation** ([`lib/security.ts`](web/lib/security.ts)): zod schemas reject unknown fields and bound every length and number. Bodies are capped at 16 KB and must be JSON.
+- **No open proxy:** `/api/analyze` runs only ideas this server generated. Each idea is HMAC-SHA256-signed together with the profile it was made for, and checked with a timing-safe compare, so nobody can send arbitrary search terms or prompts. Tavily `extract` runs only on official-domain URLs that search returned, never on user-supplied URLs.
+- **Same-origin only:** POSTs without a matching `Origin` header are rejected (403).
+- **Rate limits** per IP: 10 idea requests and 4 analyses per minute. These are in-memory, so they're good for one instance, not a distributed setup.
+- **Prompt-injection hardening:** user input and web evidence go to Claude inside `<profile>`/`<evidence>` tags, marked as data, never instructions. Model output is normalized to a bounded schema before it reaches the browser.
+- **Output safety:** React escapes all text, links render only for `http(s)` URLs with `rel="noopener noreferrer"`, and nothing uses `dangerouslySetInnerHTML`.
+- **Headers:** a CSP that allows this site's own origin only (`default-src 'self'`, `frame-ancestors 'none'`, `object-src 'none'`), `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy: no-referrer`, a locked-down `Permissions-Policy`, and no `X-Powered-By` header.
+- **Errors** shown to users are generic; details are logged on the server only. The server binds to 127.0.0.1 only.
 
 ## Run it
 ```bash
-cp .env.example .env              # add TAVILY_API_KEY and ANTHROPIC_API_KEY
-pip install -r requirements.txt
-python server.py                  # open http://localhost:5050 (prefilled with the demo persona)
-python engine.py                  # or: CLI run, which saves samples/east-side-home-cook.json
+cp .env.example .env          # add TAVILY_API_KEY and ANTHROPIC_API_KEY (repo root; web/.env.local also works)
+cd web && npm install
+npm run build && npm start    # open http://localhost:3000 (prefilled with the demo persona)
 ```
 
 ## Limits & what's next
-- **Supply gap is an evidence-based 1–5 score, not businesses per 1,000 residents.** Next: Detroit business-license counts and population by neighborhood from the Detroit Open Data Portal, compared against similar areas.
-- **No spending-leakage data yet**; demand comes from what residents write online, which skews toward people who post.
-- 5 east-side neighborhoods are hardcoded; the scoring is general, but the list isn't.
+- **Supply gap is an evidence-based 1–10 score, not businesses per 1,000 residents.** Next: Detroit business-license counts and population by neighborhood from the Detroit Open Data Portal, compared against similar areas.
+- **No spending-leakage data yet.** Demand comes from what residents write online, which skews toward people who post. The Detroit Food Policy Council's estimate of $500M a year in lost grocery spending (see the research) is the kind of figure to add next.
+- 5 east-side neighborhoods are hardcoded. The scoring works anywhere, but this list doesn't change.
 - Scores are Claude's judgment from cited web evidence: a starting point for a founder's own legwork, not a market study.
+- `starter/` is the event's Python smoke test (Tavily search → Claude), kept as provided.

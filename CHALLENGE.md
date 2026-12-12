@@ -15,11 +15,11 @@ Five criteria, 1–5 each, total out of 25. **Local impact breaks ties.**
 Claude reads the repo and watches and listens to the demo video.
 
 ## Requirements (checkable)
-- [x] R1: Uses the Claude API at runtime (idea generation + neighborhood scoring): `engine.py`
-- [x] R2: Uses Tavily at runtime (search with local-domain preference, official-domain search, extract): `engine.py`
+- [x] R1: Uses the Claude API at runtime (idea generation + neighborhood scoring): `web/lib/engine.ts`
+- [x] R2: Uses Tavily at runtime (search with local-domain preference, official-domain search, extract): `web/lib/engine.ts`
 - [x] R3: Clear Detroit audience and problem in the Main Street track: a would-be east-side founder choosing what to start and where
-- [x] R4: Score shown as four separate parts (gap × demand × fit × cost): `app.py`
-- [x] R5: Cheap test (pop-up / preorder / market) recommended before any storefront: `engine.py` `score()`
+- [x] R4: Score shown as four separate parts (gap × demand × fit × cost): `web/app/page.tsx`
+- [x] R5: Cheap test (pop-up / preorder / market) recommended before any storefront: `web/lib/engine.ts` `score()`
 - [x] R6: Real run saved for the judge: `samples/`
 
 ## Team brief (word for word, as written at kickoff)

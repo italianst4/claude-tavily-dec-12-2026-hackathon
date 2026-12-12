@@ -4,3 +4,8 @@ node_modules/
 .venv/
 .DS_Store
 cache/
+.env.local
+.env*.local
+web/.next/
+web/.cache/
+*.tsbuildinfo
