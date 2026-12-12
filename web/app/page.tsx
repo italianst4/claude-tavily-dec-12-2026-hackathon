@@ -61,6 +61,8 @@ export default function Home() {
   const [edgeOpen, setEdgeOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [cityId, setCityId] = useState(DEFAULT_CITY);
+  // The checklist item being edited stays open; answered items fold into a one-line summary.
+  const [editing, setEditing] = useState<string | null>(null);
   const city = cityById(cityId);
   function changeCity(id: string) {
     // A searched spot only makes sense inside its own city.
@@ -188,6 +190,11 @@ export default function Home() {
   const s = result?.scores;
   const top = s?.neighborhoods[0];
   const comps = result?.evidence.competitors || [];
+  const summary = (k: keyof Form | "location") =>
+    k === "location" ? (location?.label.split(",").slice(0, 2).join(",") ?? "")
+      : k === "budget_usd" ? `$${(Number(form.budget_usd.replace(/[^0-9.]/g, "")) || 0).toLocaleString()}`
+      : k === "hours_per_week" ? `${form.hours_per_week} hrs a week`
+      : form[k].trim();
   const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm({ ...form, [k]: e.target.value });
   const group = (title: string, list: Source[] = []) => (
     <div key={title} style={{ marginBottom: 14 }}><strong>{title}</strong><ul>{list.map((x, i) => <li key={i}>{x.title} <Src url={x.url} /></li>)}</ul></div>
@@ -261,28 +268,38 @@ export default function Home() {
                 <h2 style={{ fontSize: 22 }}>A few details to check it locally</h2>
                 <span className="muted">{doneCount} of {items.length} ready{!form.skills && <> · <button type="button" className="linkbtn" onClick={useDemo}>fill demo founder</button></>}</span>
               </div>
-              {items.map((it) => (
-                <div key={it.key} className={`check ${it.done ? "on" : ""}`}>
+              {items.map((it) => it.done && editing !== it.key ? (
+                // Answered: one compact line, so the questions still open stand out. Click to edit.
+                <button key={it.key} type="button" className="check on mini" onClick={() => setEditing(it.key)} aria-label={`Edit ${it.label}`}>
+                  <span className="tick">✓</span>
+                  <span className="mini-label">{it.label}</span>
+                  <span className="mini-val">{summary(it.key)}</span>
+                  <span className="mini-edit">Edit</span>
+                </button>
+              ) : (
+                <div key={it.key} className={`check ${it.done ? "on" : ""}`}
+                  onFocus={() => setEditing(it.key)}
+                  onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setEditing((k) => (k === it.key ? null : k)); }}>
                   <span className="tick">{it.done ? "✓" : ""}</span>
                   <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 6 }}>
                     <label>{it.label}{it.required ? " · required" : ""}</label>
                     {it.key === "location" ? (
                       <>
                         <div style={{ display: "flex", gap: 8 }}>
-                          <input maxLength={120} placeholder={city.id === "detroit" ? "Street, intersection or neighborhood, e.g. Mack Ave & Alter Rd" : `Street, intersection or neighborhood in ${city.name}`} value={q}
+                          <input maxLength={120} autoFocus={editing === "location"} placeholder={city.id === "detroit" ? "Street, intersection or neighborhood, e.g. Mack Ave & Alter Rd" : `Street, intersection or neighborhood in ${city.name}`} value={q}
                             onChange={(e) => { setQ(e.target.value); setLocation(null); }}
                             onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); if (q.trim().length > 1) searchPlace(); } }} />
                           <button type="button" className="btn" style={{ marginTop: 0, minHeight: 44 }} disabled={q.trim().length < 2} onClick={searchPlace}>Search</button>
                         </div>
                         {geoMsg && <span className="muted">{geoMsg}</span>}
                         {places.map((pl, i) => (
-                          <button key={i} type="button" className="alt" style={{ flex: "none" }} onClick={() => { setLocation(pl); setPlaces([]); setQ(pl.label); }}>📍 {pl.label}</button>
+                          <button key={i} type="button" className="alt" style={{ flex: "none" }} onClick={() => { setLocation(pl); setPlaces([]); setQ(pl.label); setEditing(null); }}>📍 {pl.label}</button>
                         ))}
                       </>
                     ) : it.key === "skills" ? (
-                      <textarea rows={2} maxLength={600} value={form.skills} onChange={set("skills")} placeholder="What you're good at, and what you've done" />
+                      <textarea rows={2} maxLength={600} autoFocus={editing === "skills"} value={form.skills} onChange={set("skills")} placeholder="What you're good at, and what you've done" />
                     ) : (
-                      <input maxLength={it.key === "budget_usd" ? 9 : it.key === "hours_per_week" ? 2 : 200}
+                      <input autoFocus={editing === it.key} maxLength={it.key === "budget_usd" ? 9 : it.key === "hours_per_week" ? 2 : 200}
                         inputMode={it.key === "budget_usd" || it.key === "hours_per_week" ? "numeric" : undefined}
                         value={form[it.key as keyof Form]} onChange={set(it.key as keyof Form)}
                         placeholder={({ interests: "What you enjoy doing", budget_usd: "$ you can put in", hours_per_week: "Hours per week", risk: "e.g. low: can't sign a lease", area: city.id === "detroit" ? "e.g. Detroit's east side" : `e.g. a part of ${city.name} you know` } as Record<string, string>)[it.key]} />
