@@ -1,5 +1,7 @@
 import type { AnalysisResult, Profile } from "@/lib/types";
 
+const cut = (x: string, n: number) => (x.length > n ? x.slice(0, n - 1).trimEnd() + "…" : x);
+
 /** Print-only one-page business plan built from the on-screen result. Hidden on screen; window.print() -> Save as PDF. */
 export default function OnePager({ result, profile, ideaText }: { result: AnalysisResult; profile: Profile | null; ideaText: string }) {
   const s = result.scores;
@@ -27,30 +29,30 @@ export default function OnePager({ result, profile, ideaText }: { result: Analys
           <p>{s.headline}</p>
           <table className="op-t"><tbody>
             {(["gap", "demand", "fit", "cost"] as const).map((k) => (
-              <tr key={k}><th>{{ gap: "Supply gap", demand: "Demand signal", fit: "Fit with founder", cost: "Low startup cost" }[k]}</th><td>{top[k].score}/10</td><td>{top[k].why}</td></tr>
+              <tr key={k}><th>{{ gap: "Supply gap", demand: "Demand signal", fit: "Fit with founder", cost: "Low startup cost" }[k]}</th><td>{top[k].score}/10</td><td>{cut(top[k].why, 110)}</td></tr>
             ))}
           </tbody></table>
         </section>
         <section>
           <h2>Founder</h2>
-          <p>{profile?.skills}</p>
+          <p>{cut(profile?.skills || "", 160)}</p>
           <p className="op-muted">Budget ${profile?.budget_usd.toLocaleString()} · {profile?.hours_per_week} hrs/week · Risk: {profile?.risk}{result.map?.center ? ` · Near ${result.map.center.label.split(",")[0]}` : ""}</p>
           <h2>Where to start</h2>
           <p>{s.neighborhoods.slice(0, 3).map((n) => `${n.name} (${n.total})`).join(" · ")}</p>
         </section>
         <section>
           <h2>Why the gap exists</h2>
-          <ul>{s.why_gap.findings.slice(0, 3).map((f, i) => <li key={i}>{f.text}</li>)}</ul>
+          <ul>{s.why_gap.findings.slice(0, 2).map((f, i) => <li key={i}>{cut(f.text, 150)}</li>)}</ul>
           <p><b>So:</b> {s.why_gap.so}</p>
         </section>
         <section>
           <h2>Competition and how to stand out</h2>
           {comps.length > 0 && <p className="op-muted">Nearby: {comps.slice(0, 5).map((c) => c.name).join(", ")}</p>}
-          <ul>{s.edge.slice(0, 3).map((e, i) => <li key={i}><b>{e.idea}.</b> {e.why}</li>)}</ul>
+          <ul>{s.edge.slice(0, 3).map((e, i) => <li key={i}><b>{e.idea}.</b> {cut(e.why, 120)}</li>)}</ul>
         </section>
         <section className="op-wide">
           <h2>Test it before you spend · {s.cheap_test.neighborhood}</h2>
-          <ol>{s.cheap_test.steps.slice(0, 5).map((x, i) => <li key={i}>{x.step}</li>)}</ol>
+          <ol>{s.cheap_test.steps.slice(0, 4).map((x, i) => <li key={i}>{cut(x.step, 170)}</li>)}</ol>
           <p><b>Go / no-go:</b> {s.cheap_test.go_no_go}</p>
           <p className="op-muted"><b>Budget ${budget.toLocaleString()}:</b> {s.cheap_test.budget.map((b) => `${b.item} $${b.usd}`).join(" · ")}</p>
         </section>

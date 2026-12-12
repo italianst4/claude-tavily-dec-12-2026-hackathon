@@ -41,7 +41,7 @@ function CountUp({ to }: { to: number }) {
 
 type Form = { skills: string; interests: string; budget_usd: string; hours_per_week: string; risk: string; area: string };
 const EMPTY: Form = { skills: "", interests: "", budget_usd: "", hours_per_week: "", risk: "", area: "" };
-type Tab = "neighborhoods" | "plan" | "why" | "sources";
+type Tab = "score" | "neighborhoods" | "plan" | "why" | "sources";
 
 export default function Home() {
   const [ideaText, setIdeaText] = useState("");
@@ -314,7 +314,10 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <button type="button" className="linkbtn" style={{ alignSelf: "flex-start" }} onClick={() => setSheet("neighborhoods")}>Compare all {s.neighborhoods.length} neighborhoods ›</button>
+              <div style={{ display: "flex", gap: 24, flexWrap: "wrap" }}>
+                <button type="button" className="linkbtn" onClick={() => setSheet("score")}>How this was calculated ›</button>
+                <button type="button" className="linkbtn" onClick={() => setSheet("neighborhoods")}>Compare all {s.neighborhoods.length} neighborhoods ›</button>
+              </div>
             </section>
 
             <section className="card">
@@ -392,10 +395,48 @@ export default function Home() {
               <button type="button" className="close" aria-label="Close" onClick={() => setSheet(null)}>×</button>
             </div>
             <div className="seg">
-              {([["neighborhoods", "Neighborhoods"], ["plan", "Test plan"], ["why", "Why the gap"], ["sources", "Sources"]] as const).map(([k, l]) => (
+              {([["score", "Score"], ["neighborhoods", "Neighborhoods"], ["plan", "Test plan"], ["why", "Why the gap"], ["sources", "Sources"]] as const).map(([k, l]) => (
                 <button key={k} type="button" className={sheet === k ? "on" : ""} onClick={() => setSheet(k)}>{l}</button>
               ))}
             </div>
+            {sheet === "score" && top && (() => {
+              const parts = ["gap", "demand", "fit", "cost"] as const;
+              const label = { gap: "Supply gap", demand: "Demand signal", fit: "Fit with you", cost: "Low startup cost" };
+              const prod = parts.reduce((a, k) => a * top[k].score, 1);
+              const spend = s.cheap_test.budget.reduce((a, b) => a + b.usd, 0);
+              // Ways to improve, from this run's own data: weakest parts first.
+              const tips: string[] = [];
+              for (const k of [...parts].sort((a, b) => top[a].score - top[b].score).slice(0, 3)) {
+                if (top[k].score >= 9) continue;
+                const better = s.neighborhoods.filter((n) => n[k].score > top[k].score).sort((a, b) => b[k].score - a[k].score)[0];
+                if (k === "gap") tips.push(better ? `Raise the supply gap: ${better.name} has fewer existing options (${better[k].score}/10 vs ${top[k].score}/10).` : `Raise the supply gap: offer what nearby competitors don't${s.edge[0] ? `, e.g. "${s.edge[0].idea}"` : ""}.`);
+                if (k === "demand") tips.push(`Prove demand before spending: ${s.cheap_test.go_no_go}${better ? ` ${better.name} shows stronger demand signals (${better[k].score}/10).` : ""}`);
+                if (k === "fit") tips.push(`Improve fit: ${top.fit.why} Add hours, a partner, or narrow the menu to what you already do best.`);
+                if (k === "cost") tips.push(`Lower startup cost: skip the lease and follow the test plan (about $${spend.toLocaleString()}).${better ? ` ${better.name} is cheaper to test (${better[k].score}/10).` : ""}`);
+              }
+              if (s.edge[1]) tips.push(`Stand out: ${s.edge[1].idea}. ${s.edge[1].why}`);
+              return (
+                <>
+                  <div className="tile">
+                    <strong>Score = 10 × ⁴√(gap × demand × fit × cost)</strong>
+                    <span className="muted">Each part is scored 1–10 by Claude from cited Tavily and Mapbox evidence, and the total is computed in code. It multiplies, so one weak part pulls the whole score down.</span>
+                    <span style={{ fontSize: 15 }}>10 × ⁴√({parts.map((k) => top[k].score).join(" × ")}) = 10 × ⁴√{prod} = <b style={{ color: "#0071e3" }}>{top.total}</b></span>
+                  </div>
+                  {parts.map((k) => (
+                    <div key={k} className="tile">
+                      <div style={{ display: "flex", justifyContent: "space-between" }}><strong>{label[k]}</strong><strong style={{ color: "#0071e3" }}>{top[k].score}/10</strong></div>
+                      <div className="bar"><div style={{ width: `${top[k].score * 10}%` }} /></div>
+                      <span style={{ fontSize: 14 }}>{top[k].why}</span>
+                      {(top[k].sources || []).slice(0, 2).map((u, j) => <Src key={j} url={u} />)}
+                    </div>
+                  ))}
+                  <h2 style={{ fontSize: 20, marginTop: 8 }}>How to improve your score</h2>
+                  <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 12 }}>
+                    {tips.map((t, i) => <li key={i} style={{ display: "flex", gap: 12 }}><span className="num">{i + 1}</span><span style={{ fontSize: 15 }}>{t}</span></li>)}
+                  </ol>
+                </>
+              );
+            })()}
             {sheet === "neighborhoods" && s.neighborhoods.map((n) => (
               <div key={n.name} className="tile">
                 <div style={{ display: "flex", justifyContent: "space-between" }}><strong>{n.name}</strong><strong style={{ color: "#0071e3" }}>{n.total}</strong></div>
