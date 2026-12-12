@@ -39,9 +39,12 @@ No tool takes a low-capital founder's skills and returns *which business, where,
 6. **Your competitive edge (Claude).** From the real nearby competitors (Mapbox) and what reviews and news say about them (Tavily), Claude proposes 3 specific ways to beat them, each naming the competitor or gap it beats, with a source. In the Mack & Alter sample: preorders with porch pickup against the Kercheval storefront bakeries, Southern desserts in party sizes against a cupcake shop and a French bakery, and serving the Jefferson Chalmers blocks that the Grosse Pointe bakery cluster skips ([`samples/mack-and-alter-home-cook.json`](samples/mack-and-alter-home-cook.json)).
 7. **Map.** A Mapbox map shows the scored neighborhoods with their match and every competitor as a pin.
 8. **Download a founder report.** One click saves the result as Markdown: the strategic value, the ranking, why the gap exists, the cheap test, go/no-go, budget, and what to check before changing course. It is built from the result already on screen, with no extra API calls ([`web/lib/report.ts`](web/lib/report.ts)). Example from the real run: [`samples/east-side-home-cook.report.md`](samples/east-side-home-cook.report.md).
-8. **Simple results, details on demand.** The score counts up, and the page shows only the four meters, the local competition, one line on why the gap exists and the go/no-go test. The neighborhood comparison, full test plan, evidence and sources open in a side panel. "See how to differentiate" opens a modal, and "Download report" saves the result as Markdown.
+9. **Simple results, details on demand.** The form collapses to a one-line summary ("Edit the details") while the check runs. The score counts up, and the page shows only the four meters, the local competition, one line on why the gap exists and the go/no-go test. "How this was calculated" opens a side panel with the worked formula, each part's evidence and a list of ways to improve the score, built from this run's data. The neighborhood comparison, full test plan, evidence and sources open in the same panel. "See how to differentiate" opens a modal.
+10. **1-page business plan (PDF).** A print-only layout built from the result: opportunity and score, founder, where to start, why the gap exists, competition and edge, test plan, budget and sources. Your browser's "Save as PDF" creates the file ([`web/app/OnePager.tsx`](web/app/OnePager.tsx)).
 
 ## Sample result (real run, Dec 12 2026, 1:53 PM)
+> [`samples/mack-and-alter-home-cook.json`](samples/mack-and-alter-home-cook.json) (1:59 PM) shows the current flow: Mapbox neighborhoods and competitors around Mack & Alter, plus the competitive edge. The east-side run below was made before the Mapbox step was added, so it uses the 5 default east-side neighborhoods and has no map or competitor section.
+
 Persona: an east-side home cook with $2,000, 15 hrs/week, who can't sign a lease. Claude's best-fit idea is **Weekend Cobbler & Pie Preorders** (fit 9/10). Tavily evidence then scored 5 neighborhoods:
 
 | Neighborhood | Gap | Demand | Fit | Cost | **Match** |
@@ -71,7 +74,7 @@ We drove the app with the Playwright browser automation: demo founder, location 
 |---|---|---|
 | **Local impact** | 5 real east-side neighborhoods; Detroit sources preferred (r/Detroit, BridgeDetroit, Outlier, Free Press…); rules from detroitmi.gov and michigan.gov; cited Detroit data in [Why this matters](#why-this-matters-in-detroit-tavily-research) | [`web/lib/engine.ts`](web/lib/engine.ts), [sample result](#sample-result-real-run-dec-12-2026-153-pm) |
 | **It works** | One command runs it; a real live run is saved, and the table above comes straight from it | [Run it](#run-it), [`samples/`](samples/) |
-| **Real Claude + Tavily** | 14 Tavily calls per analysis (search with domain preference, official-domain search, extract with query); Claude returns structured scores, a diagnosis and a plan; the total is computed in code | [`web/lib/engine.ts`](web/lib/engine.ts) `gatherEvidence`, `score` |
+| **Real Claude + Tavily** | Up to 18 Tavily calls per analysis (search with domain preference, official-domain search, extract with query); Claude returns structured scores, a diagnosis and a plan; the total is computed in code | [`web/lib/engine.ts`](web/lib/engine.ts) `gatherEvidence`, `score` |
 | **Originality** | Explains *why* the gap exists and picks a format that gets around it, instead of just saying a gap exists | [sample result](#sample-result-real-run-dec-12-2026-153-pm) |
 | **Usefulness** | A lease-free cheap test with official-rule steps, a budget and a numeric go/no-go target | sample `cheap_test` |
 
@@ -79,16 +82,16 @@ We drove the app with the Playwright browser automation: demo founder, location 
 | Requirement | How we meet it | Where |
 |---|---|---|
 | Claude API at runtime | Structures the founder's idea; reconciles Tavily evidence into four scored parts, a "why the gap exists" diagnosis and a cheap-test plan | [`web/lib/engine.ts`](web/lib/engine.ts) `structureIdea`, `score` |
-| Tavily at runtime | 14 calls per analysis, in parallel: per-neighborhood supply and local-context searches, demand and why-the-gap-exists searches preferring Detroit outlets, a search restricted to official domains, then **extract** of those official pages | [`web/lib/engine.ts`](web/lib/engine.ts) `gatherEvidence` |
+| Tavily at runtime | Up to 18 calls per analysis, in parallel: per-neighborhood supply and local-context searches (5 each), demand and why-the-gap-exists searches preferring Detroit outlets, a search restricted to official domains, then **extract** of those official pages, plus review and news searches on up to 4 competitors that Mapbox found | [`web/lib/engine.ts`](web/lib/engine.ts) `gatherEvidence` |
 | Detroit audience + Main Street problem | East-side would-be founders deciding what to start and where | this README, [`samples/`](samples/) |
 | Cheap test before any storefront | Preorder/pop-up steps tied to official sources, a budget within the founder's means, a numeric go/no-go | [`web/lib/engine.ts`](web/lib/engine.ts) `score` |
-| Four score parts visible | Bars for the top match, a table of all neighborhoods, per-row evidence with sources | [`web/app/page.tsx`](web/app/page.tsx) |
+| Four score parts visible | Four animated meters for the top neighborhood, plus a side panel comparing every neighborhood's four parts with evidence and sources, and a "How this was calculated" panel with the worked formula | [`web/app/page.tsx`](web/app/page.tsx) |
 | Proof it ran | Real run through the API on the demo persona | [`samples/east-side-home-cook.json`](samples/east-side-home-cook.json) |
 
 ## How it works
 ```
 browser ──POST /api/idea──▶ Claude (structures the founder's idea; HMAC-signed)
-        ──POST /api/analyze (signed idea)──▶ Tavily ×14 in parallel ──▶ Claude (score, diagnose, plan)
+        ──POST /api/analyze (signed idea)──▶ Tavily ×(up to 18) in parallel ──▶ Claude (score, diagnose, plan)
         ◀── streamed NDJSON: live progress lines, then the result
                    ├ search  "<category> in <neighborhood>, Detroit" ×5         → supply gap
                    ├ search  food access / venues per neighborhood ×5           → gap + venues
