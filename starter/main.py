@@ -19,4 +19,5 @@ msg = claude.messages.create(
         f"Question: {query}\n\nSources (JSON):\n{json.dumps(sources)}\n\n"
         "Answer in 5 bullets. Cite the source URL after each bullet. Say what's uncertain."}],
 )
-print(msg.content[0].text)
+# Newer models can return thinking blocks before the answer; print only the text blocks.
+print("".join(b.text for b in msg.content if b.type == "text"))
